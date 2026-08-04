@@ -1,0 +1,166 @@
+================================================================================
+Experiment Summary
+================================================================================
+
+Generated: 2026-02-12T11:44:55.275
+Total runs: 240
+
+Results by Instance and Variant:
+--------------------------------------------------------------------------------
+
+Instance: actual_instance21.txt
+  ALNS_adaptive:
+    Mean: 275.06
+    Std:  0.20
+    Min:  274.69
+    Max:  275.33
+    N:    10
+  ALNS_uniform:
+    Mean: 275.01
+    Std:  0.21
+    Min:  274.61
+    Max:  275.34
+    N:    10
+  ALNS_round_robin:
+    Mean: 275.21
+    Std:  0.33
+    Min:  274.56
+    Max:  275.59
+    N:    10
+  RL_Bandit:
+    Mean: 274.85
+    Std:  0.21
+    Min:  274.49
+    Max:  275.17
+    N:    10
+
+Instance: actual_instance22.txt
+  ALNS_adaptive:
+    Mean: 432.08
+    Std:  0.44
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 431.97
+    Std:  0.50
+    Min:  430.83
+    Max:  432.48
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.82
+    Std:  0.56
+    Min:  431.25
+    Max:  433.13
+    N:    10
+  RL_Bandit:
+    Mean: 431.85
+    Std:  0.35
+    Min:  431.51
+    Max:  432.75
+    N:    10
+
+Instance: actual_instance23.txt
+  ALNS_adaptive:
+    Mean: 432.08
+    Std:  0.44
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 431.97
+    Std:  0.50
+    Min:  430.83
+    Max:  432.48
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.82
+    Std:  0.56
+    Min:  431.25
+    Max:  433.13
+    N:    10
+  RL_Bandit:
+    Mean: 431.85
+    Std:  0.35
+    Min:  431.51
+    Max:  432.75
+    N:    10
+
+Instance: actual_instance24.txt
+  ALNS_adaptive:
+    Mean: 432.08
+    Std:  0.44
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 431.97
+    Std:  0.50
+    Min:  430.83
+    Max:  432.48
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.82
+    Std:  0.57
+    Min:  431.25
+    Max:  433.13
+    N:    10
+  RL_Bandit:
+    Mean: 431.84
+    Std:  0.32
+    Min:  431.51
+    Max:  432.62
+    N:    10
+
+Instance: actual_instance25.txt
+  ALNS_adaptive:
+    Mean: 432.08
+    Std:  0.44
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 431.97
+    Std:  0.50
+    Min:  430.83
+    Max:  432.48
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.82
+    Std:  0.57
+    Min:  431.25
+    Max:  433.13
+    N:    10
+  RL_Bandit:
+    Mean: 431.85
+    Std:  0.35
+    Min:  431.51
+    Max:  432.75
+    N:    10
+
+Instance: actual_instance26.txt
+  ALNS_adaptive:
+    Mean: 432.08
+    Std:  0.44
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 431.97
+    Std:  0.50
+    Min:  430.83
+    Max:  432.48
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.82
+    Std:  0.56
+    Min:  431.25
+    Max:  433.13
+    N:    10
+  RL_Bandit:
+    Mean: 431.85
+    Std:  0.35
+    Min:  431.51
+    Max:  432.75
+    N:    10
+

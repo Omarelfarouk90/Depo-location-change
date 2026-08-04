@@ -1,0 +1,642 @@
+
+================================================================================
+Statistical Experiment: Adaptive vs Non-Adaptive Operator Selection
+================================================================================
+Started: 2026-02-12T07:32:54.947
+
+Configuration:
+  Instances: 6
+  Variants: ALNS_adaptive, ALNS_uniform, ALNS_round_robin, RL_Bandit
+  Replications per instance-variant: 10
+  Total runs: 240
+  Base seed: 1000
+  Convergence tracking: true
+  Output directory: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison
+
+
+[1/6] Processing instance: actual_instance21.txt
+
+  Variant: ALNS_adaptive
+  [Rep 1] Running ALNS_adaptive on actual_instance21.txt (seed=1001)
+    Cost: 275.21, Time: 57.93s [Progress: 0.4%]
+  [Rep 2] Running ALNS_adaptive on actual_instance21.txt (seed=1002)
+    Cost: 275.33, Time: 58.08s [Progress: 0.8%]
+  [Rep 3] Running ALNS_adaptive on actual_instance21.txt (seed=1003)
+    Cost: 274.69, Time: 58.02s [Progress: 1.2%]
+  [Rep 4] Running ALNS_adaptive on actual_instance21.txt (seed=1004)
+    Cost: 275.31, Time: 56.78s [Progress: 1.7%]
+  [Rep 5] Running ALNS_adaptive on actual_instance21.txt (seed=1005)
+    Cost: 275.04, Time: 56.84s [Progress: 2.1%]
+  [Rep 6] Running ALNS_adaptive on actual_instance21.txt (seed=1006)
+    Cost: 275.02, Time: 56.78s [Progress: 2.5%]
+  [Rep 7] Running ALNS_adaptive on actual_instance21.txt (seed=1007)
+    Cost: 274.83, Time: 56.63s [Progress: 2.9%]
+  [Rep 8] Running ALNS_adaptive on actual_instance21.txt (seed=1008)
+    Cost: 275.02, Time: 56.59s [Progress: 3.3%]
+  [Rep 9] Running ALNS_adaptive on actual_instance21.txt (seed=1009)
+    Cost: 275.19, Time: 56.82s [Progress: 3.8%]
+  [Rep 10] Running ALNS_adaptive on actual_instance21.txt (seed=1010)
+    Cost: 274.98, Time: 57.00s [Progress: 4.2%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_uniform
+  [Rep 1] Running ALNS_uniform on actual_instance21.txt (seed=1001)
+    Cost: 274.61, Time: 55.01s [Progress: 4.6%]
+  [Rep 2] Running ALNS_uniform on actual_instance21.txt (seed=1002)
+    Cost: 274.92, Time: 55.11s [Progress: 5.0%]
+  [Rep 3] Running ALNS_uniform on actual_instance21.txt (seed=1003)
+    Cost: 275.09, Time: 54.98s [Progress: 5.4%]
+  [Rep 4] Running ALNS_uniform on actual_instance21.txt (seed=1004)
+    Cost: 274.89, Time: 54.95s [Progress: 5.8%]
+  [Rep 5] Running ALNS_uniform on actual_instance21.txt (seed=1005)
+    Cost: 274.98, Time: 54.87s [Progress: 6.2%]
+  [Rep 6] Running ALNS_uniform on actual_instance21.txt (seed=1006)
+    Cost: 275.15, Time: 54.92s [Progress: 6.7%]
+  [Rep 7] Running ALNS_uniform on actual_instance21.txt (seed=1007)
+    Cost: 274.82, Time: 55.00s [Progress: 7.1%]
+  [Rep 8] Running ALNS_uniform on actual_instance21.txt (seed=1008)
+    Cost: 275.34, Time: 54.99s [Progress: 7.5%]
+  [Rep 9] Running ALNS_uniform on actual_instance21.txt (seed=1009)
+    Cost: 275.14, Time: 54.81s [Progress: 7.9%]
+  [Rep 10] Running ALNS_uniform on actual_instance21.txt (seed=1010)
+    Cost: 275.18, Time: 54.98s [Progress: 8.3%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_round_robin
+  [Rep 1] Running ALNS_round_robin on actual_instance21.txt (seed=1001)
+    Cost: 275.20, Time: 54.87s [Progress: 8.8%]
+  [Rep 2] Running ALNS_round_robin on actual_instance21.txt (seed=1002)
+    Cost: 274.56, Time: 54.98s [Progress: 9.2%]
+  [Rep 3] Running ALNS_round_robin on actual_instance21.txt (seed=1003)
+    Cost: 275.55, Time: 56.81s [Progress: 9.6%]
+  [Rep 4] Running ALNS_round_robin on actual_instance21.txt (seed=1004)
+    Cost: 274.97, Time: 56.43s [Progress: 10.0%]
+  [Rep 5] Running ALNS_round_robin on actual_instance21.txt (seed=1005)
+    Cost: 275.42, Time: 57.68s [Progress: 10.4%]
+  [Rep 6] Running ALNS_round_robin on actual_instance21.txt (seed=1006)
+    Cost: 275.20, Time: 57.50s [Progress: 10.8%]
+  [Rep 7] Running ALNS_round_robin on actual_instance21.txt (seed=1007)
+    Cost: 274.97, Time: 55.36s [Progress: 11.2%]
+  [Rep 8] Running ALNS_round_robin on actual_instance21.txt (seed=1008)
+    Cost: 275.56, Time: 56.52s [Progress: 11.7%]
+  [Rep 9] Running ALNS_round_robin on actual_instance21.txt (seed=1009)
+    Cost: 275.13, Time: 56.50s [Progress: 12.1%]
+  [Rep 10] Running ALNS_round_robin on actual_instance21.txt (seed=1010)
+    Cost: 275.59, Time: 55.39s [Progress: 12.5%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: RL_Bandit
+  [Rep 1] Running RL_Bandit on actual_instance21.txt (seed=1001)
+    Cost: 274.61, Time: 57.59s [Progress: 12.9%]
+  [Rep 2] Running RL_Bandit on actual_instance21.txt (seed=1002)
+    Cost: 274.89, Time: 57.85s [Progress: 13.3%]
+  [Rep 3] Running RL_Bandit on actual_instance21.txt (seed=1003)
+    Cost: 274.49, Time: 57.12s [Progress: 13.8%]
+  [Rep 4] Running RL_Bandit on actual_instance21.txt (seed=1004)
+    Cost: 274.95, Time: 57.08s [Progress: 14.2%]
+  [Rep 5] Running RL_Bandit on actual_instance21.txt (seed=1005)
+    Cost: 274.68, Time: 57.03s [Progress: 14.6%]
+  [Rep 6] Running RL_Bandit on actual_instance21.txt (seed=1006)
+    Cost: 275.17, Time: 57.16s [Progress: 15.0%]
+  [Rep 7] Running RL_Bandit on actual_instance21.txt (seed=1007)
+    Cost: 275.09, Time: 57.16s [Progress: 15.4%]
+  [Rep 8] Running RL_Bandit on actual_instance21.txt (seed=1008)
+    Cost: 274.82, Time: 56.93s [Progress: 15.8%]
+  [Rep 9] Running RL_Bandit on actual_instance21.txt (seed=1009)
+    Cost: 274.82, Time: 57.01s [Progress: 16.2%]
+  [Rep 10] Running RL_Bandit on actual_instance21.txt (seed=1010)
+    Cost: 275.02, Time: 56.83s [Progress: 16.7%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+[2/6] Processing instance: actual_instance22.txt
+
+  Variant: ALNS_adaptive
+  [Rep 1] Running ALNS_adaptive on actual_instance22.txt (seed=1001)
+    Cost: 431.51, Time: 56.61s [Progress: 17.1%]
+  [Rep 2] Running ALNS_adaptive on actual_instance22.txt (seed=1002)
+    Cost: 431.63, Time: 56.71s [Progress: 17.5%]
+  [Rep 3] Running ALNS_adaptive on actual_instance22.txt (seed=1003)
+    Cost: 432.35, Time: 56.71s [Progress: 17.9%]
+  [Rep 4] Running ALNS_adaptive on actual_instance22.txt (seed=1004)
+    Cost: 432.46, Time: 56.85s [Progress: 18.3%]
+  [Rep 5] Running ALNS_adaptive on actual_instance22.txt (seed=1005)
+    Cost: 431.96, Time: 56.68s [Progress: 18.8%]
+  [Rep 6] Running ALNS_adaptive on actual_instance22.txt (seed=1006)
+    Cost: 431.97, Time: 56.65s [Progress: 19.2%]
+  [Rep 7] Running ALNS_adaptive on actual_instance22.txt (seed=1007)
+    Cost: 431.99, Time: 56.76s [Progress: 19.6%]
+  [Rep 8] Running ALNS_adaptive on actual_instance22.txt (seed=1008)
+    Cost: 431.80, Time: 56.67s [Progress: 20.0%]
+  [Rep 9] Running ALNS_adaptive on actual_instance22.txt (seed=1009)
+    Cost: 432.09, Time: 56.68s [Progress: 20.4%]
+  [Rep 10] Running ALNS_adaptive on actual_instance22.txt (seed=1010)
+    Cost: 433.00, Time: 56.92s [Progress: 20.8%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_uniform
+  [Rep 1] Running ALNS_uniform on actual_instance22.txt (seed=1001)
+    Cost: 432.13, Time: 55.06s [Progress: 21.2%]
+  [Rep 2] Running ALNS_uniform on actual_instance22.txt (seed=1002)
+    Cost: 432.25, Time: 54.99s [Progress: 21.7%]
+  [Rep 3] Running ALNS_uniform on actual_instance22.txt (seed=1003)
+    Cost: 431.73, Time: 55.06s [Progress: 22.1%]
+  [Rep 4] Running ALNS_uniform on actual_instance22.txt (seed=1004)
+    Cost: 430.83, Time: 55.25s [Progress: 22.5%]
+  [Rep 5] Running ALNS_uniform on actual_instance22.txt (seed=1005)
+    Cost: 432.32, Time: 54.84s [Progress: 22.9%]
+  [Rep 6] Running ALNS_uniform on actual_instance22.txt (seed=1006)
+    Cost: 431.60, Time: 55.03s [Progress: 23.3%]
+  [Rep 7] Running ALNS_uniform on actual_instance22.txt (seed=1007)
+    Cost: 432.48, Time: 54.86s [Progress: 23.8%]
+  [Rep 8] Running ALNS_uniform on actual_instance22.txt (seed=1008)
+    Cost: 432.48, Time: 54.87s [Progress: 24.2%]
+  [Rep 9] Running ALNS_uniform on actual_instance22.txt (seed=1009)
+    Cost: 431.92, Time: 54.82s [Progress: 24.6%]
+  [Rep 10] Running ALNS_uniform on actual_instance22.txt (seed=1010)
+    Cost: 431.98, Time: 54.91s [Progress: 25.0%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_round_robin
+  [Rep 1] Running ALNS_round_robin on actual_instance22.txt (seed=1001)
+    Cost: 431.69, Time: 54.86s [Progress: 25.4%]
+  [Rep 2] Running ALNS_round_robin on actual_instance22.txt (seed=1002)
+    Cost: 431.90, Time: 54.94s [Progress: 25.8%]
+  [Rep 3] Running ALNS_round_robin on actual_instance22.txt (seed=1003)
+    Cost: 431.42, Time: 54.89s [Progress: 26.2%]
+  [Rep 4] Running ALNS_round_robin on actual_instance22.txt (seed=1004)
+    Cost: 431.63, Time: 54.93s [Progress: 26.7%]
+  [Rep 5] Running ALNS_round_robin on actual_instance22.txt (seed=1005)
+    Cost: 433.13, Time: 55.16s [Progress: 27.1%]
+  [Rep 6] Running ALNS_round_robin on actual_instance22.txt (seed=1006)
+    Cost: 432.25, Time: 55.02s [Progress: 27.5%]
+  [Rep 7] Running ALNS_round_robin on actual_instance22.txt (seed=1007)
+    Cost: 431.25, Time: 54.92s [Progress: 27.9%]
+  [Rep 8] Running ALNS_round_robin on actual_instance22.txt (seed=1008)
+    Cost: 431.34, Time: 54.89s [Progress: 28.3%]
+  [Rep 9] Running ALNS_round_robin on actual_instance22.txt (seed=1009)
+    Cost: 431.52, Time: 54.94s [Progress: 28.8%]
+  [Rep 10] Running ALNS_round_robin on actual_instance22.txt (seed=1010)
+    Cost: 432.07, Time: 54.94s [Progress: 29.2%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: RL_Bandit
+  [Rep 1] Running RL_Bandit on actual_instance22.txt (seed=1001)
+    Cost: 431.95, Time: 56.89s [Progress: 29.6%]
+  [Rep 2] Running RL_Bandit on actual_instance22.txt (seed=1002)
+    Cost: 431.51, Time: 56.88s [Progress: 30.0%]
+  [Rep 3] Running RL_Bandit on actual_instance22.txt (seed=1003)
+    Cost: 431.85, Time: 56.91s [Progress: 30.4%]
+  [Rep 4] Running RL_Bandit on actual_instance22.txt (seed=1004)
+    Cost: 432.75, Time: 57.00s [Progress: 30.8%]
+  [Rep 5] Running RL_Bandit on actual_instance22.txt (seed=1005)
+    Cost: 431.58, Time: 56.82s [Progress: 31.2%]
+  [Rep 6] Running RL_Bandit on actual_instance22.txt (seed=1006)
+    Cost: 431.65, Time: 56.83s [Progress: 31.7%]
+  [Rep 7] Running RL_Bandit on actual_instance22.txt (seed=1007)
+    Cost: 431.67, Time: 57.13s [Progress: 32.1%]
+  [Rep 8] Running RL_Bandit on actual_instance22.txt (seed=1008)
+    Cost: 432.03, Time: 56.88s [Progress: 32.5%]
+  [Rep 9] Running RL_Bandit on actual_instance22.txt (seed=1009)
+    Cost: 431.77, Time: 56.95s [Progress: 32.9%]
+  [Rep 10] Running RL_Bandit on actual_instance22.txt (seed=1010)
+    Cost: 431.73, Time: 57.05s [Progress: 33.3%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+[3/6] Processing instance: actual_instance23.txt
+
+  Variant: ALNS_adaptive
+  [Rep 1] Running ALNS_adaptive on actual_instance23.txt (seed=1001)
+    Cost: 431.51, Time: 56.62s [Progress: 33.8%]
+  [Rep 2] Running ALNS_adaptive on actual_instance23.txt (seed=1002)
+    Cost: 431.63, Time: 56.55s [Progress: 34.2%]
+  [Rep 3] Running ALNS_adaptive on actual_instance23.txt (seed=1003)
+    Cost: 432.35, Time: 56.59s [Progress: 34.6%]
+  [Rep 4] Running ALNS_adaptive on actual_instance23.txt (seed=1004)
+    Cost: 432.46, Time: 56.62s [Progress: 35.0%]
+  [Rep 5] Running ALNS_adaptive on actual_instance23.txt (seed=1005)
+    Cost: 431.96, Time: 56.79s [Progress: 35.4%]
+  [Rep 6] Running ALNS_adaptive on actual_instance23.txt (seed=1006)
+    Cost: 431.97, Time: 56.76s [Progress: 35.8%]
+  [Rep 7] Running ALNS_adaptive on actual_instance23.txt (seed=1007)
+    Cost: 431.98, Time: 56.76s [Progress: 36.2%]
+  [Rep 8] Running ALNS_adaptive on actual_instance23.txt (seed=1008)
+    Cost: 431.80, Time: 56.69s [Progress: 36.7%]
+  [Rep 9] Running ALNS_adaptive on actual_instance23.txt (seed=1009)
+    Cost: 432.09, Time: 56.73s [Progress: 37.1%]
+  [Rep 10] Running ALNS_adaptive on actual_instance23.txt (seed=1010)
+    Cost: 433.00, Time: 56.81s [Progress: 37.5%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_uniform
+  [Rep 1] Running ALNS_uniform on actual_instance23.txt (seed=1001)
+    Cost: 432.13, Time: 55.04s [Progress: 37.9%]
+  [Rep 2] Running ALNS_uniform on actual_instance23.txt (seed=1002)
+    Cost: 432.25, Time: 55.09s [Progress: 38.3%]
+  [Rep 3] Running ALNS_uniform on actual_instance23.txt (seed=1003)
+    Cost: 431.73, Time: 55.18s [Progress: 38.8%]
+  [Rep 4] Running ALNS_uniform on actual_instance23.txt (seed=1004)
+    Cost: 430.83, Time: 54.93s [Progress: 39.2%]
+  [Rep 5] Running ALNS_uniform on actual_instance23.txt (seed=1005)
+    Cost: 432.32, Time: 54.91s [Progress: 39.6%]
+  [Rep 6] Running ALNS_uniform on actual_instance23.txt (seed=1006)
+    Cost: 431.60, Time: 54.89s [Progress: 40.0%]
+  [Rep 7] Running ALNS_uniform on actual_instance23.txt (seed=1007)
+    Cost: 432.48, Time: 54.92s [Progress: 40.4%]
+  [Rep 8] Running ALNS_uniform on actual_instance23.txt (seed=1008)
+    Cost: 432.48, Time: 55.05s [Progress: 40.8%]
+  [Rep 9] Running ALNS_uniform on actual_instance23.txt (seed=1009)
+    Cost: 431.92, Time: 54.96s [Progress: 41.2%]
+  [Rep 10] Running ALNS_uniform on actual_instance23.txt (seed=1010)
+    Cost: 431.98, Time: 54.96s [Progress: 41.7%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_round_robin
+  [Rep 1] Running ALNS_round_robin on actual_instance23.txt (seed=1001)
+    Cost: 431.69, Time: 54.97s [Progress: 42.1%]
+  [Rep 2] Running ALNS_round_robin on actual_instance23.txt (seed=1002)
+    Cost: 431.90, Time: 54.92s [Progress: 42.5%]
+  [Rep 3] Running ALNS_round_robin on actual_instance23.txt (seed=1003)
+    Cost: 431.38, Time: 55.04s [Progress: 42.9%]
+  [Rep 4] Running ALNS_round_robin on actual_instance23.txt (seed=1004)
+    Cost: 431.63, Time: 54.94s [Progress: 43.3%]
+  [Rep 5] Running ALNS_round_robin on actual_instance23.txt (seed=1005)
+    Cost: 433.13, Time: 54.89s [Progress: 43.8%]
+  [Rep 6] Running ALNS_round_robin on actual_instance23.txt (seed=1006)
+    Cost: 432.26, Time: 54.91s [Progress: 44.2%]
+  [Rep 7] Running ALNS_round_robin on actual_instance23.txt (seed=1007)
+    Cost: 431.25, Time: 54.84s [Progress: 44.6%]
+  [Rep 8] Running ALNS_round_robin on actual_instance23.txt (seed=1008)
+    Cost: 431.34, Time: 54.91s [Progress: 45.0%]
+  [Rep 9] Running ALNS_round_robin on actual_instance23.txt (seed=1009)
+    Cost: 431.52, Time: 54.97s [Progress: 45.4%]
+  [Rep 10] Running ALNS_round_robin on actual_instance23.txt (seed=1010)
+    Cost: 432.07, Time: 54.92s [Progress: 45.8%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: RL_Bandit
+  [Rep 1] Running RL_Bandit on actual_instance23.txt (seed=1001)
+    Cost: 431.95, Time: 56.86s [Progress: 46.2%]
+  [Rep 2] Running RL_Bandit on actual_instance23.txt (seed=1002)
+    Cost: 431.51, Time: 57.07s [Progress: 46.7%]
+  [Rep 3] Running RL_Bandit on actual_instance23.txt (seed=1003)
+    Cost: 431.85, Time: 57.02s [Progress: 47.1%]
+  [Rep 4] Running RL_Bandit on actual_instance23.txt (seed=1004)
+    Cost: 432.75, Time: 56.92s [Progress: 47.5%]
+  [Rep 5] Running RL_Bandit on actual_instance23.txt (seed=1005)
+    Cost: 431.58, Time: 56.93s [Progress: 47.9%]
+  [Rep 6] Running RL_Bandit on actual_instance23.txt (seed=1006)
+    Cost: 431.65, Time: 57.00s [Progress: 48.3%]
+  [Rep 7] Running RL_Bandit on actual_instance23.txt (seed=1007)
+    Cost: 431.67, Time: 56.95s [Progress: 48.8%]
+  [Rep 8] Running RL_Bandit on actual_instance23.txt (seed=1008)
+    Cost: 432.03, Time: 56.98s [Progress: 49.2%]
+  [Rep 9] Running RL_Bandit on actual_instance23.txt (seed=1009)
+    Cost: 431.77, Time: 57.05s [Progress: 49.6%]
+  [Rep 10] Running RL_Bandit on actual_instance23.txt (seed=1010)
+    Cost: 431.73, Time: 56.93s [Progress: 50.0%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+[4/6] Processing instance: actual_instance24.txt
+
+  Variant: ALNS_adaptive
+  [Rep 1] Running ALNS_adaptive on actual_instance24.txt (seed=1001)
+    Cost: 431.51, Time: 56.83s [Progress: 50.4%]
+  [Rep 2] Running ALNS_adaptive on actual_instance24.txt (seed=1002)
+    Cost: 431.63, Time: 56.69s [Progress: 50.8%]
+  [Rep 3] Running ALNS_adaptive on actual_instance24.txt (seed=1003)
+    Cost: 432.35, Time: 56.69s [Progress: 51.2%]
+  [Rep 4] Running ALNS_adaptive on actual_instance24.txt (seed=1004)
+    Cost: 432.46, Time: 56.68s [Progress: 51.7%]
+  [Rep 5] Running ALNS_adaptive on actual_instance24.txt (seed=1005)
+    Cost: 431.96, Time: 56.70s [Progress: 52.1%]
+  [Rep 6] Running ALNS_adaptive on actual_instance24.txt (seed=1006)
+    Cost: 431.97, Time: 56.69s [Progress: 52.5%]
+  [Rep 7] Running ALNS_adaptive on actual_instance24.txt (seed=1007)
+    Cost: 431.98, Time: 56.59s [Progress: 52.9%]
+  [Rep 8] Running ALNS_adaptive on actual_instance24.txt (seed=1008)
+    Cost: 431.80, Time: 56.80s [Progress: 53.3%]
+  [Rep 9] Running ALNS_adaptive on actual_instance24.txt (seed=1009)
+    Cost: 432.09, Time: 57.00s [Progress: 53.8%]
+  [Rep 10] Running ALNS_adaptive on actual_instance24.txt (seed=1010)
+    Cost: 433.00, Time: 56.78s [Progress: 54.2%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_uniform
+  [Rep 1] Running ALNS_uniform on actual_instance24.txt (seed=1001)
+    Cost: 432.13, Time: 54.81s [Progress: 54.6%]
+  [Rep 2] Running ALNS_uniform on actual_instance24.txt (seed=1002)
+    Cost: 432.25, Time: 54.99s [Progress: 55.0%]
+  [Rep 3] Running ALNS_uniform on actual_instance24.txt (seed=1003)
+    Cost: 431.73, Time: 54.87s [Progress: 55.4%]
+  [Rep 4] Running ALNS_uniform on actual_instance24.txt (seed=1004)
+    Cost: 430.83, Time: 54.85s [Progress: 55.8%]
+  [Rep 5] Running ALNS_uniform on actual_instance24.txt (seed=1005)
+    Cost: 432.32, Time: 54.96s [Progress: 56.2%]
+  [Rep 6] Running ALNS_uniform on actual_instance24.txt (seed=1006)
+    Cost: 431.60, Time: 54.93s [Progress: 56.7%]
+  [Rep 7] Running ALNS_uniform on actual_instance24.txt (seed=1007)
+    Cost: 432.48, Time: 54.83s [Progress: 57.1%]
+  [Rep 8] Running ALNS_uniform on actual_instance24.txt (seed=1008)
+    Cost: 432.48, Time: 54.83s [Progress: 57.5%]
+  [Rep 9] Running ALNS_uniform on actual_instance24.txt (seed=1009)
+    Cost: 431.92, Time: 54.87s [Progress: 57.9%]
+  [Rep 10] Running ALNS_uniform on actual_instance24.txt (seed=1010)
+    Cost: 431.98, Time: 54.86s [Progress: 58.3%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_round_robin
+  [Rep 1] Running ALNS_round_robin on actual_instance24.txt (seed=1001)
+    Cost: 431.69, Time: 54.96s [Progress: 58.8%]
+  [Rep 2] Running ALNS_round_robin on actual_instance24.txt (seed=1002)
+    Cost: 431.90, Time: 55.16s [Progress: 59.2%]
+  [Rep 3] Running ALNS_round_robin on actual_instance24.txt (seed=1003)
+    Cost: 431.38, Time: 55.04s [Progress: 59.6%]
+  [Rep 4] Running ALNS_round_robin on actual_instance24.txt (seed=1004)
+    Cost: 431.63, Time: 54.99s [Progress: 60.0%]
+  [Rep 5] Running ALNS_round_robin on actual_instance24.txt (seed=1005)
+    Cost: 433.13, Time: 54.96s [Progress: 60.4%]
+  [Rep 6] Running ALNS_round_robin on actual_instance24.txt (seed=1006)
+    Cost: 432.28, Time: 54.83s [Progress: 60.8%]
+  [Rep 7] Running ALNS_round_robin on actual_instance24.txt (seed=1007)
+    Cost: 431.25, Time: 54.96s [Progress: 61.2%]
+  [Rep 8] Running ALNS_round_robin on actual_instance24.txt (seed=1008)
+    Cost: 431.34, Time: 55.08s [Progress: 61.7%]
+  [Rep 9] Running ALNS_round_robin on actual_instance24.txt (seed=1009)
+    Cost: 431.52, Time: 54.95s [Progress: 62.1%]
+  [Rep 10] Running ALNS_round_robin on actual_instance24.txt (seed=1010)
+    Cost: 432.07, Time: 54.98s [Progress: 62.5%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: RL_Bandit
+  [Rep 1] Running RL_Bandit on actual_instance24.txt (seed=1001)
+    Cost: 431.95, Time: 56.90s [Progress: 62.9%]
+  [Rep 2] Running RL_Bandit on actual_instance24.txt (seed=1002)
+    Cost: 431.51, Time: 57.24s [Progress: 63.3%]
+  [Rep 3] Running RL_Bandit on actual_instance24.txt (seed=1003)
+    Cost: 431.85, Time: 57.05s [Progress: 63.8%]
+  [Rep 4] Running RL_Bandit on actual_instance24.txt (seed=1004)
+    Cost: 432.62, Time: 56.97s [Progress: 64.2%]
+  [Rep 5] Running RL_Bandit on actual_instance24.txt (seed=1005)
+    Cost: 431.58, Time: 57.13s [Progress: 64.6%]
+  [Rep 6] Running RL_Bandit on actual_instance24.txt (seed=1006)
+    Cost: 431.65, Time: 56.96s [Progress: 65.0%]
+  [Rep 7] Running RL_Bandit on actual_instance24.txt (seed=1007)
+    Cost: 431.67, Time: 57.05s [Progress: 65.4%]
+  [Rep 8] Running RL_Bandit on actual_instance24.txt (seed=1008)
+    Cost: 432.03, Time: 57.00s [Progress: 65.8%]
+  [Rep 9] Running RL_Bandit on actual_instance24.txt (seed=1009)
+    Cost: 431.77, Time: 56.88s [Progress: 66.2%]
+  [Rep 10] Running RL_Bandit on actual_instance24.txt (seed=1010)
+    Cost: 431.73, Time: 56.89s [Progress: 66.7%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+[5/6] Processing instance: actual_instance25.txt
+
+  Variant: ALNS_adaptive
+  [Rep 1] Running ALNS_adaptive on actual_instance25.txt (seed=1001)
+    Cost: 431.51, Time: 56.66s [Progress: 67.1%]
+  [Rep 2] Running ALNS_adaptive on actual_instance25.txt (seed=1002)
+    Cost: 431.63, Time: 56.71s [Progress: 67.5%]
+  [Rep 3] Running ALNS_adaptive on actual_instance25.txt (seed=1003)
+    Cost: 432.35, Time: 56.63s [Progress: 67.9%]
+  [Rep 4] Running ALNS_adaptive on actual_instance25.txt (seed=1004)
+    Cost: 432.46, Time: 56.62s [Progress: 68.3%]
+  [Rep 5] Running ALNS_adaptive on actual_instance25.txt (seed=1005)
+    Cost: 431.96, Time: 56.60s [Progress: 68.8%]
+  [Rep 6] Running ALNS_adaptive on actual_instance25.txt (seed=1006)
+    Cost: 431.97, Time: 56.59s [Progress: 69.2%]
+  [Rep 7] Running ALNS_adaptive on actual_instance25.txt (seed=1007)
+    Cost: 431.98, Time: 56.62s [Progress: 69.6%]
+  [Rep 8] Running ALNS_adaptive on actual_instance25.txt (seed=1008)
+    Cost: 431.80, Time: 56.87s [Progress: 70.0%]
+  [Rep 9] Running ALNS_adaptive on actual_instance25.txt (seed=1009)
+    Cost: 432.09, Time: 56.60s [Progress: 70.4%]
+  [Rep 10] Running ALNS_adaptive on actual_instance25.txt (seed=1010)
+    Cost: 433.00, Time: 56.84s [Progress: 70.8%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_uniform
+  [Rep 1] Running ALNS_uniform on actual_instance25.txt (seed=1001)
+    Cost: 432.13, Time: 54.95s [Progress: 71.2%]
+  [Rep 2] Running ALNS_uniform on actual_instance25.txt (seed=1002)
+    Cost: 432.25, Time: 54.84s [Progress: 71.7%]
+  [Rep 3] Running ALNS_uniform on actual_instance25.txt (seed=1003)
+    Cost: 431.73, Time: 54.99s [Progress: 72.1%]
+  [Rep 4] Running ALNS_uniform on actual_instance25.txt (seed=1004)
+    Cost: 430.83, Time: 55.01s [Progress: 72.5%]
+  [Rep 5] Running ALNS_uniform on actual_instance25.txt (seed=1005)
+    Cost: 432.32, Time: 54.79s [Progress: 72.9%]
+  [Rep 6] Running ALNS_uniform on actual_instance25.txt (seed=1006)
+    Cost: 431.60, Time: 54.88s [Progress: 73.3%]
+  [Rep 7] Running ALNS_uniform on actual_instance25.txt (seed=1007)
+    Cost: 432.48, Time: 55.04s [Progress: 73.8%]
+  [Rep 8] Running ALNS_uniform on actual_instance25.txt (seed=1008)
+    Cost: 432.48, Time: 54.93s [Progress: 74.2%]
+  [Rep 9] Running ALNS_uniform on actual_instance25.txt (seed=1009)
+    Cost: 431.92, Time: 54.92s [Progress: 74.6%]
+  [Rep 10] Running ALNS_uniform on actual_instance25.txt (seed=1010)
+    Cost: 431.98, Time: 54.89s [Progress: 75.0%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_round_robin
+  [Rep 1] Running ALNS_round_robin on actual_instance25.txt (seed=1001)
+    Cost: 431.69, Time: 54.85s [Progress: 75.4%]
+  [Rep 2] Running ALNS_round_robin on actual_instance25.txt (seed=1002)
+    Cost: 431.90, Time: 55.11s [Progress: 75.8%]
+  [Rep 3] Running ALNS_round_robin on actual_instance25.txt (seed=1003)
+    Cost: 431.38, Time: 54.84s [Progress: 76.2%]
+  [Rep 4] Running ALNS_round_robin on actual_instance25.txt (seed=1004)
+    Cost: 431.63, Time: 55.07s [Progress: 76.7%]
+  [Rep 5] Running ALNS_round_robin on actual_instance25.txt (seed=1005)
+    Cost: 433.13, Time: 55.05s [Progress: 77.1%]
+  [Rep 6] Running ALNS_round_robin on actual_instance25.txt (seed=1006)
+    Cost: 432.28, Time: 55.06s [Progress: 77.5%]
+  [Rep 7] Running ALNS_round_robin on actual_instance25.txt (seed=1007)
+    Cost: 431.25, Time: 54.95s [Progress: 77.9%]
+  [Rep 8] Running ALNS_round_robin on actual_instance25.txt (seed=1008)
+    Cost: 431.34, Time: 54.84s [Progress: 78.3%]
+  [Rep 9] Running ALNS_round_robin on actual_instance25.txt (seed=1009)
+    Cost: 431.52, Time: 54.96s [Progress: 78.8%]
+  [Rep 10] Running ALNS_round_robin on actual_instance25.txt (seed=1010)
+    Cost: 432.07, Time: 55.12s [Progress: 79.2%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: RL_Bandit
+  [Rep 1] Running RL_Bandit on actual_instance25.txt (seed=1001)
+    Cost: 431.95, Time: 56.90s [Progress: 79.6%]
+  [Rep 2] Running RL_Bandit on actual_instance25.txt (seed=1002)
+    Cost: 431.51, Time: 56.85s [Progress: 80.0%]
+  [Rep 3] Running RL_Bandit on actual_instance25.txt (seed=1003)
+    Cost: 431.85, Time: 56.88s [Progress: 80.4%]
+  [Rep 4] Running RL_Bandit on actual_instance25.txt (seed=1004)
+    Cost: 432.75, Time: 57.06s [Progress: 80.8%]
+  [Rep 5] Running RL_Bandit on actual_instance25.txt (seed=1005)
+    Cost: 431.58, Time: 56.88s [Progress: 81.2%]
+  [Rep 6] Running RL_Bandit on actual_instance25.txt (seed=1006)
+    Cost: 431.65, Time: 57.10s [Progress: 81.7%]
+  [Rep 7] Running RL_Bandit on actual_instance25.txt (seed=1007)
+    Cost: 431.67, Time: 57.07s [Progress: 82.1%]
+  [Rep 8] Running RL_Bandit on actual_instance25.txt (seed=1008)
+    Cost: 432.03, Time: 56.99s [Progress: 82.5%]
+  [Rep 9] Running RL_Bandit on actual_instance25.txt (seed=1009)
+    Cost: 431.77, Time: 56.97s [Progress: 82.9%]
+  [Rep 10] Running RL_Bandit on actual_instance25.txt (seed=1010)
+    Cost: 431.73, Time: 56.99s [Progress: 83.3%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+[6/6] Processing instance: actual_instance26.txt
+
+  Variant: ALNS_adaptive
+  [Rep 1] Running ALNS_adaptive on actual_instance26.txt (seed=1001)
+    Cost: 431.51, Time: 56.81s [Progress: 83.8%]
+  [Rep 2] Running ALNS_adaptive on actual_instance26.txt (seed=1002)
+    Cost: 431.63, Time: 56.62s [Progress: 84.2%]
+  [Rep 3] Running ALNS_adaptive on actual_instance26.txt (seed=1003)
+    Cost: 432.35, Time: 56.73s [Progress: 84.6%]
+  [Rep 4] Running ALNS_adaptive on actual_instance26.txt (seed=1004)
+    Cost: 432.46, Time: 56.72s [Progress: 85.0%]
+  [Rep 5] Running ALNS_adaptive on actual_instance26.txt (seed=1005)
+    Cost: 431.96, Time: 56.82s [Progress: 85.4%]
+  [Rep 6] Running ALNS_adaptive on actual_instance26.txt (seed=1006)
+    Cost: 431.97, Time: 56.79s [Progress: 85.8%]
+  [Rep 7] Running ALNS_adaptive on actual_instance26.txt (seed=1007)
+    Cost: 431.98, Time: 56.69s [Progress: 86.2%]
+  [Rep 8] Running ALNS_adaptive on actual_instance26.txt (seed=1008)
+    Cost: 431.80, Time: 56.75s [Progress: 86.7%]
+  [Rep 9] Running ALNS_adaptive on actual_instance26.txt (seed=1009)
+    Cost: 432.09, Time: 56.78s [Progress: 87.1%]
+  [Rep 10] Running ALNS_adaptive on actual_instance26.txt (seed=1010)
+    Cost: 433.00, Time: 56.75s [Progress: 87.5%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_uniform
+  [Rep 1] Running ALNS_uniform on actual_instance26.txt (seed=1001)
+    Cost: 432.13, Time: 54.87s [Progress: 87.9%]
+  [Rep 2] Running ALNS_uniform on actual_instance26.txt (seed=1002)
+    Cost: 432.25, Time: 54.85s [Progress: 88.3%]
+  [Rep 3] Running ALNS_uniform on actual_instance26.txt (seed=1003)
+    Cost: 431.73, Time: 54.92s [Progress: 88.8%]
+  [Rep 4] Running ALNS_uniform on actual_instance26.txt (seed=1004)
+    Cost: 430.83, Time: 55.19s [Progress: 89.2%]
+  [Rep 5] Running ALNS_uniform on actual_instance26.txt (seed=1005)
+    Cost: 432.32, Time: 54.95s [Progress: 89.6%]
+  [Rep 6] Running ALNS_uniform on actual_instance26.txt (seed=1006)
+    Cost: 431.60, Time: 54.85s [Progress: 90.0%]
+  [Rep 7] Running ALNS_uniform on actual_instance26.txt (seed=1007)
+    Cost: 432.48, Time: 54.95s [Progress: 90.4%]
+  [Rep 8] Running ALNS_uniform on actual_instance26.txt (seed=1008)
+    Cost: 432.48, Time: 55.11s [Progress: 90.8%]
+  [Rep 9] Running ALNS_uniform on actual_instance26.txt (seed=1009)
+    Cost: 431.92, Time: 54.93s [Progress: 91.2%]
+  [Rep 10] Running ALNS_uniform on actual_instance26.txt (seed=1010)
+    Cost: 431.98, Time: 54.86s [Progress: 91.7%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: ALNS_round_robin
+  [Rep 1] Running ALNS_round_robin on actual_instance26.txt (seed=1001)
+    Cost: 431.69, Time: 55.12s [Progress: 92.1%]
+  [Rep 2] Running ALNS_round_robin on actual_instance26.txt (seed=1002)
+    Cost: 431.90, Time: 54.89s [Progress: 92.5%]
+  [Rep 3] Running ALNS_round_robin on actual_instance26.txt (seed=1003)
+    Cost: 431.42, Time: 54.99s [Progress: 92.9%]
+  [Rep 4] Running ALNS_round_robin on actual_instance26.txt (seed=1004)
+    Cost: 431.63, Time: 55.03s [Progress: 93.3%]
+  [Rep 5] Running ALNS_round_robin on actual_instance26.txt (seed=1005)
+    Cost: 433.13, Time: 55.00s [Progress: 93.8%]
+  [Rep 6] Running ALNS_round_robin on actual_instance26.txt (seed=1006)
+    Cost: 432.28, Time: 54.88s [Progress: 94.2%]
+  [Rep 7] Running ALNS_round_robin on actual_instance26.txt (seed=1007)
+    Cost: 431.25, Time: 54.82s [Progress: 94.6%]
+  [Rep 8] Running ALNS_round_robin on actual_instance26.txt (seed=1008)
+    Cost: 431.34, Time: 54.82s [Progress: 95.0%]
+  [Rep 9] Running ALNS_round_robin on actual_instance26.txt (seed=1009)
+    Cost: 431.52, Time: 54.95s [Progress: 95.4%]
+  [Rep 10] Running ALNS_round_robin on actual_instance26.txt (seed=1010)
+    Cost: 432.07, Time: 55.03s [Progress: 95.8%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+  Variant: RL_Bandit
+  [Rep 1] Running RL_Bandit on actual_instance26.txt (seed=1001)
+    Cost: 431.95, Time: 57.13s [Progress: 96.2%]
+  [Rep 2] Running RL_Bandit on actual_instance26.txt (seed=1002)
+    Cost: 431.51, Time: 56.91s [Progress: 96.7%]
+  [Rep 3] Running RL_Bandit on actual_instance26.txt (seed=1003)
+    Cost: 431.85, Time: 56.79s [Progress: 97.1%]
+  [Rep 4] Running RL_Bandit on actual_instance26.txt (seed=1004)
+    Cost: 432.75, Time: 57.01s [Progress: 97.5%]
+  [Rep 5] Running RL_Bandit on actual_instance26.txt (seed=1005)
+    Cost: 431.58, Time: 56.99s [Progress: 97.9%]
+  [Rep 6] Running RL_Bandit on actual_instance26.txt (seed=1006)
+    Cost: 431.65, Time: 56.97s [Progress: 98.3%]
+  [Rep 7] Running RL_Bandit on actual_instance26.txt (seed=1007)
+    Cost: 431.67, Time: 57.25s [Progress: 98.8%]
+  [Rep 8] Running RL_Bandit on actual_instance26.txt (seed=1008)
+    Cost: 432.03, Time: 57.14s [Progress: 99.2%]
+  [Rep 9] Running RL_Bandit on actual_instance26.txt (seed=1009)
+    Cost: 431.77, Time: 57.03s [Progress: 99.6%]
+  [Rep 10] Running RL_Bandit on actual_instance26.txt (seed=1010)
+    Cost: 431.73, Time: 56.97s [Progress: 100.0%]
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_intermediate.json
+    (Intermediate results saved)
+
+================================================================================
+Experiment Complete!
+Total successful runs: 240/240
+Completed: 2026-02-12T11:44:55.265
+================================================================================
+
+Results saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_results_final.json
+Summary saved to: /home/omar/Documents/VRP-Grocery-update-1/Grocery_vrp_structured/experiment_results_rl_comparison/experiment_summary.txt
+
+✓ RL Comparison Experiment complete!
+  Compared: RL Bandit vs Classic ALNS (adaptive, uniform, round-robin)
+  Next steps:
+    1. Run statistical analysis on experiment_results_rl_comparison/
+    2. Generate visualizations

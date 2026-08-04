@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0a7c1bf39323a65a0f9c6c88357b635f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; 
+            bottom: 50px; right: 50px; width: 220px; height: 140px; 
+            background-color: white; border:2px solid grey; z-index:9999; 
+            font-size:14px; padding: 10px">
+<p><strong>Legend</strong></p>
+<p><i class="fa fa-home" style="color:green"></i> Depots (2)</p>
+<p><i class="fa fa-shopping-cart" style="color:red"></i> Customers (10)</p>
+<p style="color:blue; font-weight:bold;">━━━ Scheldt River</p>
+<p style="font-size:11px; margin-top:10px;">All locations are on the<br>
+<b>RIGHT BANK</b> (east/city center side)</p>
+</div>
+    
+            <div class="folium-map" id="map_0a7c1bf39323a65a0f9c6c88357b635f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0a7c1bf39323a65a0f9c6c88357b635f = L.map(
+                "map_0a7c1bf39323a65a0f9c6c88357b635f",
+                {
+                    center: [51.2194, 4.4025],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b72e36f7fed2705abb7bd627e2bab76a = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b72e36f7fed2705abb7bd627e2bab76a.addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var poly_line_54f9d0d46948b5adc1fb81aef61ebe68 = L.polyline(
+                [[51.26, 4.4], [51.25, 4.398], [51.24, 4.397], [51.23, 4.398], [51.22, 4.4], [51.21, 4.402], [51.2, 4.405], [51.19, 4.408], [51.18, 4.41]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+        var popup_f7588e15138b0b7e9f67415d83416596 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1c5139a7a414e2f49b7fd4ed4449dd8e = $(`<div id="html_1c5139a7a414e2f49b7fd4ed4449dd8e" style="width: 100.0%; height: 100.0%;">Scheldt River (approximate)</div>`)[0];
+                popup_f7588e15138b0b7e9f67415d83416596.setContent(html_1c5139a7a414e2f49b7fd4ed4449dd8e);
+            
+        
+
+        poly_line_54f9d0d46948b5adc1fb81aef61ebe68.bindPopup(popup_f7588e15138b0b7e9f67415d83416596)
+        ;
+
+        
+    
+    
+            var marker_7618746a9234806c289cea646da5aff0 = L.marker(
+                [51.219448, 4.402464],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_ea04505922bf4904efe6cef97bafdcee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d1d313024a3e77c165770a02324aea57 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0ac2b1fa2b2f120ec50ea7bb63373b7b = $(`<div id="html_0ac2b1fa2b2f120ec50ea7bb63373b7b" style="width: 100.0%; height: 100.0%;">Depot 0: Antwerp Central Station</div>`)[0];
+                popup_d1d313024a3e77c165770a02324aea57.setContent(html_0ac2b1fa2b2f120ec50ea7bb63373b7b);
+            
+        
+
+        marker_7618746a9234806c289cea646da5aff0.bindPopup(popup_d1d313024a3e77c165770a02324aea57)
+        ;
+
+        
+    
+    
+            marker_7618746a9234806c289cea646da5aff0.bindTooltip(
+                `<div>
+                     Depot 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7618746a9234806c289cea646da5aff0.setIcon(icon_ea04505922bf4904efe6cef97bafdcee);
+            
+    
+            var marker_eb7a1002afb64a9ae5fecab9f0e0080a = L.marker(
+                [51.22111, 4.421159],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_d22f2e7d45026be0b4f59c710eb4657e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6f56fbb8cc932ae6bfabcf7c446512b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_96732e3d6aaf01b1922c2c96b60c6f54 = $(`<div id="html_96732e3d6aaf01b1922c2c96b60c6f54" style="width: 100.0%; height: 100.0%;">Depot 1: Port of Antwerp</div>`)[0];
+                popup_6f56fbb8cc932ae6bfabcf7c446512b2.setContent(html_96732e3d6aaf01b1922c2c96b60c6f54);
+            
+        
+
+        marker_eb7a1002afb64a9ae5fecab9f0e0080a.bindPopup(popup_6f56fbb8cc932ae6bfabcf7c446512b2)
+        ;
+
+        
+    
+    
+            marker_eb7a1002afb64a9ae5fecab9f0e0080a.bindTooltip(
+                `<div>
+                     Depot 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eb7a1002afb64a9ae5fecab9f0e0080a.setIcon(icon_d22f2e7d45026be0b4f59c710eb4657e);
+            
+    
+            var marker_135844d0b62c36703dbc7adb74c944d3 = L.marker(
+                [51.2178, 4.4172],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_fd26bfd6421f85ea3502557f37a5e4b0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3a370e601e2bcfb47d9693df0dd727b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_51ab662616d488596ec08e8db4fba8ee = $(`<div id="html_51ab662616d488596ec08e8db4fba8ee" style="width: 100.0%; height: 100.0%;">Customer 2: Rubenshuis<br>Lon: 4.4172</div>`)[0];
+                popup_3a370e601e2bcfb47d9693df0dd727b7.setContent(html_51ab662616d488596ec08e8db4fba8ee);
+            
+        
+
+        marker_135844d0b62c36703dbc7adb74c944d3.bindPopup(popup_3a370e601e2bcfb47d9693df0dd727b7)
+        ;
+
+        
+    
+    
+            marker_135844d0b62c36703dbc7adb74c944d3.bindTooltip(
+                `<div>
+                     Customer 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_135844d0b62c36703dbc7adb74c944d3.setIcon(icon_fd26bfd6421f85ea3502557f37a5e4b0);
+            
+    
+            var marker_e84787887deadf3b99f6dcd97fc8eb14 = L.marker(
+                [51.2282, 4.4051],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_a17be50665c322a9b637002113352ff2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c8bb03b2d22ab1cec27f180689ab5cf1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dc2fac8091ea34dddde0083242038f0e = $(`<div id="html_dc2fac8091ea34dddde0083242038f0e" style="width: 100.0%; height: 100.0%;">Customer 3: Park Spoor Noord<br>Lon: 4.4051</div>`)[0];
+                popup_c8bb03b2d22ab1cec27f180689ab5cf1.setContent(html_dc2fac8091ea34dddde0083242038f0e);
+            
+        
+
+        marker_e84787887deadf3b99f6dcd97fc8eb14.bindPopup(popup_c8bb03b2d22ab1cec27f180689ab5cf1)
+        ;
+
+        
+    
+    
+            marker_e84787887deadf3b99f6dcd97fc8eb14.bindTooltip(
+                `<div>
+                     Customer 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e84787887deadf3b99f6dcd97fc8eb14.setIcon(icon_a17be50665c322a9b637002113352ff2);
+            
+    
+            var marker_3ccc6509105d944cee8238e38c1d12a7 = L.marker(
+                [51.2093, 4.4699],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_8eb8683afc8db4d3dddd2d393e1ba595 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2a722b886d5d17b6f38812cebb3a5c1f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_08b55e3ccf9726001993c5a53abad70d = $(`<div id="html_08b55e3ccf9726001993c5a53abad70d" style="width: 100.0%; height: 100.0%;">Customer 4: Rivierenhof Park<br>Lon: 4.4699</div>`)[0];
+                popup_2a722b886d5d17b6f38812cebb3a5c1f.setContent(html_08b55e3ccf9726001993c5a53abad70d);
+            
+        
+
+        marker_3ccc6509105d944cee8238e38c1d12a7.bindPopup(popup_2a722b886d5d17b6f38812cebb3a5c1f)
+        ;
+
+        
+    
+    
+            marker_3ccc6509105d944cee8238e38c1d12a7.bindTooltip(
+                `<div>
+                     Customer 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3ccc6509105d944cee8238e38c1d12a7.setIcon(icon_8eb8683afc8db4d3dddd2d393e1ba595);
+            
+    
+            var marker_b78a3703b725ccf908c9060e01231e38 = L.marker(
+                [51.1895, 4.414],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_791e002bb5b58dc3393f9877afa63bfc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6565b00381cf6e8118ce361f6e969618 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b19a4acc0b4babf0818dffb389d2251e = $(`<div id="html_b19a4acc0b4babf0818dffb389d2251e" style="width: 100.0%; height: 100.0%;">Customer 5: Zurenborg<br>Lon: 4.4140</div>`)[0];
+                popup_6565b00381cf6e8118ce361f6e969618.setContent(html_b19a4acc0b4babf0818dffb389d2251e);
+            
+        
+
+        marker_b78a3703b725ccf908c9060e01231e38.bindPopup(popup_6565b00381cf6e8118ce361f6e969618)
+        ;
+
+        
+    
+    
+            marker_b78a3703b725ccf908c9060e01231e38.bindTooltip(
+                `<div>
+                     Customer 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b78a3703b725ccf908c9060e01231e38.setIcon(icon_791e002bb5b58dc3393f9877afa63bfc);
+            
+    
+            var marker_1d0148f6d57062cfa414b7a4e8225059 = L.marker(
+                [51.23, 4.435],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_1b9900886747087ddf8433dc4fb8c7be = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_88eeb828f794c9503d2c5536200b701e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fe788788402a60c2192361fd24086332 = $(`<div id="html_fe788788402a60c2192361fd24086332" style="width: 100.0%; height: 100.0%;">Customer 6: Sportpaleis area<br>Lon: 4.4350</div>`)[0];
+                popup_88eeb828f794c9503d2c5536200b701e.setContent(html_fe788788402a60c2192361fd24086332);
+            
+        
+
+        marker_1d0148f6d57062cfa414b7a4e8225059.bindPopup(popup_88eeb828f794c9503d2c5536200b701e)
+        ;
+
+        
+    
+    
+            marker_1d0148f6d57062cfa414b7a4e8225059.bindTooltip(
+                `<div>
+                     Customer 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1d0148f6d57062cfa414b7a4e8225059.setIcon(icon_1b9900886747087ddf8433dc4fb8c7be);
+            
+    
+            var marker_86e04c71f481dce9047eefa3243f608f = L.marker(
+                [51.2209, 4.411],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_c4f3ebb8d1b9d82563f76fee97a6e0dc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_03dde137e47fb73a54d6f766a5ac4301 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9b50c9d6d9d8db54bdb6d626bc7c1a99 = $(`<div id="html_9b50c9d6d9d8db54bdb6d626bc7c1a99" style="width: 100.0%; height: 100.0%;">Customer 7: Meir shopping street<br>Lon: 4.4110</div>`)[0];
+                popup_03dde137e47fb73a54d6f766a5ac4301.setContent(html_9b50c9d6d9d8db54bdb6d626bc7c1a99);
+            
+        
+
+        marker_86e04c71f481dce9047eefa3243f608f.bindPopup(popup_03dde137e47fb73a54d6f766a5ac4301)
+        ;
+
+        
+    
+    
+            marker_86e04c71f481dce9047eefa3243f608f.bindTooltip(
+                `<div>
+                     Customer 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_86e04c71f481dce9047eefa3243f608f.setIcon(icon_c4f3ebb8d1b9d82563f76fee97a6e0dc);
+            
+    
+            var marker_f4c355b10be73a3fee8955343465bb7e = L.marker(
+                [51.2165, 4.4205],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_8dbd9064cd9a451f82b074ceb742e172 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_78bc37d4b839c3ca22785ad5d975189f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44640c3f2f84c6612112908a065a1c2b = $(`<div id="html_44640c3f2f84c6612112908a065a1c2b" style="width: 100.0%; height: 100.0%;">Customer 8: Diamond District<br>Lon: 4.4205</div>`)[0];
+                popup_78bc37d4b839c3ca22785ad5d975189f.setContent(html_44640c3f2f84c6612112908a065a1c2b);
+            
+        
+
+        marker_f4c355b10be73a3fee8955343465bb7e.bindPopup(popup_78bc37d4b839c3ca22785ad5d975189f)
+        ;
+
+        
+    
+    
+            marker_f4c355b10be73a3fee8955343465bb7e.bindTooltip(
+                `<div>
+                     Customer 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f4c355b10be73a3fee8955343465bb7e.setIcon(icon_8dbd9064cd9a451f82b074ceb742e172);
+            
+    
+            var marker_7224c68f3d37384cf205a150edf29f91 = L.marker(
+                [51.2245, 4.429],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_1025a94aef366c7edff27cf2c450b233 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ded0745b4fd15a5e27e3a88050755181 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8981a76328a451a81e11da87bf3384a6 = $(`<div id="html_8981a76328a451a81e11da87bf3384a6" style="width: 100.0%; height: 100.0%;">Customer 9: Borgerhout<br>Lon: 4.4290</div>`)[0];
+                popup_ded0745b4fd15a5e27e3a88050755181.setContent(html_8981a76328a451a81e11da87bf3384a6);
+            
+        
+
+        marker_7224c68f3d37384cf205a150edf29f91.bindPopup(popup_ded0745b4fd15a5e27e3a88050755181)
+        ;
+
+        
+    
+    
+            marker_7224c68f3d37384cf205a150edf29f91.bindTooltip(
+                `<div>
+                     Customer 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7224c68f3d37384cf205a150edf29f91.setIcon(icon_1025a94aef366c7edff27cf2c450b233);
+            
+    
+            var marker_e6223c23e70e6eb6664b555005785066 = L.marker(
+                [51.212, 4.4158],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_a2127ba5d210ba6c8792e0f78d4b4f73 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_289574a926c4312b93418bce5849802d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f9a98c534536a385ce3329835e902607 = $(`<div id="html_f9a98c534536a385ce3329835e902607" style="width: 100.0%; height: 100.0%;">Customer 10: Southern district<br>Lon: 4.4158</div>`)[0];
+                popup_289574a926c4312b93418bce5849802d.setContent(html_f9a98c534536a385ce3329835e902607);
+            
+        
+
+        marker_e6223c23e70e6eb6664b555005785066.bindPopup(popup_289574a926c4312b93418bce5849802d)
+        ;
+
+        
+    
+    
+            marker_e6223c23e70e6eb6664b555005785066.bindTooltip(
+                `<div>
+                     Customer 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e6223c23e70e6eb6664b555005785066.setIcon(icon_a2127ba5d210ba6c8792e0f78d4b4f73);
+            
+    
+            var marker_9ca8498478ff1c88c59300663fea1e19 = L.marker(
+                [51.218, 4.452],
+                {
+}
+            ).addTo(map_0a7c1bf39323a65a0f9c6c88357b635f);
+        
+    
+            var icon_9a0dbfdf89223efd0798ebcba0e73511 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1095ea4afa3a68ed0a4e7b8f612e093d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4baefa6dbdca466f654cdf3db473228f = $(`<div id="html_4baefa6dbdca466f654cdf3db473228f" style="width: 100.0%; height: 100.0%;">Customer 11: Berchem<br>Lon: 4.4520</div>`)[0];
+                popup_1095ea4afa3a68ed0a4e7b8f612e093d.setContent(html_4baefa6dbdca466f654cdf3db473228f);
+            
+        
+
+        marker_9ca8498478ff1c88c59300663fea1e19.bindPopup(popup_1095ea4afa3a68ed0a4e7b8f612e093d)
+        ;
+
+        
+    
+    
+            marker_9ca8498478ff1c88c59300663fea1e19.bindTooltip(
+                `<div>
+                     Customer 11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9ca8498478ff1c88c59300663fea1e19.setIcon(icon_9a0dbfdf89223efd0798ebcba0e73511);
+            
+</script>
+</html>

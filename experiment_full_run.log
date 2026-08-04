@@ -1,0 +1,52 @@
+========================================
+Direct Statistical Experiment Runner
+========================================
+
+Configuration:
+  Instances: 20
+  Modes: 2
+  Replications per instance-mode: 10
+  Total runs: 400
+
+Processing: actual_instance1.txt
+  Mode: adaptive
+    [Rep 1] seed=5001 ... cost=Inf, time=0.0s ✓
+    [Rep 2] seed=5002 ... cost=Inf, time=0.0s ✓
+    [Rep 3] seed=5003 ... cost=Inf, time=0.0s ✓
+    [Rep 4] seed=5004 ... cost=Inf, time=0.0s ✓
+    [Rep 5] seed=5005 ... cost=Inf, time=0.0s ✓
+    [Rep 6] seed=5006 ... cost=Inf, time=0.0s ✓
+    [Rep 7] seed=5007 ... cost=Inf, time=0.0s ✓
+    [Rep 8] seed=5008 ... cost=Inf, time=0.0s ✓
+    [Rep 9] seed=5009 ... cost=Inf, time=0.0s ✓
+    [Rep 10] seed=5010 ... cost=Inf, time=0.0s ✓
+
+  Mode: uniform
+    [Rep 1] seed=5001 ... cost=Inf, time=0.0s ✓
+    [Rep 2] seed=5002 ... cost=Inf, time=0.0s ✓
+    [Rep 3] seed=5003 ... cost=Inf, time=0.0s ✓
+    [Rep 4] seed=5004 ... cost=Inf, time=0.0s ✓
+    [Rep 5] seed=5005 ... cost=Inf, time=0.0s ✓
+    [Rep 6] seed=5006 ... cost=Inf, time=0.0s ✓
+    [Rep 7] seed=5007 ... cost=Inf, time=0.0s ✓
+    [Rep 8] seed=5008 ... cost=Inf, time=0.0s ✓
+    [Rep 9] seed=5009 ... cost=Inf, time=0.0s ✓
+    [Rep 10] seed=5010 ... cost=Inf, time=0.0s ✓
+
+Processing: actual_instance1_limittw.txt
+  Mode: adaptive
+    [Rep 1] seed=5001 ... cost=Inf, time=0.0s ✓
+    [Rep 2] seed=5002 ... cost=Inf, time=0.0s ✓
+    [Rep 3] seed=5003 ... cost=Inf, time=0.0s ✓
+    [Rep 4] seed=5004 ... cost=Inf, time=0.0s ✓
+    [Rep 5] seed=5005 ... cost=Inf, time=0.0s ✓
+    [Rep 6] seed=5006 ... cost=Inf, time=0.0s ✓
+    [Rep 7] seed=5007 ... cost=Inf, time=0.0s ✓
+    [Rep 8] seed=5008 ... cost=Inf, time=0.0s ✓
+    [Rep 9] seed=5009 ... cost=Inf, time=0.0s ✓
+    [Rep 10] seed=5010 ... cost=Inf, time=0.0s ✓
+
+  Mode: uniform
+    [Rep 1] seed=5001 ... cost=Inf, time=0.0s ✓
+    [Rep 2] seed=5002 ... cost=Inf, time=0.0s ✓
+    [Rep 3] seed=5003 ... 

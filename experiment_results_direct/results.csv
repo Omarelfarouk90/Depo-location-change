@@ -1,0 +1,5 @@
+instance,mode,replication,seed,cost,time,unserved
+actual_instance1.txt,adaptive,1,5001,89.34729800000001,53.04766321182251,0
+actual_instance1.txt,adaptive,2,5002,89.34729800000001,52.95450210571289,0
+actual_instance1.txt,adaptive,3,5003,89.34729800000001,52.86090803146362,0
+actual_instance1.txt,adaptive,4,5004,89.34729800000001,52.90057897567749,0

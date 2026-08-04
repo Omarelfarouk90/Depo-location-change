@@ -1,0 +1,129 @@
+================================================================================
+PILOT TEST: Statistical Framework Validation
+================================================================================
+
+Step 1: Checking file structure...
+┌ Warning: Assignment to `all_present` in soft scope is ambiguous because a global variable by the same name exists: `all_present` will be treated as a new local. Disambiguate by using `local all_present` to suppress this warning or `global all_present` to assign to the existing global variable.
+└ @ /mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/pilot_test.jl:41
+  ✓ Found: statistical_experiment.jl
+  ✓ Found: statistical_analysis.jl
+  ✓ Found: plot_statistical_results.jl
+  ✓ Found: Metaheursitc_withoutRL/config_norl.jl
+  ✓ Found: Metaheursitc_withoutRL/avns_norl.jl
+
+Step 2: Checking data directory...
+  ✓ Found 23 instance files
+    Using first 2 for pilot test
+
+Step 3: Testing ADAPTIVE_MODE switching...
+  ✓ ADAPTIVE_MODE parameter found
+  ✓ ADAPTIVE_MODE switching works
+
+Step 4: Loading statistical experiment module...
+  ✓ statistical_experiment.jl loaded successfully
+
+Step 5: Running minimal pilot experiment...
+  Configuration:
+    - Instances: 2
+    - Replications: 5 per instance-variant
+    - Variants: adaptive, uniform
+    - Total runs: 20 (2 × 5 × 2)
+    - Expected duration: 5-10 minutes
+
+Starting pilot experiment...
+
+
+================================================================================
+Statistical Experiment: Adaptive vs Non-Adaptive Operator Selection
+================================================================================
+Started: 2026-02-10T12:03:39.008
+
+Configuration:
+  Instances: 2
+  Variants: ALNS_adaptive, ALNS_uniform
+  Replications per instance-variant: 5
+  Total runs: 20
+  Base seed: 2000
+  Convergence tracking: true
+  Output directory: /mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/experiment_results/pilot
+
+
+[1/2] Processing instance: actual_instance1.txt
+
+  Variant: ALNS_adaptive
+  [Rep 1] Running ALNS_adaptive on actual_instance1.txt (seed=2001)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "adaptive", 2001, 1, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 2] Running ALNS_adaptive on actual_instance1.txt (seed=2002)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "adaptive", 2002, 2, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 3] Running ALNS_adaptive on actual_instance1.txt (seed=2003)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "adaptive", 2003, 3, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 4] Running ALNS_adaptive on actual_instance1.txt (seed=2004)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "adaptive", 2004, 4, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 5] Running ALNS_adaptive on actual_instance1.txt (seed=2005)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "adaptive", 2005, 5, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+
+  Variant: ALNS_uniform
+  [Rep 1] Running ALNS_uniform on actual_instance1.txt (seed=2001)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "uniform", 2001, 1, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 2] Running ALNS_uniform on actual_instance1.txt (seed=2002)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "uniform", 2002, 2, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 3] Running ALNS_uniform on actual_instance1.txt (seed=2003)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "uniform", 2003, 3, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 4] Running ALNS_uniform on actual_instance1.txt (seed=2004)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "uniform", 2004, 4, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 5] Running ALNS_uniform on actual_instance1.txt (seed=2005)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance1.txt", "uniform", 2005, 5, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+
+[2/2] Processing instance: actual_instance10.txt
+
+  Variant: ALNS_adaptive
+  [Rep 1] Running ALNS_adaptive on actual_instance10.txt (seed=2001)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "adaptive", 2001, 1, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 2] Running ALNS_adaptive on actual_instance10.txt (seed=2002)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "adaptive", 2002, 2, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 3] Running ALNS_adaptive on actual_instance10.txt (seed=2003)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "adaptive", 2003, 3, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 4] Running ALNS_adaptive on actual_instance10.txt (seed=2004)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "adaptive", 2004, 4, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 5] Running ALNS_adaptive on actual_instance10.txt (seed=2005)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "adaptive", 2005, 5, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+
+  Variant: ALNS_uniform
+  [Rep 1] Running ALNS_uniform on actual_instance10.txt (seed=2001)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "uniform", 2001, 1, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 2] Running ALNS_uniform on actual_instance10.txt (seed=2002)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "uniform", 2002, 2, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 3] Running ALNS_uniform on actual_instance10.txt (seed=2003)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "uniform", 2003, 3, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 4] Running ALNS_uniform on actual_instance10.txt (seed=2004)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "uniform", 2004, 4, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+  [Rep 5] Running ALNS_uniform on actual_instance10.txt (seed=2005)
+    ERROR: MethodError(Main.run_alns_variant, ("/mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/data/actual_instance10.txt", "uniform", 2005, 5, Tuple{Float64, Float64}[], 1.0), 0x0000000000009794)
+
+================================================================================
+Experiment Complete!
+Total successful runs: 0/20
+Completed: 2026-02-10T12:03:39.186
+================================================================================
+
+Results saved to: /mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/experiment_results/pilot/experiment_results_final.json
+Summary saved to: /mnt/c/Users/omohammedelsherif/VRP-Grocery-update/VRP-Grocery-update/Grocery_vrp_structured/experiment_results/pilot/experiment_summary.txt
+
+================================================================================
+✓ PILOT TEST SUCCESSFUL!
+================================================================================
+
+Results:
+  - Completed runs: 0
+  - Expected runs: 20
+  - Success rate: ⚠ Low (0/20)
+
+Next steps:
+  1. Review pilot results in: experiment_results/pilot/
+  2. If successful, edit statistical_experiment.jl
+     - Increase instances (e.g., 5-10)
+     - Increase replications (e.g., 30-50)
+     - Add more variants if desired
+  3. Run full experiment:
+     ./run_statistical_experiments.sh all
+

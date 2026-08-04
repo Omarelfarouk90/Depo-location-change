@@ -1,0 +1,51 @@
+# Data structures for VRP Grocery Solver
+
+struct Depot
+    id::Int
+    x::Float64
+    y::Float64
+    ready::Float64
+    due::Float64
+    service::Float64
+    demands::Vector{Float64}
+    periods::Vector{Int}
+    vehicle_types::Vector{Int}
+end
+
+struct Customer
+    id::Int
+    x::Float64
+    y::Float64
+    ready::Float64
+    due::Float64
+    service::Float64
+    demands::Vector{Float64}
+    periods::Vector{Int}
+end
+
+struct Vehicle
+    id::Int
+    type_id::Int
+    start_depot::Int
+    end_depot::Int
+    capacity::Vector{Float64}
+    periods::Vector{Int}
+end
+
+struct VehicleType
+    id::Int
+    name::String
+    capacity_vec::Vector{Float64}
+    fixed_cost::Float64
+    variable_cost::Float64
+end
+
+mutable struct Route
+    vehicle_id::Int
+    period::Int
+    seq::Vector{Int}
+    load::Vector{Float64}
+    arrival_times::Vector{Float64}
+    wait_times::Vector{Float64}
+    cost::Float64
+end

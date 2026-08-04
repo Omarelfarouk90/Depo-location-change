@@ -1,0 +1,192 @@
+================================================================================
+STATISTICAL ANALYSIS: Instances 21-26
+================================================================================
+
+Loaded 180 results from instances 21-26
+
+
+================================================================================
+COMPREHENSIVE ANALYSIS: All Pairwise Comparisons
+================================================================================
+
+Variants: ALNS_adaptive, ALNS_uniform, ALNS_round_robin
+Number of pairwise comparisons: 3
+
+================================================================================
+OVERALL TEST: Kruskal-Wallis (Non-parametric ANOVA)
+================================================================================
+  Test: Kruskal-Wallis
+  Number of groups: 3
+  Sample sizes: [60, 60, 60]
+  H-statistic: 6.7760
+  Degrees of freedom: 2
+  p-value: 0.033776
+  Significant at α=0.05? YES ✓
+
+  Interpretation: At least one group differs significantly
+  → Proceed with pairwise comparisons to identify which variants differ
+
+================================================================================
+Pairwise Comparison: ALNS_adaptive vs ALNS_uniform
+================================================================================
+
+Data Summary:
+  Number of instances: 6
+  Mean difference (ALNS_adaptive - ALNS_uniform): 0.083
+  Std difference: 0.073
+  Median difference: 0.079
+
+--- Normality Test (Shapiro-Wilk) ---
+  W-statistic: 0.9544
+  p-value: 0.775340
+  Result: Data appears normal (fail to reject H0)
+
+  Mean interpretation:
+    → Positive mean: ALNS_uniform achieves LOWER cost (better)
+
+--- Wilcoxon Signed-Rank Test (Non-parametric) [RECOMMENDED] ---
+  W+ (positive ranks): 20.0
+  W- (negative ranks): 1.0
+  z-statistic: -1.9917
+  p-value: 0.046399
+  Significant at α=0.05? YES ✓
+
+--- Paired t-test (Parametric - for reference only) ---
+  t-statistic: 2.7859
+  p-value: 0.038632
+  95% CI: [0.006, 0.159]
+  Significant at α=0.05? YES ✓
+
+--- Effect Size (Cohen's d) ---
+  Cohen's d: 1.1373
+  |Cohen's d|: 1.1373
+  Interpretation: large
+
+--- Power Analysis ---
+  Sample size (n): 6
+  Effect size: 1.1373
+  Statistical power: 0.6102
+  Sufficient power (≥0.80)? NO
+  Minimum detectable effect (for power=0.80): 1.4346
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+  ✓ Wilcoxon test shows SIGNIFICANT difference (p < 0.05)
+  Effect size is large
+  → PRACTICAL and STATISTICAL significance confirmed ✓✓✓
+  → Both parametric and non-parametric tests agree
+================================================================================
+
+================================================================================
+Pairwise Comparison: ALNS_adaptive vs ALNS_round_robin
+================================================================================
+
+Data Summary:
+  Number of instances: 6
+  Mean difference (ALNS_adaptive - ALNS_round_robin): 0.202
+  Std difference: 0.148
+  Median difference: 0.230
+
+--- Normality Test (Shapiro-Wilk) ---
+  W-statistic: 0.9050
+  p-value: 0.404140
+  Result: Data appears normal (fail to reject H0)
+
+  Mean interpretation:
+    → Positive mean: ALNS_round_robin achieves LOWER cost (better)
+
+--- Wilcoxon Signed-Rank Test (Non-parametric) [RECOMMENDED] ---
+  W+ (positive ranks): 20.0
+  W- (negative ranks): 1.0
+  z-statistic: -1.9917
+  p-value: 0.046399
+  Significant at α=0.05? YES ✓
+
+--- Paired t-test (Parametric - for reference only) ---
+  t-statistic: 3.3464
+  p-value: 0.020409
+  95% CI: [0.047, 0.357]
+  Significant at α=0.05? YES ✓
+
+--- Effect Size (Cohen's d) ---
+  Cohen's d: 1.3662
+  |Cohen's d|: 1.3662
+  Interpretation: large
+
+--- Power Analysis ---
+  Sample size (n): 6
+  Effect size: 1.3662
+  Statistical power: 0.7621
+  Sufficient power (≥0.80)? NO
+  Minimum detectable effect (for power=0.80): 1.4346
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+  ✓ Wilcoxon test shows SIGNIFICANT difference (p < 0.05)
+  Effect size is large
+  → PRACTICAL and STATISTICAL significance confirmed ✓✓✓
+  → Both parametric and non-parametric tests agree
+================================================================================
+
+================================================================================
+Pairwise Comparison: ALNS_uniform vs ALNS_round_robin
+================================================================================
+
+Data Summary:
+  Number of instances: 6
+  Mean difference (ALNS_uniform - ALNS_round_robin): 0.119
+  Std difference: 0.093
+  Median difference: 0.136
+
+--- Normality Test (Shapiro-Wilk) ---
+  W-statistic: 0.8438
+  p-value: 0.140059
+  Result: Data appears normal (fail to reject H0)
+
+  Mean interpretation:
+    → Positive mean: ALNS_round_robin achieves LOWER cost (better)
+
+--- Wilcoxon Signed-Rank Test (Non-parametric) [RECOMMENDED] ---
+  W+ (positive ranks): 20.0
+  W- (negative ranks): 1.0
+  z-statistic: -1.9917
+  p-value: 0.046399
+  Significant at α=0.05? YES ✓
+
+--- Paired t-test (Parametric - for reference only) ---
+  t-statistic: 3.1300
+  p-value: 0.025956
+  95% CI: [0.021, 0.217]
+  Significant at α=0.05? YES ✓
+
+--- Effect Size (Cohen's d) ---
+  Cohen's d: 1.2778
+  |Cohen's d|: 1.2778
+  Interpretation: large
+
+--- Power Analysis ---
+  Sample size (n): 6
+  Effect size: 1.2778
+  Statistical power: 0.7076
+  Sufficient power (≥0.80)? NO
+  Minimum detectable effect (for power=0.80): 1.4346
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+  ✓ Wilcoxon test shows SIGNIFICANT difference (p < 0.05)
+  Effect size is large
+  → PRACTICAL and STATISTICAL significance confirmed ✓✓✓
+  → Both parametric and non-parametric tests agree
+================================================================================
+
+================================================================================
+MULTIPLE TESTING CORRECTION (Bonferroni)
+================================================================================
+  Original α: 0.05
+  Bonferroni-corrected α: 0.016667
+  Number of tests: 3
+  Significant after correction: 0
+
+================================================================================
+✓ Statistical Analysis Complete!
+================================================================================

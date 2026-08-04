@@ -1,0 +1,1608 @@
+Instace 1
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance1.txt
+Time limit: 50.0s
+Customers: 10
+Vehicles: 2
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 96.47
+[Iter 129] LNS NEW BEST 91.71 (destroy=shaw, repair=greedy, time=1.3s)
+[Iter 167] VNS NEW BEST 90.75 (K=1, op=relocate, time=1.4s)
+[Iter 169] VNS NEW BEST 90.75 (K=3, op=twoopt, time=1.4s)
+[Iter 170] VNS NEW BEST 90.74 (K=2, op=relocate, time=1.4s)
+[Iter 171] LNS NEW BEST 89.35 (destroy=related, repair=regret3, time=1.4s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 3
+LNS improvements: 2
+Total iterations: 110463
+
+VNS Operator Performance:
+  twoopt: score=9.53, attempts=24458, avg=0.000
+  swap: score=9.30, attempts=24379, avg=0.000
+  relocate: score=9.31, attempts=24805, avg=0.000
+
+LNS Destroy Operator Performance:
+  random: score=25.75, attempts=8679, avg=0.003
+  worst: score=26.60, attempts=10263, avg=0.003
+  related: score=24.18, attempts=9327, avg=0.003
+  shaw: score=24.88, attempts=8552, avg=0.003
+
+LNS Repair Operator Performance:
+  greedy: score=25.94, attempts=11316, avg=0.002
+  regret2: score=24.62, attempts=12256, avg=0.002
+  regret3: score=31.05, attempts=13249, avg=0.002
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.3 seconds
+Total Cost: 89.35
+Number of Used Routes: 2
+Operator Scores: Dict("twoopt" => 9.53, "swap" => 9.3, "relocate" => 9.31)
+
+--- Route Details ---
+Route 1: period=1, vehicle=102, total_cost=56.59
+  Sequence: 1 → 2 → 3 → 10 → 4 → 8 → 9 → 6 → 1
+
+Route 2: period=1, vehicle=101, total_cost=32.76
+  Sequence: 0 → 11 → 7 → 5 → 0
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+
+[Iter 3723] LNS NEW BEST 87.22 (destroy=random, repair=greedy, time=3.0s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 5
+LNS improvements: 5
+Total iterations: 126747
+
+VNS Operator Performance:
+  twoopt: score=9.57, attempts=28143, avg=0.000
+  swap: score=9.23, attempts=28297, avg=0.000
+  relocate: score=9.50, attempts=28058, avg=0.000
+
+LNS Destroy Operator Performance:
+  random: score=19.17, attempts=10988, avg=0.002
+  worst: score=25.93, attempts=11311, avg=0.002
+  related: score=21.74, attempts=10014, avg=0.002
+  shaw: score=17.36, attempts=9936, avg=0.002
+
+LNS Repair Operator Performance:
+  greedy: score=23.55, attempts=13323, avg=0.002
+  regret2: score=25.10, attempts=14609, avg=0.002
+  regret3: score=22.58, attempts=14317, avg=0.002
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.4 seconds
+Total Cost: 87.22
+Number of Used Routes: 2
+
+
+Instance: actual_instance2.txt
+Time limit: 50.0s
+Customers: 10
+Vehicles: 3
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 110.61
+[Iter 2] VNS NEW BEST 107.44 (K=2, op=relocate, time=0.8s)
+[Iter 4] VNS NEW BEST 95.20 (K=2, op=swap, time=1.0s)
+[Iter 6] LNS NEW BEST 94.92 (destroy=related, repair=regret3, time=1.1s)
+[Iter 18] LNS NEW BEST 92.99 (destroy=related, repair=regret3, time=1.1s)
+[Iter 22] VNS NEW BEST 92.77 (K=1, op=twoopt, time=1.1s)
+[Iter 33] LNS NEW BEST 92.77 (destroy=related, repair=regret3, time=1.1s)
+[Iter 3719] VNS NEW BEST 91.63 (K=3, op=twoopt, time=2.6s)
+[Iter 3720] LNS NEW BEST 87.69 (destroy=shaw, repair=regret3, time=2.6s)
+[Iter 3721] VNS NEW BEST 87.45 (K=2, op=swap, time=2.6s)
+[Iter 3723] LNS NEW BEST 87.22 (destroy=random, repair=greedy, time=2.6s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 5
+LNS improvements: 5
+Total iterations: 134964
+
+VNS Operator Performance:
+  twoopt: score=9.39, attempts=29957, avg=0.000
+  swap: score=9.56, attempts=30131, avg=0.000
+  relocate: score=9.21, attempts=29888, avg=0.000
+
+LNS Destroy Operator Performance:
+  random: score=22.43, attempts=11727, avg=0.002
+  worst: score=16.60, attempts=12030, avg=0.001
+  related: score=19.47, attempts=10609, avg=0.002
+  shaw: score=18.28, attempts=10622, avg=0.002
+
+LNS Repair Operator Performance:
+  greedy: score=18.29, attempts=14138, avg=0.001
+  regret2: score=21.75, attempts=15547, avg=0.001
+  regret3: score=22.36, attempts=15303, avg=0.001
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.1 seconds
+Total Cost: 87.22
+Number of Used Routes: 2
+Operator Scores: Dict("twoopt" => 9.39, "swap" => 9.56, "relocate" => 9.21)
+
+--- Route Details ---
+Route 1: period=1, vehicle=103, total_cost=31.50
+  Sequence: 0 → 2 → 6 → 5 → 0
+
+Route 2: period=1, vehicle=101, total_cost=55.72
+  Sequence: 1 → 3 → 9 → 11 → 8 → 7 → 4 → 10 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+
+Instance: actual_instance3.txt
+Time limit: 50.0s
+Customers: 10
+Vehicles: 4
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 162.03
+[Iter 1] VNS NEW BEST 133.18 (K=1, op=relocate, time=0.8s)
+[Iter 6] LNS NEW BEST 132.65 (destroy=random, repair=regret3, time=1.1s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 1
+LNS improvements: 1
+Total iterations: 137243
+
+VNS Operator Performance:
+  twoopt: score=9.33, attempts=30519, avg=0.000
+  swap: score=9.59, attempts=30600, avg=0.000
+  relocate: score=9.24, attempts=30377, avg=0.000
+
+LNS Destroy Operator Performance:
+  random: score=23.80, attempts=13432, avg=0.002
+  worst: score=19.61, attempts=8991, avg=0.002
+  related: score=15.18, attempts=11327, avg=0.001
+  shaw: score=27.28, attempts=11997, avg=0.002
+
+LNS Repair Operator Performance:
+  greedy: score=18.42, attempts=14586, avg=0.001
+  regret2: score=31.91, attempts=20554, avg=0.002
+  regret3: score=13.22, attempts=10607, avg=0.001
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.2 seconds
+Total Cost: 132.65
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.33, "swap" => 9.59, "relocate" => 9.24)
+
+--- Route Details ---
+Route 1: period=1, vehicle=102, total_cost=45.87
+  Sequence: 1 → 2 → 7 → 11 → 4 → 6 → 1
+
+Route 2: period=1, vehicle=106, total_cost=35.79
+  Sequence: 0 → 5 → 0
+
+Route 3: period=2, vehicle=104, total_cost=50.99
+  Sequence: 1 → 3 → 10 → 9 → 8 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+Instance: actual_instance4.txt
+Time limit: 50.0s
+Customers: 10
+Vehicles: 4
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 129.28
+[Iter 2] VNS NEW BEST 128.52 (K=3, op=swap, time=0.9s)
+[Iter 4] VNS NEW BEST 128.21 (K=2, op=relocate, time=1.2s)
+[Iter 6] LNS NEW BEST 128.19 (destroy=worst, repair=regret2, time=1.2s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 2
+LNS improvements: 1
+Total iterations: 79498
+
+VNS Operator Performance:
+  twoopt: score=9.50, attempts=17526, avg=0.001
+  swap: score=9.41, attempts=17738, avg=0.001
+  relocate: score=9.52, attempts=17735, avg=0.001
+
+LNS Destroy Operator Performance:
+  random: score=23.59, attempts=7681, avg=0.003
+  worst: score=23.58, attempts=7158, avg=0.003
+  related: score=5.36, attempts=2885, avg=0.002
+  shaw: score=29.55, attempts=8775, avg=0.003
+
+LNS Repair Operator Performance:
+  greedy: score=19.77, attempts=8493, avg=0.002
+  regret2: score=27.58, attempts=9341, avg=0.003
+  regret3: score=28.30, attempts=8665, avg=0.003
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.1 seconds
+Total Cost: 128.19
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.5, "swap" => 9.41, "relocate" => 9.52)
+
+--- Route Details ---
+Route 1: period=1, vehicle=104, total_cost=28.03
+  Sequence: 1 → 9 → 11 → 1
+
+Route 2: period=1, vehicle=102, total_cost=51.93
+  Sequence: 1 → 7 → 6 → 4 → 2 → 1
+
+Route 3: period=2, vehicle=105, total_cost=48.24
+  Sequence: 1 → 10 → 5 → 3 → 8 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+Instance: actual_instance5.txt
+Time limit: 50.0s
+Customers: 10
+Vehicles: 4
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 154.94
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 0
+LNS improvements: 0
+Total iterations: 228148
+
+VNS Operator Performance:
+  twoopt: score=9.53, attempts=50467, avg=0.000
+  swap: score=9.35, attempts=50792, avg=0.000
+  relocate: score=9.49, attempts=50840, avg=0.000
+
+LNS Destroy Operator Performance:
+  random: score=25.00, attempts=18684, avg=0.001
+  worst: score=21.27, attempts=18213, avg=0.001
+  related: score=23.72, attempts=18872, avg=0.001
+  shaw: score=25.92, attempts=20280, avg=0.001
+
+LNS Repair Operator Performance:
+  greedy: score=22.53, attempts=24485, avg=0.001
+  regret2: score=31.85, attempts=29601, avg=0.001
+  regret3: score=21.69, attempts=21963, avg=0.001
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.0 seconds
+Total Cost: 154.94
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.53, "swap" => 9.35, "relocate" => 9.49)
+
+--- Route Details ---
+Route 1: period=1, vehicle=105, total_cost=54.52
+  Sequence: 1 → 8 → 11 → 1
+
+Route 2: period=2, vehicle=103, total_cost=43.72
+  Sequence: 1 → 9 → 5 → 4 → 2 → 1
+
+Route 3: period=3, vehicle=102, total_cost=56.71
+  Sequence: 1 → 3 → 10 → 6 → 7 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+Instance: actual_instance6.txt
+Time limit: 50.0s
+Customers: 10
+Vehicles: 6
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 225.22
+[Iter 1] VNS NEW BEST 190.60 (K=3, op=relocate, time=0.8s)
+[Iter 2] VNS NEW BEST 163.68 (K=2, op=swap, time=0.8s)
+[Iter 3] LNS NEW BEST 162.98 (destroy=random, repair=regret3, time=1.0s)
+[Iter 4] VNS NEW BEST 160.38 (K=1, op=relocate, time=1.0s)
+[Iter 8] VNS NEW BEST 135.43 (K=3, op=swap, time=1.0s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 4
+LNS improvements: 1
+Total iterations: 232064
+
+VNS Operator Performance:
+  twoopt: score=9.41, attempts=51811, avg=0.000
+  swap: score=9.34, attempts=51686, avg=0.000
+  relocate: score=9.48, attempts=51213, avg=0.000
+
+LNS Destroy Operator Performance:
+  random: score=10.46, attempts=10981, avg=0.001
+  worst: score=31.65, attempts=32614, avg=0.001
+  related: score=12.85, attempts=15341, avg=0.001
+  shaw: score=15.79, attempts=18418, avg=0.001
+
+LNS Repair Operator Performance:
+  greedy: score=21.69, attempts=25923, avg=0.001
+  regret2: score=23.83, attempts=25466, avg=0.001
+  regret3: score=21.22, attempts=25965, avg=0.001
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.2 seconds
+Total Cost: 135.43
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.41, "swap" => 9.34, "relocate" => 9.48)
+
+--- Route Details ---
+Route 1: period=1, vehicle=102, total_cost=52.60
+  Sequence: 1 → 9 → 5 → 4 → 1
+
+Route 2: period=2, vehicle=103, total_cost=35.65
+  Sequence: 0 → 10 → 11 → 3 → 0
+
+Route 3: period=3, vehicle=106, total_cost=47.19
+  Sequence: 1 → 7 → 2 → 8 → 6 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+Instance: actual_instance7.txt
+Time limit: 50.0s
+Customers: 20
+Vehicles: 3
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 157.08
+[Iter 1] VNS NEW BEST 135.34 (K=3, op=relocate, time=0.8s)
+[Iter 3] LNS NEW BEST 125.98 (destroy=random, repair=regret3, time=1.0s)
+[Iter 6] LNS NEW BEST 120.44 (destroy=random, repair=regret3, time=1.0s)
+[Iter 12] LNS NEW BEST 120.28 (destroy=random, repair=greedy, time=1.1s)
+[Iter 15] LNS NEW BEST 114.12 (destroy=random, repair=regret3, time=1.1s)
+[Iter 18] LNS NEW BEST 111.10 (destroy=random, repair=greedy, time=1.1s)
+[Iter 24] LNS NEW BEST 110.64 (destroy=random, repair=greedy, time=1.2s)
+[Iter 72] LNS NEW BEST 109.54 (destroy=worst, repair=regret3, time=1.4s)
+[Iter 75] LNS NEW BEST 109.54 (destroy=random, repair=regret3, time=1.4s)
+[Iter 7362] LNS NEW BEST 108.80 (destroy=related, repair=regret3, time=31.6s)
+[Iter 7365] LNS NEW BEST 108.69 (destroy=random, repair=regret3, time=31.7s)
+[Iter 7515] LNS NEW BEST 107.98 (destroy=related, repair=greedy, time=32.3s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 1
+LNS improvements: 11
+Total iterations: 12321
+
+VNS Operator Performance:
+  twoopt: score=9.36, attempts=2646, avg=0.004
+  swap: score=9.26, attempts=2743, avg=0.003
+  relocate: score=9.40, attempts=2825, avg=0.003
+
+LNS Destroy Operator Performance:
+  random: score=18.96, attempts=1170, avg=0.016
+  worst: score=24.62, attempts=1235, avg=0.020
+  related: score=18.63, attempts=407, avg=0.046
+  shaw: score=24.05, attempts=1295, avg=0.019
+
+LNS Repair Operator Performance:
+  greedy: score=24.40, attempts=1236, avg=0.020
+  regret2: score=24.55, attempts=1418, avg=0.017
+  regret3: score=22.90, attempts=1453, avg=0.016
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.2 seconds
+Total Cost: 107.98
+Number of Used Routes: 2
+Operator Scores: Dict("twoopt" => 9.36, "swap" => 9.26, "relocate" => 9.4)
+
+--- Route Details ---
+Route 1: period=1, vehicle=104, total_cost=47.20
+  Sequence: 1 → 17 → 9 → 7 → 5 → 11 → 18 → 21 → 13 → 1
+
+Route 2: period=1, vehicle=102, total_cost=60.79
+  Sequence: 1 → 12 → 16 → 10 → 4 → 14 → 3 → 20 → 19 → 8 → 15 → 2 → 6 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance8.txt
+Time limit: 50.0s
+Customers: 20
+Vehicles: 2
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 125.44
+[Iter 1] VNS NEW BEST 125.06 (K=1, op=relocate, time=0.8s)
+[Iter 2] VNS NEW BEST 121.58 (K=1, op=relocate, time=0.8s)
+[Iter 14] VNS NEW BEST 121.43 (K=1, op=twoopt, time=1.1s)
+[Iter 18] LNS NEW BEST 117.21 (destroy=shaw, repair=regret3, time=1.3s)
+[Iter 21] LNS NEW BEST 114.58 (destroy=shaw, repair=regret3, time=1.3s)
+[Iter 24] LNS NEW BEST 111.98 (destroy=random, repair=regret3, time=1.3s)
+[Iter 30] LNS NEW BEST 111.89 (destroy=random, repair=regret3, time=1.3s)
+[Iter 504] LNS NEW BEST 111.88 (destroy=random, repair=greedy, time=3.6s)
+[Iter 510] LNS NEW BEST 111.88 (destroy=worst, repair=greedy, time=3.6s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 3
+LNS improvements: 6
+Total iterations: 10072
+
+VNS Operator Performance:
+  twoopt: score=9.18, attempts=2247, avg=0.004
+  swap: score=9.41, attempts=2218, avg=0.004
+  relocate: score=9.46, attempts=2250, avg=0.004
+
+LNS Destroy Operator Performance:
+  random: score=23.50, attempts=1230, avg=0.019
+  worst: score=6.27, attempts=481, avg=0.013
+  related: score=7.68, attempts=272, avg=0.028
+  shaw: score=29.49, attempts=1374, avg=0.021
+
+LNS Repair Operator Performance:
+  greedy: score=22.98, attempts=1107, avg=0.021
+  regret2: score=23.75, attempts=1210, avg=0.020
+  regret3: score=23.26, attempts=1040, avg=0.022
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.0 seconds
+Total Cost: 111.88
+Number of Used Routes: 2
+Operator Scores: Dict("twoopt" => 9.18, "swap" => 9.41, "relocate" => 9.46)
+
+--- Route Details ---
+Route 1: period=1, vehicle=104, total_cost=65.42
+  Sequence: 1 → 13 → 18 → 4 → 3 → 5 → 11 → 7 → 9 → 14 → 15 → 2 → 16 → 1
+
+Route 2: period=1, vehicle=102, total_cost=46.46
+  Sequence: 1 → 20 → 12 → 6 → 19 → 10 → 21 → 17 → 8 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance9.txt
+Time limit: 50.0s
+Customers: 20
+Vehicles: 2
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 119.04
+[Iter 3] LNS NEW BEST 118.75 (destroy=shaw, repair=greedy, time=1.0s)
+[Iter 6] LNS NEW BEST 118.74 (destroy=shaw, repair=regret3, time=1.0s)
+[Iter 48] LNS NEW BEST 117.73 (destroy=related, repair=greedy, time=1.1s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 0
+LNS improvements: 3
+Total iterations: 41919
+
+VNS Operator Performance:
+  twoopt: score=9.45, attempts=9485, avg=0.001
+  swap: score=9.67, attempts=9316, avg=0.001
+  relocate: score=9.32, attempts=9145, avg=0.001
+
+LNS Destroy Operator Performance:
+  random: score=28.26, attempts=4384, avg=0.006
+  worst: score=2.04, attempts=198, avg=0.010
+  related: score=16.13, attempts=3928, avg=0.004
+  shaw: score=26.40, attempts=5463, avg=0.005
+
+LNS Repair Operator Performance:
+  greedy: score=22.22, attempts=4309, avg=0.005
+  regret2: score=25.01, attempts=4519, avg=0.006
+  regret3: score=25.37, attempts=5145, avg=0.005
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.0 seconds
+Total Cost: 117.73
+Number of Used Routes: 2
+Operator Scores: Dict("twoopt" => 9.45, "swap" => 9.67, "relocate" => 9.32)
+
+--- Route Details ---
+Route 1: period=1, vehicle=104, total_cost=63.22
+  Sequence: 1 → 17 → 8 → 10 → 16 → 12 → 20 → 6 → 14 → 11 → 19 → 9 → 21 → 1
+
+Route 2: period=2, vehicle=102, total_cost=54.51
+  Sequence: 1 → 5 → 2 → 3 → 13 → 7 → 15 → 18 → 4 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance10.txt
+Time limit: 50.0s
+Customers: 20
+Vehicles: 2
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 121.54
+[Iter 9] LNS NEW BEST 121.07 (destroy=related, repair=regret2, time=1.0s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 0
+LNS improvements: 1
+Total iterations: 40332
+
+VNS Operator Performance:
+  twoopt: score=9.44, attempts=9035, avg=0.001
+  swap: score=9.32, attempts=8837, avg=0.001
+  relocate: score=9.33, attempts=9016, avg=0.001
+
+LNS Destroy Operator Performance:
+  random: score=26.07, attempts=3544, avg=0.007
+  worst: score=27.04, attempts=4067, avg=0.007
+  related: score=19.63, attempts=2482, avg=0.008
+  shaw: score=19.12, attempts=3351, avg=0.006
+
+LNS Repair Operator Performance:
+  greedy: score=22.20, attempts=3742, avg=0.006
+  regret2: score=29.07, attempts=5331, avg=0.005
+  regret3: score=23.93, attempts=4371, avg=0.005
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 53.0 seconds
+Total Cost: 121.07
+Number of Used Routes: 2
+Operator Scores: Dict("twoopt" => 9.44, "swap" => 9.32, "relocate" => 9.33)
+
+--- Route Details ---
+Route 1: period=1, vehicle=102, total_cost=59.81
+  Sequence: 1 → 10 → 15 → 14 → 5 → 16 → 9 → 3 → 18 → 1
+
+Route 2: period=2, vehicle=104, total_cost=61.26
+  Sequence: 1 → 13 → 21 → 11 → 4 → 8 → 12 → 20 → 2 → 6 → 19 → 17 → 7 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance11.txt
+Time limit: 50.0s
+Customers: 20
+Vehicles: 5
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 213.35
+[Iter 1] VNS NEW BEST 211.76 (K=1, op=relocate, time=0.8s)
+[Iter 6] LNS NEW BEST 210.93 (destroy=random, repair=regret3, time=1.1s)
+[Iter 22] VNS NEW BEST 194.68 (K=3, op=relocate, time=1.1s)
+[Iter 24] LNS NEW BEST 194.46 (destroy=worst, repair=regret3, time=1.2s)
+[Iter 27] LNS NEW BEST 186.01 (destroy=random, repair=regret3, time=1.2s)
+[Iter 33] LNS NEW BEST 185.85 (destroy=random, repair=regret3, time=1.2s)
+[Iter 43] VNS NEW BEST 165.07 (K=3, op=relocate, time=1.2s)
+[Iter 45] LNS NEW BEST 164.69 (destroy=random, repair=regret3, time=1.2s)
+[Iter 48] LNS NEW BEST 161.29 (destroy=random, repair=regret3, time=1.2s)
+[Iter 51] LNS NEW BEST 160.25 (destroy=random, repair=regret3, time=1.2s)
+[Iter 63] LNS NEW BEST 159.72 (destroy=worst, repair=regret3, time=1.2s)
+[Iter 66] LNS NEW BEST 159.70 (destroy=random, repair=regret3, time=1.2s)
+[Iter 88] VNS NEW BEST 159.28 (K=2, op=relocate, time=1.3s)
+[Iter 90] LNS NEW BEST 159.23 (destroy=random, repair=regret3, time=1.4s)
+[Iter 96] LNS NEW BEST 159.21 (destroy=random, repair=regret3, time=1.4s)
+[Iter 372] LNS NEW BEST 159.18 (destroy=random, repair=greedy, time=1.6s)
+[Iter 387] LNS NEW BEST 159.14 (destroy=random, repair=regret3, time=1.6s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 4
+LNS improvements: 13
+Total iterations: 30818
+
+VNS Operator Performance:
+  twoopt: score=9.26, attempts=6779, avg=0.001
+  swap: score=9.51, attempts=6849, avg=0.001
+  relocate: score=9.61, attempts=6918, avg=0.001
+
+LNS Destroy Operator Performance:
+  random: score=17.26, attempts=2761, avg=0.006
+  worst: score=25.96, attempts=3066, avg=0.008
+  related: score=18.84, attempts=2182, avg=0.009
+  shaw: score=19.78, attempts=2263, avg=0.009
+
+LNS Repair Operator Performance:
+  greedy: score=23.58, attempts=3552, avg=0.007
+  regret2: score=26.17, attempts=3846, avg=0.007
+  regret3: score=18.10, attempts=2874, avg=0.006
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 6841.1 seconds
+Total Cost: 159.14
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.26, "swap" => 9.51, "relocate" => 9.61)
+
+--- Route Details ---
+Route 1: period=1, vehicle=102, total_cost=43.42
+  Sequence: 1 → 10 → 9 → 3 → 21 → 14 → 1
+
+Route 2: period=2, vehicle=103, total_cost=57.55
+  Sequence: 0 → 5 → 12 → 11 → 15 → 6 → 2 → 18 → 13 → 0
+
+Route 3: period=3, vehicle=105, total_cost=58.17
+  Sequence: 0 → 7 → 8 → 17 → 20 → 4 → 16 → 19 → 0
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+Instance: actual_instance12.txt
+Time limit: 50.0s
+Customers: 20
+Vehicles: 3
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 165.27
+[Iter 1] VNS NEW BEST 165.26 (K=2, op=relocate, time=0.5s)
+[Iter 3] LNS NEW BEST 164.94 (destroy=shaw, repair=regret3, time=0.7s)
+[Iter 6] LNS NEW BEST 164.42 (destroy=shaw, repair=regret3, time=0.7s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 1
+LNS improvements: 2
+Total iterations: 72783
+
+VNS Operator Performance:
+  twoopt: score=9.29, attempts=16313, avg=0.001
+  swap: score=9.33, attempts=16046, avg=0.001
+  relocate: score=9.53, attempts=16163, avg=0.001
+
+LNS Destroy Operator Performance:
+  random: score=13.81, attempts=5455, avg=0.003
+  worst: score=25.69, attempts=7589, avg=0.003
+  related: score=22.54, attempts=5559, avg=0.004
+  shaw: score=20.86, attempts=5658, avg=0.004
+
+LNS Repair Operator Performance:
+  greedy: score=14.07, attempts=5805, avg=0.002
+  regret2: score=22.89, attempts=9078, avg=0.003
+  regret3: score=29.32, attempts=9378, avg=0.003
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.1 seconds
+Total Cost: 164.42
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.29, "swap" => 9.33, "relocate" => 9.53)
+
+--- Route Details ---
+Route 1: period=1, vehicle=102, total_cost=56.10
+  Sequence: 1 → 14 → 15 → 17 → 8 → 6 → 1
+
+Route 2: period=2, vehicle=101, total_cost=49.30
+  Sequence: 1 → 3 → 10 → 9 → 12 → 11 → 16 → 1
+
+Route 3: period=3, vehicle=103, total_cost=59.02
+  Sequence: 1 → 18 → 7 → 19 → 5 → 21 → 20 → 13 → 4 → 2 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance13.txt
+Time limit: 50.0s
+Customers: 20
+Vehicles: 6
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 216.43
+[Iter 4] VNS NEW BEST 193.48 (K=3, op=swap, time=0.6s)
+[Iter 9] LNS NEW BEST 190.69 (destroy=related, repair=greedy, time=0.7s)
+[Iter 23] VNS NEW BEST 174.98 (K=3, op=relocate, time=0.7s)
+[Iter 25] VNS NEW BEST 173.97 (K=1, op=twoopt, time=0.7s)
+[Iter 27] LNS NEW BEST 165.64 (destroy=random, repair=regret3, time=0.7s)
+[Iter 51] LNS NEW BEST 165.13 (destroy=random, repair=regret2, time=0.8s)
+[Iter 58] VNS NEW BEST 164.93 (K=2, op=swap, time=0.8s)
+[Iter 61] VNS NEW BEST 164.88 (K=3, op=twoopt, time=0.8s)
+[Iter 63] LNS NEW BEST 164.86 (destroy=related, repair=regret2, time=0.8s)
+[Iter 69] LNS NEW BEST 164.63 (destroy=random, repair=regret2, time=0.8s)
+[Iter 76] VNS NEW BEST 164.59 (K=1, op=swap, time=0.8s)
+[Iter 93] LNS NEW BEST 163.80 (destroy=related, repair=regret3, time=0.8s)
+[Iter 6135] LNS NEW BEST 163.66 (destroy=random, repair=regret3, time=3.6s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 6
+LNS improvements: 7
+Total iterations: 95325
+
+VNS Operator Performance:
+  twoopt: score=9.47, attempts=21222, avg=0.000
+  swap: score=9.20, attempts=21196, avg=0.000
+  relocate: score=9.56, attempts=21132, avg=0.000
+
+LNS Destroy Operator Performance:
+  random: score=13.25, attempts=6917, avg=0.002
+  worst: score=16.14, attempts=9671, avg=0.002
+  related: score=15.88, attempts=8286, avg=0.002
+  shaw: score=16.11, attempts=6901, avg=0.002
+
+LNS Repair Operator Performance:
+  greedy: score=15.75, attempts=11495, avg=0.001
+  regret2: score=19.59, attempts=12693, avg=0.002
+  regret3: score=11.19, attempts=7587, avg=0.001
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.0 seconds
+Total Cost: 163.66
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.47, "swap" => 9.2, "relocate" => 9.56)
+
+--- Route Details ---
+Route 1: period=1, vehicle=102, total_cost=68.35
+  Sequence: 1 → 10 → 7 → 4 → 12 → 6 → 11 → 19 → 20 → 1
+
+Route 2: period=2, vehicle=103, total_cost=39.18
+  Sequence: 0 → 13 → 21 → 15 → 2 → 3 → 0
+
+Route 3: period=3, vehicle=105, total_cost=56.12
+  Sequence: 1 → 8 → 5 → 9 → 17 → 18 → 14 → 16 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+
+Instance: actual_instance14.txt
+Time limit: 50.0s
+Customers: 30
+Vehicles: 4
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 207.07
+[Iter 1] VNS NEW BEST 172.35 (K=2, op=relocate, time=0.6s)
+[Iter 3] LNS NEW BEST 165.36 (destroy=related, repair=regret3, time=0.8s)
+[Iter 8] VNS NEW BEST 165.25 (K=1, op=relocate, time=0.8s)
+[Iter 9] LNS NEW BEST 162.05 (destroy=related, repair=regret2, time=0.8s)
+[Iter 13] VNS NEW BEST 159.30 (K=1, op=relocate, time=0.8s)
+[Iter 14] VNS NEW BEST 158.88 (K=1, op=swap, time=0.8s)
+[Iter 16] VNS NEW BEST 158.53 (K=1, op=swap, time=0.9s)
+[Iter 18] LNS NEW BEST 158.43 (destroy=related, repair=regret3, time=0.9s)
+[Iter 21] LNS NEW BEST 154.99 (destroy=related, repair=regret3, time=0.9s)
+[Iter 32] VNS NEW BEST 153.66 (K=1, op=relocate, time=1.0s)
+[Iter 36] LNS NEW BEST 153.18 (destroy=related, repair=regret3, time=1.0s)
+[Iter 42] LNS NEW BEST 151.48 (destroy=related, repair=regret3, time=1.1s)
+[Iter 43] VNS NEW BEST 151.13 (K=1, op=swap, time=1.1s)
+[Iter 54] LNS NEW BEST 150.98 (destroy=related, repair=regret3, time=1.1s)
+[Iter 59] VNS NEW BEST 150.79 (K=1, op=swap, time=1.2s)
+[Iter 78] LNS NEW BEST 149.67 (destroy=worst, repair=regret3, time=1.3s)
+[Iter 93] LNS NEW BEST 145.47 (destroy=related, repair=regret2, time=1.4s)
+[Iter 94] VNS NEW BEST 145.47 (K=1, op=swap, time=1.4s)
+[Iter 102] LNS NEW BEST 142.42 (destroy=related, repair=regret3, time=1.5s)
+[Iter 186] LNS NEW BEST 141.16 (destroy=related, repair=regret3, time=2.0s)
+[Iter 201] LNS NEW BEST 141.10 (destroy=related, repair=regret2, time=2.0s)
+[Iter 577] VNS NEW BEST 141.04 (K=1, op=twoopt, time=4.0s)
+[Iter 933] LNS NEW BEST 140.49 (destroy=related, repair=regret3, time=6.2s)
+[Iter 1299] LNS NEW BEST 140.49 (destroy=shaw, repair=regret2, time=8.2s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 10
+LNS improvements: 14
+Total iterations: 9534
+
+VNS Operator Performance:
+  twoopt: score=9.15, attempts=2118, avg=0.004
+  swap: score=9.63, attempts=2121, avg=0.005
+  relocate: score=9.21, attempts=2117, avg=0.004
+
+LNS Destroy Operator Performance:
+  random: score=14.26, attempts=648, avg=0.022
+  worst: score=22.09, attempts=1116, avg=0.020
+  related: score=12.76, attempts=637, avg=0.020
+  shaw: score=17.57, attempts=777, avg=0.023
+
+LNS Repair Operator Performance:
+  greedy: score=14.64, attempts=592, avg=0.025
+  regret2: score=21.59, attempts=1234, avg=0.017
+  regret3: score=19.79, attempts=1352, avg=0.015
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.1 seconds
+Total Cost: 140.49
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.15, "swap" => 9.63, "relocate" => 9.21)
+
+--- Route Details ---
+Route 1: period=1, vehicle=104, total_cost=54.93
+  Sequence: 1 → 24 → 15 → 19 → 3 → 6 → 27 → 14 → 21 → 16 → 23 → 26 → 7 → 1
+
+Route 2: period=1, vehicle=103, total_cost=34.55
+  Sequence: 0 → 9 → 22 → 2 → 11 → 25 → 30 → 0
+
+Route 3: period=1, vehicle=102, total_cost=51.01
+  Sequence: 1 → 28 → 10 → 12 → 5 → 17 → 13 → 18 → 29 → 31 → 8 → 4 → 20 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+Instance: actual_instance15.txt
+Time limit: 50.0s
+Customers: 30
+Vehicles: 3
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 151.45
+[Iter 3] LNS NEW BEST 149.36 (destroy=shaw, repair=regret2, time=0.9s)
+[Iter 6] LNS NEW BEST 143.60 (destroy=shaw, repair=regret2, time=0.9s)
+[Iter 21] LNS NEW BEST 143.58 (destroy=shaw, repair=regret2, time=1.1s)
+[Iter 102] LNS NEW BEST 142.67 (destroy=shaw, repair=regret2, time=1.6s)
+[Iter 103] VNS NEW BEST 142.63 (K=1, op=twoopt, time=1.6s)
+[Iter 552] LNS NEW BEST 137.20 (destroy=random, repair=regret3, time=4.2s)
+[Iter 591] LNS NEW BEST 137.09 (destroy=worst, repair=regret2, time=4.4s)
+[Iter 593] VNS NEW BEST 137.07 (K=1, op=swap, time=4.4s)
+[Iter 711] LNS NEW BEST 137.02 (destroy=shaw, repair=regret3, time=5.1s)
+[Iter 2088] LNS NEW BEST 136.96 (destroy=related, repair=greedy, time=11.2s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 2
+LNS improvements: 8
+Total iterations: 10215
+
+VNS Operator Performance:
+  twoopt: score=9.61, attempts=2237, avg=0.004
+  swap: score=9.18, attempts=2291, avg=0.004
+  relocate: score=9.38, attempts=2282, avg=0.004
+
+LNS Destroy Operator Performance:
+  random: score=22.44, attempts=730, avg=0.031
+  worst: score=30.18, attempts=1342, avg=0.022
+  related: score=17.61, attempts=692, avg=0.025
+  shaw: score=4.45, attempts=641, avg=0.007
+
+LNS Repair Operator Performance:
+  greedy: score=20.03, attempts=966, avg=0.021
+  regret2: score=24.02, attempts=1392, avg=0.017
+  regret3: score=26.08, attempts=1047, avg=0.025
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.2 seconds
+Total Cost: 136.96
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.61, "swap" => 9.18, "relocate" => 9.38)
+
+--- Route Details ---
+Route 1: period=1, vehicle=103, total_cost=48.99
+  Sequence: 0 → 16 → 28 → 29 → 14 → 22 → 20 → 13 → 3 → 7 → 30 → 21 → 9 → 0
+
+Route 2: period=1, vehicle=102, total_cost=49.39
+  Sequence: 1 → 26 → 15 → 8 → 12 → 31 → 24 → 18 → 4 → 25 → 2 → 19 → 11 → 1
+
+Route 3: period=1, vehicle=101, total_cost=38.58
+  Sequence: 0 → 17 → 6 → 10 → 23 → 5 → 27 → 0
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+
+Instance: actual_instance16.txt
+Time limit: 50.0s
+Customers: 30
+Vehicles: 4
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 188.40
+[Iter 6] LNS NEW BEST 188.36 (destroy=worst, repair=greedy, time=0.7s)
+[Iter 258] LNS NEW BEST 188.29 (destroy=related, repair=greedy, time=1.4s)
+[Iter 330] LNS NEW BEST 188.26 (destroy=related, repair=regret3, time=1.7s)
+[Iter 683] VNS NEW BEST 188.20 (K=1, op=swap, time=2.8s)
+[Iter 699] LNS NEW BEST 187.82 (destroy=shaw, repair=regret3, time=2.9s)
+[Iter 2880] LNS NEW BEST 187.22 (destroy=random, repair=regret2, time=9.9s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 1
+LNS improvements: 5
+Total iterations: 14182
+
+VNS Operator Performance:
+  twoopt: score=9.22, attempts=3097, avg=0.003
+  swap: score=9.42, attempts=3211, avg=0.003
+  relocate: score=9.44, attempts=3147, avg=0.003
+
+LNS Destroy Operator Performance:
+  random: score=21.43, attempts=1315, avg=0.016
+  worst: score=8.55, attempts=822, avg=0.010
+  related: score=19.50, attempts=1240, avg=0.016
+  shaw: score=21.15, attempts=1350, avg=0.016
+
+LNS Repair Operator Performance:
+  greedy: score=20.32, attempts=1318, avg=0.015
+  regret2: score=20.13, attempts=1539, avg=0.013
+  regret3: score=21.32, attempts=1870, avg=0.011
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.1 seconds
+Total Cost: 187.22
+Number of Used Routes: 4
+Operator Scores: Dict("twoopt" => 9.22, "swap" => 9.42, "relocate" => 9.44)
+
+--- Route Details ---
+Route 1: period=1, vehicle=104, total_cost=50.75
+  Sequence: 1 → 30 → 27 → 28 → 24 → 9 → 8 → 29 → 10 → 1
+
+Route 2: period=1, vehicle=106, total_cost=48.04
+  Sequence: 1 → 18 → 4 → 26 → 6 → 15 → 12 → 25 → 1
+
+Route 3: period=2, vehicle=105, total_cost=37.64
+  Sequence: 0 → 20 → 21 → 14 → 7 → 22 → 0
+
+Route 4: period=2, vehicle=102, total_cost=50.78
+  Sequence: 1 → 17 → 16 → 11 → 3 → 13 → 19 → 5 → 23 → 2 → 31 → 1
+
+Instance: actual_instance17.txt
+Time limit: 50.0s
+Customers: 30
+Vehicles: 3
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 157.14
+[Iter 3] LNS NEW BEST 156.20 (destroy=random, repair=regret2, time=0.9s)
+[Iter 6] LNS NEW BEST 155.67 (destroy=random, repair=regret2, time=1.0s)
+[Iter 9] LNS NEW BEST 155.26 (destroy=random, repair=regret2, time=1.0s)
+[Iter 16] VNS NEW BEST 153.43 (K=1, op=relocate, time=1.1s)
+[Iter 18] LNS NEW BEST 152.80 (destroy=random, repair=regret2, time=1.1s)
+[Iter 21] LNS NEW BEST 152.07 (destroy=random, repair=regret2, time=1.1s)
+[Iter 38] VNS NEW BEST 150.82 (K=1, op=swap, time=1.2s)
+[Iter 39] LNS NEW BEST 149.98 (destroy=random, repair=regret2, time=1.2s)
+[Iter 42] LNS NEW BEST 145.37 (destroy=random, repair=regret2, time=1.2s)
+[Iter 48] LNS NEW BEST 145.03 (destroy=worst, repair=regret2, time=1.3s)
+[Iter 57] LNS NEW BEST 144.28 (destroy=random, repair=regret2, time=1.4s)
+[Iter 123] LNS NEW BEST 144.25 (destroy=random, repair=regret2, time=2.0s)
+[Iter 204] LNS NEW BEST 144.13 (destroy=random, repair=regret2, time=2.5s)
+[Iter 270] LNS NEW BEST 143.95 (destroy=worst, repair=regret3, time=2.9s)
+[Iter 324] LNS NEW BEST 143.95 (destroy=worst, repair=regret2, time=3.2s)
+[Iter 421] VNS NEW BEST 143.76 (K=1, op=relocate, time=4.0s)
+[Iter 1143] LNS NEW BEST 142.66 (destroy=related, repair=regret2, time=9.5s)
+[Iter 1353] LNS NEW BEST 142.65 (destroy=related, repair=greedy, time=11.3s)
+[Iter 2343] LNS NEW BEST 141.85 (destroy=related, repair=regret3, time=17.7s)
+[Iter 2352] LNS NEW BEST 141.49 (destroy=related, repair=regret3, time=17.8s)
+[Iter 2373] LNS NEW BEST 141.49 (destroy=worst, repair=regret3, time=18.0s)
+[Iter 2435] VNS NEW BEST 140.91 (K=1, op=swap, time=18.2s)
+[Iter 2478] LNS NEW BEST 140.75 (destroy=random, repair=greedy, time=18.7s)
+[Iter 2480] VNS NEW BEST 140.58 (K=1, op=swap, time=18.7s)
+[Iter 2481] LNS NEW BEST 140.47 (destroy=random, repair=regret3, time=18.7s)
+[Iter 2484] LNS NEW BEST 140.47 (destroy=random, repair=regret3, time=18.8s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 5
+LNS improvements: 21
+Total iterations: 8196
+
+VNS Operator Performance:
+  twoopt: score=9.17, attempts=1778, avg=0.005
+  swap: score=9.37, attempts=1852, avg=0.005
+  relocate: score=9.66, attempts=1834, avg=0.005
+
+LNS Destroy Operator Performance:
+  random: score=17.26, attempts=680, avg=0.025
+  worst: score=27.30, attempts=957, avg=0.029
+  related: score=14.87, attempts=513, avg=0.029
+  shaw: score=14.20, attempts=582, avg=0.024
+
+LNS Repair Operator Performance:
+  greedy: score=18.20, attempts=764, avg=0.024
+  regret2: score=24.75, attempts=1247, avg=0.020
+  regret3: score=18.31, attempts=721, avg=0.025
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.8 seconds
+Total Cost: 140.47
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.17, "swap" => 9.37, "relocate" => 9.66)
+
+--- Route Details ---
+Route 1: period=1, vehicle=105, total_cost=54.93
+  Sequence: 1 → 4 → 6 → 26 → 25 → 19 → 5 → 21 → 16 → 17 → 12 → 30 → 8 → 1
+
+Route 2: period=1, vehicle=103, total_cost=49.72
+  Sequence: 1 → 2 → 7 → 27 → 11 → 23 → 10 → 3 → 29 → 28 → 22 → 31 → 24 → 1
+
+Route 3: period=1, vehicle=101, total_cost=35.81
+  Sequence: 0 → 20 → 13 → 9 → 15 → 18 → 14 → 0
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance18.txt
+Time limit: 50.0s
+Customers: 30
+Vehicles: 6
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 253.72
+[Iter 20] VNS NEW BEST 232.15 (K=1, op=relocate, time=1.1s)
+[Iter 21] LNS NEW BEST 227.24 (destroy=shaw, repair=regret3, time=1.2s)
+[Iter 869] VNS NEW BEST 207.17 (K=3, op=twoopt, time=3.6s)
+[Iter 870] LNS NEW BEST 205.94 (destroy=random, repair=regret2, time=3.6s)
+[Iter 873] LNS NEW BEST 202.60 (destroy=related, repair=regret3, time=3.7s)
+[Iter 882] LNS NEW BEST 201.82 (destroy=random, repair=regret3, time=3.7s)
+[Iter 1383] LNS NEW BEST 201.73 (destroy=shaw, repair=greedy, time=4.8s)
+[Iter 2046] LNS NEW BEST 201.59 (destroy=random, repair=greedy, time=6.1s)
+[Iter 2079] LNS NEW BEST 201.34 (destroy=related, repair=regret2, time=6.2s)
+[Iter 6326] VNS NEW BEST 201.23 (K=3, op=twoopt, time=16.3s)
+[Iter 6333] LNS NEW BEST 200.86 (destroy=related, repair=regret3, time=16.3s)
+[Iter 6345] LNS NEW BEST 200.84 (destroy=shaw, repair=greedy, time=16.3s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 3
+LNS improvements: 9
+Total iterations: 20811
+
+VNS Operator Performance:
+  twoopt: score=9.50, attempts=4601, avg=0.002
+  swap: score=9.32, attempts=4590, avg=0.002
+  relocate: score=9.15, attempts=4683, avg=0.002
+
+LNS Destroy Operator Performance:
+  random: score=25.97, attempts=1916, avg=0.014
+  worst: score=9.04, attempts=874, avg=0.010
+  related: score=17.11, attempts=2028, avg=0.008
+  shaw: score=21.60, attempts=2119, avg=0.010
+
+LNS Repair Operator Performance:
+  greedy: score=11.80, attempts=1539, avg=0.008
+  regret2: score=26.55, attempts=3036, avg=0.009
+  regret3: score=20.82, attempts=2362, avg=0.009
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.7 seconds
+Total Cost: 200.84
+Number of Used Routes: 4
+Operator Scores: Dict("twoopt" => 9.5, "swap" => 9.32, "relocate" => 9.15)
+
+--- Route Details ---
+Route 1: period=1, vehicle=104, total_cost=62.25
+  Sequence: 1 → 6 → 13 → 28 → 9 → 17 → 3 → 11 → 7 → 30 → 10 → 23 → 18 → 1
+
+Route 2: period=1, vehicle=101, total_cost=26.49
+  Sequence: 0 → 15 → 0
+
+Route 3: period=2, vehicle=105, total_cost=51.73
+  Sequence: 1 → 24 → 31 → 14 → 27 → 19 → 29 → 25 → 4 → 1
+
+Route 4: period=3, vehicle=106, total_cost=60.37
+  Sequence: 1 → 20 → 8 → 12 → 26 → 16 → 2 → 21 → 22 → 5 → 1
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance19.txt
+Time limit: 50.0s
+Customers: 30
+Vehicles: 6
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 195.43
+[Iter 6] LNS NEW BEST 195.10 (destroy=random, repair=greedy, time=0.8s)
+[Iter 8] VNS NEW BEST 186.20 (K=3, op=twoopt, time=0.8s)
+[Iter 9] LNS NEW BEST 180.30 (destroy=random, repair=greedy, time=0.8s)
+[Iter 12] LNS NEW BEST 179.44 (destroy=shaw, repair=greedy, time=0.9s)
+[Iter 15] LNS NEW BEST 178.25 (destroy=random, repair=greedy, time=0.9s)
+[Iter 18] LNS NEW BEST 173.85 (destroy=random, repair=greedy, time=0.9s)
+[Iter 27] LNS NEW BEST 170.07 (destroy=shaw, repair=greedy, time=0.9s)
+[Iter 42] LNS NEW BEST 170.05 (destroy=shaw, repair=greedy, time=0.9s)
+[Iter 45] LNS NEW BEST 170.00 (destroy=shaw, repair=greedy, time=0.9s)
+[Iter 51] LNS NEW BEST 169.99 (destroy=shaw, repair=greedy, time=0.9s)
+[Iter 54] LNS NEW BEST 169.75 (destroy=random, repair=greedy, time=1.0s)
+[Iter 57] LNS NEW BEST 169.35 (destroy=random, repair=greedy, time=1.0s)
+[Iter 90] LNS NEW BEST 169.28 (destroy=shaw, repair=greedy, time=1.0s)
+[Iter 93] LNS NEW BEST 169.26 (destroy=random, repair=regret3, time=1.0s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 1
+LNS improvements: 13
+Total iterations: 25842
+
+VNS Operator Performance:
+  twoopt: score=9.51, attempts=5770, avg=0.002
+  swap: score=9.30, attempts=5777, avg=0.002
+  relocate: score=9.24, attempts=5681, avg=0.002
+
+LNS Destroy Operator Performance:
+  random: score=14.90, attempts=2075, avg=0.007
+  worst: score=28.08, attempts=2631, avg=0.011
+  related: score=22.06, attempts=1698, avg=0.013
+  shaw: score=20.27, attempts=2210, avg=0.009
+
+LNS Repair Operator Performance:
+  greedy: score=25.84, attempts=2775, avg=0.009
+  regret2: score=26.60, attempts=3173, avg=0.008
+  regret3: score=21.01, attempts=2666, avg=0.008
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.3 seconds
+Total Cost: 169.26
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.51, "swap" => 9.3, "relocate" => 9.24)
+
+--- Route Details ---
+Route 1: period=1, vehicle=102, total_cost=59.18
+  Sequence: 1 → 15 → 22 → 5 → 13 → 11 → 8 → 19 → 23 → 20 → 18 → 2 → 4 → 1
+
+Route 2: period=2, vehicle=104, total_cost=59.29
+  Sequence: 1 → 12 → 14 → 17 → 16 → 26 → 25 → 27 → 29 → 6 → 1
+
+Route 3: period=3, vehicle=106, total_cost=50.79
+  Sequence: 1 → 3 → 7 → 24 → 28 → 10 → 21 → 9 → 30 → 31 → 1
+
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance20.txt
+Time limit: 50.0s
+Customers: 30
+Vehicles: 4
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 190.65
+[Iter 7] VNS NEW BEST 189.09 (K=1, op=swap, time=1.0s)
+[Iter 936] LNS NEW BEST 188.82 (destroy=random, repair=regret2, time=3.5s)
+[Iter 960] LNS NEW BEST 188.80 (destroy=shaw, repair=regret2, time=3.6s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 1
+LNS improvements: 2
+Total iterations: 19290
+
+VNS Operator Performance:
+  twoopt: score=9.37, attempts=4254, avg=0.002
+  swap: score=9.19, attempts=4401, avg=0.002
+  relocate: score=9.34, attempts=4205, avg=0.002
+
+LNS Destroy Operator Performance:
+  random: score=20.97, attempts=1590, avg=0.013
+  worst: score=16.50, attempts=1262, avg=0.013
+  related: score=23.87, attempts=1941, avg=0.012
+  shaw: score=24.17, attempts=1637, avg=0.015
+
+LNS Repair Operator Performance:
+  greedy: score=18.26, attempts=1605, avg=0.011
+  regret2: score=30.36, attempts=2992, avg=0.010
+  regret3: score=20.12, attempts=1833, avg=0.011
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.6 seconds
+Total Cost: 188.80
+Number of Used Routes: 4
+Operator Scores: Dict("twoopt" => 9.37, "swap" => 9.19, "relocate" => 9.34)
+
+--- Route Details ---
+Route 1: period=1, vehicle=102, total_cost=54.36
+  Sequence: 1 → 2 → 20 → 16 → 6 → 26 → 31 → 30 → 8 → 12 → 5 → 4 → 1
+
+Route 2: period=1, vehicle=101, total_cost=34.12
+  Sequence: 0 → 15 → 17 → 21 → 18 → 7 → 0
+
+Route 3: period=2, vehicle=104, total_cost=49.67
+  Sequence: 1 → 28 → 3 → 27 → 13 → 23 → 22 → 11 → 1
+
+Route 4: period=3, vehicle=103, total_cost=50.65
+  Sequence: 1 → 19 → 9 → 14 → 24 → 10 → 25 → 29 → 1
+
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance21.txt
+Time limit: 50.0s
+Customers: 50
+Vehicles: 8
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 279.65
+[Iter 3] LNS NEW BEST 279.01 (destroy=random, repair=regret2, time=1.0s)
+[Iter 5] VNS NEW BEST 278.62 (K=2, op=swap, time=1.0s)
+[Iter 9] LNS NEW BEST 278.38 (destroy=random, repair=regret2, time=1.2s)
+[Iter 12] LNS NEW BEST 278.17 (destroy=random, repair=regret2, time=1.3s)
+[Iter 24] LNS NEW BEST 277.90 (destroy=random, repair=regret2, time=1.5s)
+[Iter 29] VNS NEW BEST 277.82 (K=1, op=relocate, time=1.6s)
+[Iter 39] LNS NEW BEST 277.16 (destroy=random, repair=regret2, time=1.9s)
+[Iter 60] LNS NEW BEST 277.09 (destroy=random, repair=regret2, time=2.2s)
+[Iter 68] VNS NEW BEST 277.07 (K=1, op=twoopt, time=2.4s)
+[Iter 72] LNS NEW BEST 276.94 (destroy=random, repair=regret2, time=2.5s)
+[Iter 79] VNS NEW BEST 276.93 (K=1, op=swap, time=2.6s)
+[Iter 84] LNS NEW BEST 276.64 (destroy=random, repair=regret2, time=2.8s)
+[Iter 90] LNS NEW BEST 276.47 (destroy=related, repair=regret2, time=2.9s)
+[Iter 96] LNS NEW BEST 276.45 (destroy=random, repair=regret2, time=3.0s)
+[Iter 104] VNS NEW BEST 276.37 (K=1, op=twoopt, time=3.2s)
+[Iter 114] LNS NEW BEST 276.18 (destroy=random, repair=regret2, time=3.5s)
+[Iter 117] LNS NEW BEST 276.09 (destroy=random, repair=regret2, time=3.6s)
+[Iter 123] LNS NEW BEST 276.05 (destroy=random, repair=regret2, time=3.8s)
+[Iter 138] LNS NEW BEST 275.92 (destroy=random, repair=regret2, time=4.0s)
+[Iter 178] VNS NEW BEST 275.92 (K=1, op=swap, time=4.9s)
+[Iter 193] VNS NEW BEST 275.92 (K=1, op=relocate, time=5.2s)
+[Iter 447] LNS NEW BEST 275.75 (destroy=random, repair=regret3, time=10.6s)
+[Iter 480] LNS NEW BEST 275.59 (destroy=shaw, repair=greedy, time=11.3s)
+[Iter 576] LNS NEW BEST 275.40 (destroy=random, repair=regret2, time=12.9s)
+[Iter 582] LNS NEW BEST 275.32 (destroy=random, repair=regret2, time=13.0s)
+[Iter 599] VNS NEW BEST 275.32 (K=1, op=relocate, time=13.2s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 8
+LNS improvements: 18
+Total iterations: 2532
+
+VNS Operator Performance:
+  twoopt: score=9.39, attempts=563, avg=0.017
+  swap: score=9.49, attempts=542, avg=0.018
+  relocate: score=9.18, attempts=583, avg=0.016
+
+LNS Destroy Operator Performance:
+  random: score=12.45, attempts=381, avg=0.033
+  worst: score=14.47, attempts=184, avg=0.079
+  related: score=6.72, attempts=111, avg=0.061
+  shaw: score=11.28, attempts=168, avg=0.067
+
+LNS Repair Operator Performance:
+  greedy: score=9.96, attempts=196, avg=0.051
+  regret2: score=13.52, attempts=350, avg=0.039
+  regret3: score=14.25, attempts=298, avg=0.048
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.2 seconds
+Total Cost: 275.32
+Number of Used Routes: 8
+Operator Scores: Dict("twoopt" => 9.39, "swap" => 9.49, "relocate" => 9.18)
+
+--- Route Details ---
+Route 1: period=1, vehicle=105, total_cost=27.43
+  Sequence: 1 → 2 → 36 → 5 → 1
+
+Route 2: period=1, vehicle=107, total_cost=28.74
+  Sequence: 1 → 26 → 17 → 34 → 20 → 1
+
+Route 3: period=1, vehicle=104, total_cost=40.81
+  Sequence: 1 → 14 → 43 → 51 → 24 → 13 → 50 → 3 → 30 → 8 → 9 → 1
+
+Route 4: period=1, vehicle=108, total_cost=28.55
+  Sequence: 1 → 38 → 42 → 40 → 35 → 15 → 1
+
+Route 5: period=1, vehicle=103, total_cost=40.07
+  Sequence: 1 → 33 → 7 → 31 → 39 → 49 → 19 → 44 → 25 → 32 → 1
+
+Route 6: period=1, vehicle=102, total_cost=40.17
+  Sequence: 1 → 27 → 23 → 22 → 11 → 10 → 4 → 37 → 48 → 1
+
+Route 7: period=1, vehicle=106, total_cost=29.13
+  Sequence: 1 → 29 → 18 → 46 → 1
+
+Route 8: period=1, vehicle=101, total_cost=40.42
+  Sequence: 1 → 28 → 21 → 6 → 16 → 12 → 47 → 41 → 45 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance1_limittw.txt
+Time limit: 50.0s
+Customers: 10
+Vehicles: 3
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 99.43
+[Iter 114] LNS NEW BEST 92.60 (destroy=random, repair=regret2, time=0.8s)
+[Iter 8622] LNS NEW BEST 91.61 (destroy=random, repair=greedy, time=3.0s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 0
+LNS improvements: 2
+Total iterations: 194706
+
+VNS Operator Performance:
+  twoopt: score=9.48, attempts=42905, avg=0.000
+  swap: score=9.45, attempts=43364, avg=0.000
+  relocate: score=9.42, attempts=43535, avg=0.000
+
+LNS Destroy Operator Performance:
+  random: score=15.95, attempts=14672, avg=0.001
+  worst: score=31.02, attempts=22218, avg=0.001
+  related: score=24.09, attempts=18063, avg=0.001
+  shaw: score=12.16, attempts=9949, avg=0.001
+
+LNS Repair Operator Performance:
+  greedy: score=24.29, attempts=21124, avg=0.001
+  regret2: score=22.26, attempts=19123, avg=0.001
+  regret3: score=27.74, attempts=24655, avg=0.001
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.2 seconds
+Total Cost: 91.61
+Number of Used Routes: 2
+Operator Scores: Dict("twoopt" => 9.48, "swap" => 9.45, "relocate" => 9.42)
+
+--- Route Details ---
+Route 1: period=1, vehicle=103, total_cost=35.10
+  Sequence: 0 → 6 → 3 → 7 → 5 → 0
+
+Route 2: period=1, vehicle=102, total_cost=56.51
+  Sequence: 1 → 2 → 10 → 4 → 8 → 9 → 11 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+=== VRP Grocery Solver with Adaptive VNS+LNS (ALNS) ===
+Instance: actual_instance5_limittw.txt
+Time limit: 50.0s
+Customers: 10
+Vehicles: 6
+
+Using Adaptive Large Neighborhood Search (ALNS)
+Operators adapt based on performance feedback
+
+Starting optimization...
+
+Initial solution cost: 204.90
+[Iter 2] VNS NEW BEST 174.42 (K=3, op=swap, time=0.5s)
+[Iter 3] LNS NEW BEST 171.78 (destroy=related, repair=regret2, time=0.7s)
+[Iter 11] VNS NEW BEST 146.59 (K=3, op=twoopt, time=0.7s)
+[Iter 13] VNS NEW BEST 146.44 (K=3, op=twoopt, time=0.7s)
+[Iter 18] LNS NEW BEST 143.25 (destroy=shaw, repair=regret3, time=0.7s)
+[Iter 24] LNS NEW BEST 143.08 (destroy=related, repair=regret3, time=0.7s)
+
+=== Optimization Summary (ALNS) ===
+VNS improvements: 3
+LNS improvements: 3
+Total iterations: 324228
+
+VNS Operator Performance:
+  twoopt: score=9.49, attempts=71899, avg=0.000
+  swap: score=9.48, attempts=72531, avg=0.000
+  relocate: score=9.47, attempts=71722, avg=0.000
+
+LNS Destroy Operator Performance:
+  random: score=15.12, attempts=22837, avg=0.001
+  worst: score=29.99, attempts=41834, avg=0.001
+  related: score=15.74, attempts=25397, avg=0.001
+  shaw: score=10.78, attempts=18008, avg=0.001
+
+LNS Repair Operator Performance:
+  greedy: score=22.60, attempts=39667, avg=0.001
+  regret2: score=25.61, attempts=44601, avg=0.001
+  regret3: score=11.94, attempts=23808, avg=0.001
+
+=== Adaptive VNS+LNS (ALNS) Finished ===
+
+=== FINAL SOLUTION SUMMARY ===
+Elapsed Time: 52.1 seconds
+Total Cost: 143.08
+Number of Used Routes: 3
+Operator Scores: Dict("twoopt" => 9.49, "swap" => 9.48, "relocate" => 9.47)
+
+--- Route Details ---
+Route 1: period=1, vehicle=101, total_cost=42.65
+  Sequence: 0 → 11 → 8 → 0
+
+Route 2: period=2, vehicle=104, total_cost=43.72
+  Sequence: 1 → 9 → 5 → 4 → 2 → 1
+
+Route 3: period=3, vehicle=106, total_cost=56.71
+  Sequence: 1 → 3 → 10 → 6 → 7 → 1
+
+
+--- Solution Validation ---
+Validation OK: All customers are served.
+Validation OK: All routes are feasible.
+Solution Validity: ✅ VALID
+Solution JSON saved to 'solution_output.json'
+Plot saved as 'grocery_solution_heuristic.png'
+
+% Combined Summary Table (All Operators)
+\begin{table}[htbp]
+\centering
+\caption{Complete ALNS Operator Performance Summary (across 24 instances)}
+\label{tab:alns_operators_combined}
+\begin{tabular}{llrr}
+\hline
+\textbf{Category} & \textbf{Operator} & \textbf{Avg. Score} & \textbf{Total Attempts} \\
+\hline
+VNS & 2-opt & 9.40 & 439,830 \\
+VNS & Swap & 9.39 & 441,508 \\
+VNS & Relocate & 9.39 & 440,154 \\
+\hline
+LNS Destroy & Random & 19.67 & 154,477 \\
+LNS Destroy & Worst & 21.26 & 200,127 \\
+LNS Destroy & Related & 17.34 & 153,811 \\
+LNS Destroy & Shaw & 19.69 & 152,326 \\
+\hline
+LNS Repair & Greedy & 20.06 & 214,056 \\
+LNS Repair & Regret-2 & 24.71 & 244,156 \\
+LNS Repair & Regret-3 & 21.49 & 202,529 \\
+\hline
+\multicolumn{2}{l}{\textbf{Grand Average/Total}} & \textbf{17.24} & \textbf{2,642,974} \\
+\hline
+\end{tabular}
+\end{table}

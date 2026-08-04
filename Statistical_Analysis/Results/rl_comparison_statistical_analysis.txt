@@ -1,0 +1,353 @@
+
+================================================================================
+COMPREHENSIVE ANALYSIS: All Pairwise Comparisons
+================================================================================
+
+Variants: ALNS_adaptive, ALNS_uniform, ALNS_round_robin, RL_Bandit
+Number of pairwise comparisons: 6
+
+================================================================================
+OVERALL TEST: Kruskal-Wallis (Non-parametric ANOVA)
+================================================================================
+  Test: Kruskal-Wallis
+  Number of groups: 4
+  Sample sizes: [60, 60, 60, 60]
+  H-statistic: 11.5166
+  Degrees of freedom: 3
+  p-value: 0.009236
+  Significant at α=0.05? YES ✓
+
+  Interpretation: At least one group differs significantly
+  → Proceed with pairwise comparisons to identify which variants differ
+
+================================================================================
+Pairwise Comparison: ALNS_adaptive vs ALNS_uniform
+================================================================================
+
+Data Summary:
+  Number of instances: 6
+  Mean difference (ALNS_adaptive - ALNS_uniform): 0.096
+  Std difference: 0.022
+  Median difference: 0.106
+
+--- Normality Test (Shapiro-Wilk) ---
+  W-statistic: 0.5027
+  p-value: 0.000026
+  Result: Data may not be normal (reject H0)
+  ⚠ Data may violate normality assumption
+  → Recommend using NON-PARAMETRIC tests (Wilcoxon)
+
+  Mean interpretation:
+    → Positive mean: ALNS_uniform achieves LOWER cost (better)
+
+--- Wilcoxon Signed-Rank Test (Non-parametric) [RECOMMENDED] ---
+  W+ (positive ranks): 21.0
+  W- (negative ranks): 0.0
+  z-statistic: -2.2014
+  p-value: 0.027708
+  Significant at α=0.05? YES ✓
+
+--- Paired t-test (Parametric - for reference only) ---
+  t-statistic: 10.5653
+  p-value: 0.000131
+  95% CI: [0.073, 0.120]
+  Significant at α=0.05? YES ✓
+  ⚠ Caution: Data may not meet normality assumption
+
+--- Effect Size (Cohen's d) ---
+  Cohen's d: 4.3133
+  |Cohen's d|: 4.3133
+  Interpretation: large
+
+--- Power Analysis ---
+  Sample size (n): 6
+  Effect size: 4.3133
+  Statistical power: 1.0000
+  Sufficient power (≥0.80)? YES ✓
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+  ✓ Wilcoxon test shows SIGNIFICANT difference (p < 0.05)
+  Effect size is large
+  → PRACTICAL and STATISTICAL significance confirmed ✓✓✓
+  → Both parametric and non-parametric tests agree
+
+  NOTE: Data appears non-normal; Wilcoxon test is more reliable
+================================================================================
+
+================================================================================
+Pairwise Comparison: ALNS_adaptive vs ALNS_round_robin
+================================================================================
+
+Data Summary:
+  Number of instances: 6
+  Mean difference (ALNS_adaptive - ALNS_round_robin): 0.189
+  Std difference: 0.168
+  Median difference: 0.258
+
+--- Normality Test (Shapiro-Wilk) ---
+  W-statistic: 0.5083
+  p-value: 0.000031
+  Result: Data may not be normal (reject H0)
+  ⚠ Data may violate normality assumption
+  → Recommend using NON-PARAMETRIC tests (Wilcoxon)
+
+  Mean interpretation:
+    → Positive mean: ALNS_round_robin achieves LOWER cost (better)
+
+--- Wilcoxon Signed-Rank Test (Non-parametric) [RECOMMENDED] ---
+  W+ (positive ranks): 20.0
+  W- (negative ranks): 1.0
+  z-statistic: -1.9917
+  p-value: 0.046399
+  Significant at α=0.05? YES ✓
+
+--- Paired t-test (Parametric - for reference only) ---
+  t-statistic: 2.7663
+  p-value: 0.039536
+  95% CI: [0.013, 0.365]
+  Significant at α=0.05? YES ✓
+  ⚠ Caution: Data may not meet normality assumption
+
+--- Effect Size (Cohen's d) ---
+  Cohen's d: 1.1294
+  |Cohen's d|: 1.1294
+  Interpretation: large
+
+--- Power Analysis ---
+  Sample size (n): 6
+  Effect size: 1.1294
+  Statistical power: 0.6043
+  Sufficient power (≥0.80)? NO
+  Minimum detectable effect (for power=0.80): 1.4346
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+  ✓ Wilcoxon test shows SIGNIFICANT difference (p < 0.05)
+  Effect size is large
+  → PRACTICAL and STATISTICAL significance confirmed ✓✓✓
+  → Both parametric and non-parametric tests agree
+
+  NOTE: Data appears non-normal; Wilcoxon test is more reliable
+================================================================================
+
+================================================================================
+Pairwise Comparison: ALNS_adaptive vs RL_Bandit
+================================================================================
+
+Data Summary:
+  Number of instances: 6
+  Mean difference (ALNS_adaptive - RL_Bandit): 0.227
+  Std difference: 0.010
+  Median difference: 0.228
+
+--- Normality Test (Shapiro-Wilk) ---
+  W-statistic: 0.8175
+  p-value: 0.083971
+  Result: Data appears normal (fail to reject H0)
+
+  Mean interpretation:
+    → Positive mean: RL_Bandit achieves LOWER cost (better)
+
+--- Wilcoxon Signed-Rank Test (Non-parametric) [RECOMMENDED] ---
+  W+ (positive ranks): 21.0
+  W- (negative ranks): 0.0
+  z-statistic: -2.2014
+  p-value: 0.027708
+  Significant at α=0.05? YES ✓
+
+--- Paired t-test (Parametric - for reference only) ---
+  t-statistic: 53.7745
+  p-value: 0.000000
+  95% CI: [0.216, 0.238]
+  Significant at α=0.05? YES ✓
+
+--- Effect Size (Cohen's d) ---
+  Cohen's d: 21.9534
+  |Cohen's d|: 21.9534
+  Interpretation: large
+
+--- Power Analysis ---
+  Sample size (n): 6
+  Effect size: 21.9534
+  Statistical power: 1.0000
+  Sufficient power (≥0.80)? YES ✓
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+  ✓ Wilcoxon test shows SIGNIFICANT difference (p < 0.05)
+  Effect size is large
+  → PRACTICAL and STATISTICAL significance confirmed ✓✓✓
+  → Both parametric and non-parametric tests agree
+================================================================================
+
+================================================================================
+Pairwise Comparison: ALNS_uniform vs ALNS_round_robin
+================================================================================
+
+Data Summary:
+  Number of instances: 6
+  Mean difference (ALNS_uniform - ALNS_round_robin): 0.093
+  Std difference: 0.145
+  Median difference: 0.152
+
+--- Normality Test (Shapiro-Wilk) ---
+  W-statistic: 0.5106
+  p-value: 0.000033
+  Result: Data may not be normal (reject H0)
+  ⚠ Data may violate normality assumption
+  → Recommend using NON-PARAMETRIC tests (Wilcoxon)
+
+  Mean interpretation:
+    → Positive mean: ALNS_round_robin achieves LOWER cost (better)
+
+--- Wilcoxon Signed-Rank Test (Non-parametric) [RECOMMENDED] ---
+  W+ (positive ranks): 15.0
+  W- (negative ranks): 6.0
+  z-statistic: -0.9435
+  p-value: 0.345448
+  Significant at α=0.05? NO
+
+--- Paired t-test (Parametric - for reference only) ---
+  t-statistic: 1.5656
+  p-value: 0.178218
+  95% CI: [-0.060, 0.245]
+  Significant at α=0.05? NO
+  ⚠ Caution: Data may not meet normality assumption
+
+--- Effect Size (Cohen's d) ---
+  Cohen's d: 0.6392
+  |Cohen's d|: 0.6392
+  Interpretation: medium
+
+--- Power Analysis ---
+  Sample size (n): 6
+  Effect size: 0.6392
+  Statistical power: 0.2478
+  Sufficient power (≥0.80)? NO
+  Minimum detectable effect (for power=0.80): 1.4346
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+  NO significant difference found (Wilcoxon test, p ≥ 0.05)
+  → Cannot reject null hypothesis
+
+  NOTE: Data appears non-normal; Wilcoxon test is more reliable
+================================================================================
+
+================================================================================
+Pairwise Comparison: ALNS_uniform vs RL_Bandit
+================================================================================
+
+Data Summary:
+  Number of instances: 6
+  Mean difference (ALNS_uniform - RL_Bandit): 0.130
+  Std difference: 0.014
+  Median difference: 0.122
+
+--- Normality Test (Shapiro-Wilk) ---
+  W-statistic: 0.6771
+  p-value: 0.003514
+  Result: Data may not be normal (reject H0)
+  ⚠ Data may violate normality assumption
+  → Recommend using NON-PARAMETRIC tests (Wilcoxon)
+
+  Mean interpretation:
+    → Positive mean: RL_Bandit achieves LOWER cost (better)
+
+--- Wilcoxon Signed-Rank Test (Non-parametric) [RECOMMENDED] ---
+  W+ (positive ranks): 21.0
+  W- (negative ranks): 0.0
+  z-statistic: -2.2014
+  p-value: 0.027708
+  Significant at α=0.05? YES ✓
+
+--- Paired t-test (Parametric - for reference only) ---
+  t-statistic: 22.0800
+  p-value: 0.000004
+  95% CI: [0.115, 0.146]
+  Significant at α=0.05? YES ✓
+  ⚠ Caution: Data may not meet normality assumption
+
+--- Effect Size (Cohen's d) ---
+  Cohen's d: 9.0141
+  |Cohen's d|: 9.0141
+  Interpretation: large
+
+--- Power Analysis ---
+  Sample size (n): 6
+  Effect size: 9.0141
+  Statistical power: 1.0000
+  Sufficient power (≥0.80)? YES ✓
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+  ✓ Wilcoxon test shows SIGNIFICANT difference (p < 0.05)
+  Effect size is large
+  → PRACTICAL and STATISTICAL significance confirmed ✓✓✓
+  → Both parametric and non-parametric tests agree
+
+  NOTE: Data appears non-normal; Wilcoxon test is more reliable
+================================================================================
+
+================================================================================
+Pairwise Comparison: ALNS_round_robin vs RL_Bandit
+================================================================================
+
+Data Summary:
+  Number of instances: 6
+  Mean difference (ALNS_round_robin - RL_Bandit): 0.038
+  Std difference: 0.159
+  Median difference: -0.028
+
+--- Normality Test (Shapiro-Wilk) ---
+  W-statistic: 0.5261
+  p-value: 0.000053
+  Result: Data may not be normal (reject H0)
+  ⚠ Data may violate normality assumption
+  → Recommend using NON-PARAMETRIC tests (Wilcoxon)
+
+  Mean interpretation:
+    → Positive mean: RL_Bandit achieves LOWER cost (better)
+
+--- Wilcoxon Signed-Rank Test (Non-parametric) [RECOMMENDED] ---
+  W+ (positive ranks): 6.0
+  W- (negative ranks): 15.0
+  z-statistic: -0.9435
+  p-value: 0.345448
+  Significant at α=0.05? NO
+
+--- Paired t-test (Parametric - for reference only) ---
+  t-statistic: 0.5787
+  p-value: 0.587855
+  95% CI: [-0.129, 0.204]
+  Significant at α=0.05? NO
+  ⚠ Caution: Data may not meet normality assumption
+
+--- Effect Size (Cohen's d) ---
+  Cohen's d: 0.2363
+  |Cohen's d|: 0.2363
+  Interpretation: small
+
+--- Power Analysis ---
+  Sample size (n): 6
+  Effect size: 0.2363
+  Statistical power: 0.0764
+  Sufficient power (≥0.80)? NO
+  Minimum detectable effect (for power=0.80): 1.4346
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+  NO significant difference found (Wilcoxon test, p ≥ 0.05)
+  → Cannot reject null hypothesis
+
+  NOTE: Data appears non-normal; Wilcoxon test is more reliable
+================================================================================
+
+================================================================================
+MULTIPLE TESTING CORRECTION (Bonferroni)
+================================================================================
+  Original α: 0.05
+  Bonferroni-corrected α: 0.008333
+  Number of tests: 6
+  Significant after correction: 0

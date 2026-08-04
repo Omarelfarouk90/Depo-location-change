@@ -1,0 +1,130 @@
+================================================================================
+Experiment Summary
+================================================================================
+
+Generated: 2026-02-11T19:26:45.126
+Total runs: 180
+
+Results by Instance and Variant:
+--------------------------------------------------------------------------------
+
+Instance: actual_instance21.txt
+  ALNS_adaptive:
+    Mean: 275.07
+    Std:  0.17
+    Min:  274.69
+    Max:  275.31
+    N:    10
+  ALNS_uniform:
+    Mean: 275.08
+    Std:  0.26
+    Min:  274.67
+    Max:  275.48
+    N:    10
+  ALNS_round_robin:
+    Mean: 275.13
+    Std:  0.34
+    Min:  274.56
+    Max:  275.59
+    N:    10
+
+Instance: actual_instance22.txt
+  ALNS_adaptive:
+    Mean: 432.12
+    Std:  0.41
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 432.09
+    Std:  0.43
+    Min:  431.31
+    Max:  432.59
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.89
+    Std:  0.54
+    Min:  431.34
+    Max:  433.13
+    N:    10
+
+Instance: actual_instance23.txt
+  ALNS_adaptive:
+    Mean: 432.13
+    Std:  0.41
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 432.09
+    Std:  0.43
+    Min:  431.31
+    Max:  432.59
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.97
+    Std:  0.58
+    Min:  431.37
+    Max:  433.14
+    N:    10
+
+Instance: actual_instance24.txt
+  ALNS_adaptive:
+    Mean: 432.09
+    Std:  0.43
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 431.97
+    Std:  0.50
+    Min:  430.83
+    Max:  432.48
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.82
+    Std:  0.56
+    Min:  431.25
+    Max:  433.13
+    N:    10
+
+Instance: actual_instance25.txt
+  ALNS_adaptive:
+    Mean: 432.10
+    Std:  0.43
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 431.97
+    Std:  0.50
+    Min:  430.83
+    Max:  432.48
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.87
+    Std:  0.58
+    Min:  431.34
+    Max:  433.13
+    N:    10
+
+Instance: actual_instance26.txt
+  ALNS_adaptive:
+    Mean: 432.23
+    Std:  0.40
+    Min:  431.51
+    Max:  433.00
+    N:    10
+  ALNS_uniform:
+    Mean: 432.04
+    Std:  0.38
+    Min:  431.31
+    Max:  432.48
+    N:    10
+  ALNS_round_robin:
+    Mean: 431.85
+    Std:  0.55
+    Min:  431.34
+    Max:  433.13
+    N:    10
+

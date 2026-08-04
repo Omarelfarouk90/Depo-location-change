@@ -1,0 +1,4 @@
+┌ Warning: Customer 5 cannot be feasibly inserted. Remaining unassigned: 1
+└ @ Main ~/Documents/Project files/VRP-Grocery-update/Grocery_vrp_structured/Metaheuristic_with_LNS/operators.jl:103
+Initial solution could not serve all customers.
+RESULT|ERROR|0|5.537286996841431
