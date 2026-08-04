@@ -5,6 +5,7 @@ using Plots
 using StatsBase
 using DataStructures
 using Printf
+using JSON
 
 # println("Current script directory: ", @__DIR__)
 # println("Expected config path: ", joinpath(@__DIR__, "Metaheuristic", "config.jl"))

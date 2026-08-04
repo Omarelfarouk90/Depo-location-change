@@ -74,6 +74,38 @@ function plot_solution(instance, solution; out_path=nothing)
 end
 
 """
+Save the solution in JSON format for downstream consumers (exact-solver warm
+start, Python visualization). Writes the per-route sequences, costs, periods,
+vehicle ids, and the total cost.
+"""
+function save_solution_json(instance, best_sol, out_path="solution_output.json")
+    used_routes = filter(r -> length(r.seq) > 2, best_sol)
+
+    routes_data = []
+    for (i, r) in enumerate(used_routes)
+        route_dict = Dict(
+            "route_num" => i,
+            "period" => r.period,
+            "vehicle_id" => r.vehicle_id,
+            "sequence" => [instance["all_nodes"][node_idx].id for node_idx in r.seq],
+            "cost" => r.cost
+        )
+        push!(routes_data, route_dict)
+    end
+
+    solution_data = Dict(
+        "total_cost" => solution_cost(best_sol, instance),
+        "num_routes" => length(used_routes),
+        "routes" => routes_data
+    )
+
+    open(out_path, "w") do f
+        write(f, JSON.json(solution_data, 2))
+    end
+    println("Solution JSON saved to '$out_path'")
+end
+
+"""
 Print a detailed summary of the best solution and save a plot.
 
 Computes cost breakdowns, prints depot usage and capacity utilization, lists
@@ -175,6 +207,9 @@ function display_solution_results(instance, best_sol, final_scores, elapsed)
     # Validate solution
     is_valid = validate_solution(instance, best_sol, build_distance_matrix(instance)[1])
     println("Solution Validity: $(is_valid ? "✅ VALID" : "❌ INVALID")")
+
+    # Save solution as JSON for Python visualization and exact-solver warm start
+    save_solution_json(instance, best_sol, "solution_output.json")
 
     # Optional: plot (still saves PNG)
     plot_solution(instance, best_sol, out_path="grocery_solution_heuristic.png")

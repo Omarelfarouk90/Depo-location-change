@@ -64,13 +64,13 @@ function main()
 
     # Set time limit based on instance size
     time_limit = if num_customers <= 15
-        7000   # 10 minutes for small
+        600    # 10 minutes for small
     elseif num_customers <= 30
-        8000  # 30 minutes for medium
+        1800   # 30 minutes for medium
     elseif num_customers <= 50
-        3600  # 1 hour for large
+        3600   # 1 hour for large
     else
-        7200  # 2 hours for very large
+        7200   # 2 hours for very large
     end
 
     println("⏱️  Time limit: $(time_limit)s ($(@sprintf("%.1f", time_limit/60)) min)")
