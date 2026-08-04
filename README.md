@@ -545,7 +545,7 @@ Interactive Folium maps are generated to visualize VRP solutions on real road ne
 
 ### `instance16_real_routes_map.html`
 
-![Instance 16 Real Routes Map](instance16_real_routes_map.html)
+[![Instance 16 Real Routes Map](inst16_html.png)](instance16_real_routes_map.html)
 
 Interactive map showing Instance 16 solution with:
 - **2 depots** (green warehouse icons)
@@ -559,7 +559,7 @@ Interactive map showing Instance 16 solution with:
 
 ### `instance16_realistic_routes_map.html`
 
-![Instance 16 Realistic Routes Map](instance16_realistic_routes_map.html)
+[![Instance 16 Realistic Routes Map](inst16_realistic_html.png)](instance16_realistic_routes_map.html)
 
 Alternative visualization of Instance 16 with:
 - Same 2 depots and 30 customers
