@@ -19,13 +19,14 @@ A research codebase for the **grocery delivery Vehicle Routing Problem (VRP)** i
 5. [Solver modules reference](#5-solver-modules-reference)
 6. [Configuration reference](#6-configuration-reference)
 7. [Input data format](#7-input-data-format)
-8. [Outputs and artifacts](#8-outputs-and-artifacts)
-9. [Statistical testing framework](#9-statistical-testing-framework)
-10. [RL comparison and variants](#10-rl-comparison-and-variants)
-11. [Map visualization with OSRM](#11-map-visualization-with-osrm)
-12. [Other documentation in this repo](#12-other-documentation-in-this-repo)
-13. [Troubleshooting and FAQ](#13-troubleshooting-and-faq)
-14. [Reproducibility](#14-reproducibility)
+8. [Sample outputs](#8-sample-outputs)
+9. [Outputs and artifacts](#9-outputs-and-artifacts)
+10. [Statistical testing framework](#10-statistical-testing-framework)
+11. [RL comparison and variants](#11-rl-comparison-and-variants)
+12. [Map visualization with OSRM](#12-map-visualization-with-osrm)
+13. [Other documentation in this repo](#13-other-documentation-in-this-repo)
+14. [Troubleshooting and FAQ](#14-troubleshooting-and-faq)
+15. [Reproducibility](#15-reproducibility)
 
 ---
 
@@ -538,7 +539,40 @@ To add a new instance, drop a new file in `data/` and change the `PATH` constant
 
 ---
 
-## 8. Outputs and artifacts
+## 8. Sample outputs
+
+Interactive Folium maps are generated to visualize VRP solutions on real road networks. Below are sample outputs from Instance 16:
+
+### `instance16_real_routes_map.html`
+
+![Instance 16 Real Routes Map](instance16_real_routes_map.html)
+
+Interactive map showing Instance 16 solution with:
+- **2 depots** (green warehouse icons)
+- **30 customers** (blue dots, with Customer 16 highlighted in red star)
+- **3 vehicle routes** with animated real road routes from OSRM:
+  - **Route 1** (red): Vehicle 104, Period 1, Cost: 21.73
+  - **Route 2** (blue): Vehicle 105, Period 2, Cost: 11.64
+  - **Route 3** (green): Vehicle 102, Period 2, Cost: 12.78
+- Layer controls for CartoDB Positron, OpenStreetMap, and Dark Mode tiles
+- Animated ant-path routes showing actual road network paths
+
+### `instance16_realistic_routes_map.html`
+
+![Instance 16 Realistic Routes Map](instance16_realistic_routes_map.html)
+
+Alternative visualization of Instance 16 with:
+- Same 2 depots and 30 customers
+- Same 3 vehicle routes following real road networks
+- Animated routes with vehicle truck icons at route midpoints
+- Interactive popups showing route details, vehicle IDs, periods, and costs
+- Hover tooltips on all markers and routes
+
+**To generate your own maps:** See [§12 Map visualization with OSRM](#12-map-visualization-with-osrm).
+
+---
+
+## 9. Outputs and artifacts
 
 After a metaheuristic run, the root directory contains:
 
@@ -570,13 +604,13 @@ After an exact-solver run there is no on-disk artifact by default — the result
 Other artifacts that may appear:
 
 - `grocery_solution_with_vehicle_exploration.png` — alternative plot emphasizing vehicle swaps.
-- `*_real_routes_map.html`, `*_realistic_routes_map.html` — Folium maps produced by `visualize_instance16_folium.py` and related scripts. **See [§11](#11-map-visualization-with-osrm) for how to generate them.**
+- `*_real_routes_map.html`, `*_realistic_routes_map.html` — Folium maps produced by `visualize_instance16_folium.py` and related scripts. **See [§12](#12-map-visualization-with-osrm) for how to generate them.**
 - `instance*_meta.log`, `instance*_exact.log` in `results/` — per-instance solver logs.
 - `experiment_results/`, `experiment_results_batched/`, `experiment_results_direct/`, `experiment_results_rl_comparison/` — outputs of the statistical framework (JSON results, summary text, plots, logs).
 
 ---
 
-## 9. Statistical testing framework
+## 10. Statistical testing framework
 
 The framework compares operator-selection variants rigorously. It runs each (instance, variant, replication) combination, then computes:
 
@@ -614,7 +648,7 @@ julia pilot_test.jl
 
 ---
 
-## 10. RL comparison and variants
+## 11. RL comparison and variants
 
 The `Metaheuristic_with_LNS+RL/` stack replaces the static operator-selection logic of the no-RL variant with a **multi-armed bandit** (ε-greedy Q-learning) that adapts to which destroy/repair operators perform best during the run.
 
@@ -624,7 +658,7 @@ To run the RL variant standalone, use the §3.1 entry point. To reproduce the st
 
 ---
 
-## 11. Map visualization with OSRM
+## 12. Map visualization with OSRM
 
 The Julia solvers produce a static PNG (`grocery_solution_heuristic.png`) and a JSON file (`solution_output.json`). To turn those into an **interactive map with real road-network routes** (rather than straight-line segments), the repo ships a Python + Folium toolchain that talks to the public **OSRM** (Open Source Routing Machine) demo server.
 
@@ -726,7 +760,7 @@ See `OSRM_FIX_SUMMARY.md` for the docker / data-extract steps that were used in 
 
 ---
 
-## 12. Other documentation in this repo
+## 13. Other documentation in this repo
 
 The following markdown files document specific subsystems or one-off topics. They are kept in place and linked here for discoverability.
 
@@ -755,7 +789,7 @@ The following markdown files document specific subsystems or one-off topics. The
 
 ---
 
-## 13. Troubleshooting and FAQ
+## 14. Troubleshooting and FAQ
 
 **`UndefVarError: PATH not defined` / similar.** An entry point's `PATH` constant points to a file that doesn't exist in `data/`. Either run from the repo root, or edit the `PATH` line at the top of the entry point to point to a real instance.
 
@@ -777,7 +811,7 @@ The following markdown files document specific subsystems or one-off topics. The
 
 ---
 
-## 14. Reproducibility
+## 15. Reproducibility
 
 - **Seeds.** Each entry point sets `Random.seed!(RANDOM_SEED)` from its config at load time. Re-running with the same config, same instance, and same `RANDOM_SEED` is fully deterministic up to floating-point order.
 - **Config files.** Every parameter documented in §6 lives in a single file per entry point. To freeze a configuration, copy the config to a timestamped location.
