@@ -820,5 +820,27 @@ The following markdown files document specific subsystems or one-off topics. The
 - **Experiments.** The statistical framework writes JSON results incrementally. Use the existing files in `experiment_results*` as canonical references for previously published numbers.
 
 ---
+## 16.🤝 Contributing
+
+Contributions are welcome! Feel free to:
+
+- Open issues for bugs or feature requests
+- Submit pull requests to improve the algorithm or documentation
+- Share ideas for extending the model to other logistics problems
+
+Please follow standard GitHub contribution guidelines and be respectful in all interactions.
+
+### 17.💰 Funding Acknowledgment  
+
+This research is **funded by**:  
+<img src="./Graphics/FWO.png" width="400" />
+ 
+**Research Foundation – Flanders (FWO)**  
+(*Fonds voor Wetenschappelijk Onderzoek – Vlaanderen*)  
+<img src="./Graphics/VLAIO.png" width="400" />
+ 
+**Flanders Innovation & Entrepreneurship (VLAIO)**  
+(*Agentschap Innoveren & Ondernemen*) 
+
 
 *Last updated: 2026.*
