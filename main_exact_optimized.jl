@@ -6,11 +6,11 @@ Imports the optimized exact solver library and runs it with advanced configurati
 using JuMP, HiGHS, Printf, JSON  # Using HiGHS instead of Gurobi (open-source, no license needed)
 
 # Include the optimized exact solver library
-include("Exact solver optimized/struct_exact.jl")
-include("Exact solver optimized/parsing_exact.jl")
-include("Exact solver optimized/timetravel_exact.jl")
-include("Exact solver optimized/config_exact_optimized.jl")
-include("Exact solver optimized/model_exact_optimized.jl")
+include(joinpath(@__DIR__, "Exact solver optimized", "struct_exact.jl"))
+include(joinpath(@__DIR__, "Exact solver optimized", "parsing_exact.jl"))
+include(joinpath(@__DIR__, "Exact solver optimized", "timetravel_exact.jl"))
+include(joinpath(@__DIR__, "Exact solver optimized", "config_exact_optimized.jl"))
+include(joinpath(@__DIR__, "Exact solver optimized", "model_exact_optimized.jl"))
 
 """
 Main execution: Solve VRP instance with optimized settings
@@ -77,7 +77,7 @@ function main()
     println()
 
     # Load warm start from metaheuristic solution if available
-    warm_start_path = joinpath(@__DIR__, "solution_output.json")
+    warm_start_path = joinpath(@__DIR__, "artifacts", "solution_output.json")
     warm_start = if isfile(warm_start_path)
         println("📂 Metaheuristic solution found — loading warm start...")
         ws = load_warm_start_from_json(warm_start_path, vehicles)
@@ -89,7 +89,7 @@ function main()
         ws
     else
         println("   ⚠ No metaheuristic solution at: $warm_start_path")
-        println("   • Run main_meta_withoutRL.jl first to generate it, or solve from scratch")
+        println("   • Run main_meta_with_LNS.jl or main_meta_withoutRL.jl first to generate it")
         nothing
     end
     println()

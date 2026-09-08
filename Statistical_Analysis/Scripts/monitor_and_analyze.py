@@ -8,8 +8,8 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-LOG_FILE = "experiment_rl_comparison.log"
-RESULTS_FILE = "experiment_results_rl_comparison/experiment_results_final.json"
+LOG_FILE = "../experiment_results/consolidated/experiment_results_rl_comparison_backup/experiment_rl_comparison.log"
+RESULTS_FILE = "../experiment_results/consolidated/experiment_results_rl_comparison_backup/experiment_results_final.json"
 CHECK_INTERVAL = 300  # 5 minutes
 TOTAL_RUNS = 240
 
@@ -47,7 +47,7 @@ def run_analysis():
     cmd = [
         "julia", "--project=.", "-e",
         'include("statistical_analysis.jl"); '
-        'results = load_results("experiment_results_rl_comparison/experiment_results_final.json"); '
+        'results = load_results("../experiment_results/consolidated/experiment_results_rl_comparison_backup/experiment_results_final.json"); '
         'compare_all_variants(results, 0.05)'
     ]
     
@@ -62,7 +62,7 @@ def generate_plots():
     cmd = [
         "julia", "--project=.", "-e",
         'include("plot_statistical_results.jl"); '
-        'generate_all_plots("experiment_results_rl_comparison/experiment_results_final.json")'
+        'generate_all_plots("../experiment_results/consolidated/experiment_results_rl_comparison_backup/experiment_results_final.json")'
     ]
     
     subprocess.run(cmd, check=True)
@@ -96,7 +96,7 @@ def main():
                     print("\n" + "="*80)
                     print("GENERATED PLOTS:")
                     print("="*80)
-                    plots_dir = Path("experiment_results_rl_comparison/plots")
+                    plots_dir = Path("../experiment_results/consolidated/experiment_results_rl_comparison_backup/plots")
                     if plots_dir.exists():
                         for plot in sorted(plots_dir.glob("*.png")):
                             size = plot.stat().st_size / 1024

@@ -395,7 +395,7 @@ end
 """
 Generate all visualizations
 """
-function generate_all_plots(results_file::String, output_dir::String="experiment_results/plots")
+function generate_all_plots(results_file::String, output_dir::String="experiment_results/consolidated/experiment_results/plots")
     mkpath(output_dir)
     
     println("\n" * "="^80)
@@ -427,7 +427,7 @@ end
 Example usage
 """
 function visualize_experiment_results()
-    results_file = joinpath(@__DIR__, "experiment_results", "experiment_results_final.json")
+    results_file = joinpath(@__DIR__, "..", "consolidated", "experiment_results", "experiment_results_final.json")
     
     if !isfile(results_file)
         println("ERROR: Results file not found: $results_file")

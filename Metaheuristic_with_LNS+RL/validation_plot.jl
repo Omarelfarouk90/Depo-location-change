@@ -209,11 +209,12 @@ function display_solution_results(instance, best_sol, final_scores, elapsed)
     println("Solution Validity: $(is_valid ? "✅ VALID" : "❌ INVALID")")
 
     # Save solution as JSON for Python visualization and exact-solver warm start
-    save_solution_json(instance, best_sol, "solution_output.json")
+    out_dir = joinpath(@__DIR__, "..", "artifacts")
+    save_solution_json(instance, best_sol, joinpath(out_dir, "solution_output.json"))
 
     # Optional: plot (still saves PNG)
-    plot_solution(instance, best_sol, out_path="grocery_solution_heuristic.png")
-    println("Plot saved as 'grocery_solution_heuristic.png'")
+    plot_solution(instance, best_sol, out_path=joinpath(out_dir, "grocery_solution_heuristic.png"))
+    println("Plot saved as 'artifacts/grocery_solution_heuristic.png'")
 end
 
 

@@ -66,13 +66,13 @@ Pkg.add(["DelimitedFiles","Random","Plots","StatsBase","DataStructures","Printf"
 
 ### 30-second run
 
-The repository ships with three self-contained entry points at the root. Each one parses an instance, runs the solver, prints a summary, and writes a plot to disk. No additional configuration is required.
+The repository ships with three self-contained entry points at the root. Each one parses an instance, runs the solver, prints a summary, and writes outputs to `artifacts/`. No additional configuration is required.
 
 ```bash
 # 1) Metaheuristic with RL-guided operator selection
 julia --project=. main_meta_with_LNS.jl
 
-# 2) Metaheuristic without RL (ALNS with uniform-random operator selection)
+# 2) Metaheuristic without RL (ALNS with configurable operator selection)
 julia --project=. main_meta_withoutRL.jl
 
 # 3) Exact MIP solver (HiGHS, auto profile selection, warm start if available)
@@ -81,7 +81,7 @@ julia --project=. main_exact_optimized.jl
 
 (`--project=.` activates the bundled environment. If you installed the packages globally instead, plain `julia main_meta_with_LNS.jl` works too.)
 
-Each command writes a plot named `grocery_solution_heuristic.png` (metaheuristics) and the metaheuristics additionally write `solution_output.json` (read by the exact solver for warm starting). To turn `solution_output.json` into an interactive map with **real road-network routes**, see [§12 Map visualization with OSRM](#12-map-visualization-with-osrm).
+Each command writes a plot to `artifacts/grocery_solution_heuristic.png` (metaheuristics) and `artifacts/solution_output.json` (read by the exact solver for warm starting). To turn `solution_output.json` into an interactive map with **real road-network routes**, see [§12 Map visualization with OSRM](#12-map-visualization-with-osrm).
 
 ### Switching the input instance
 
@@ -151,31 +151,27 @@ After the run, the console prints final cost, number of routes, distance, time, 
 
 ```
 .
-├── main_meta_with_LNS.jl              # Root entry: LNS metaheuristic with RL bandit
-├── main_meta_withoutRL.jl             # Root entry: LNS metaheuristic, no RL
-├── main_exact_optimized.jl            # Root entry: HiGHS exact solver
-├── main_meta.jl                       # Older convenience wrapper (single metaheuristic)
-├── main_exact.jl                      # Older basic exact solver entry
-├── main_exact_gurobi.jl               # Gurobi variant of the exact solver
+├── main_meta_with_LNS.jl            # Root entry: LNS metaheuristic with RL bandit
+├── main_meta_withoutRL.jl           # Root entry: LNS metaheuristic, no RL
+├── main_exact_optimized.jl         # Root entry: HiGHS exact solver
+├── Project.toml / Manifest.toml     # Pinned Julia environment (Pkg.instantiate)
+├── CITATION.cff / LICENSE / README.md / .gitignore
 │
-├── Project.toml / Manifest.toml       # Pinned Julia environment (Pkg.instantiate)
-├── CITATION.cff                       # Citation metadata ("Cite this repository" on GitHub)
+├── Metaheuristic_with_LNS+RL/      # Source for main_meta_with_LNS.jl
+│   ├── config.jl                   # Constants (TIME_LIMIT, MAX_ITERATIONS, ...)
+│   ├── structures.jl               # Data structures
+│   ├── travel_time.jl              # Time-dependent travel time
+│   ├── parsing.jl                  # Instance parser
+│   ├── preprocessing.jl           # Distance matrix, candidate lists
+│   ├── rl_bandit.jl                # Multi-armed bandit for operator selection
+│   ├── operators.jl                # VNS operators
+│   ├── lns_operators.jl           # LNS destroy / repair operators
+│   ├── local_search.jl             # Local search
+│   ├── adaptive_vns.jl             # Main adaptive VNS+LNS loop
+│   └── validation_plot.jl          # Solution validation and plotting
 │
-├── Metaheuristic_with_LNS+RL/         # Source for main_meta_with_LNS.jl
-│   ├── config.jl                      # Constants (TIME_LIMIT, MAX_ITERATIONS, ...)
-│   ├── structures.jl                  # Data structures
-│   ├── travel_time.jl                 # Time-dependent travel time
-│   ├── parsing.jl                     # Instance parser
-│   ├── preprocessing.jl               # Distance matrix, candidate lists
-│   ├── rl_bandit.jl                   # Multi-armed bandit for operator selection
-│   ├── operators.jl                   # VNS operators
-│   ├── lns_operators.jl               # LNS destroy / repair operators
-│   ├── local_search.jl                # Local search
-│   ├── adaptive_vns.jl                # Main adaptive VNS+LNS loop
-│   └── validation_plot.jl             # Solution validation and plotting
-│
-├── Metaheursitc_withoutRL/            # Source for main_meta_withoutRL.jl
-│   ├── config_norl.jl                 # Constants (ADAPTIVE_MODE, OPERATOR_MODE, ...)
+├── Metaheursitc_withoutRL/         # Source for main_meta_withoutRL.jl
+│   ├── config_norl.jl              # Constants (ADAPTIVE_MODE, OPERATOR_MODE, ...)
 │   ├── time_dependent_config_norl.jl
 │   ├── tdcalc_norl.jl
 │   ├── structures_norl.jl
@@ -183,74 +179,109 @@ After the run, the console prints final cost, number of routes, distance, time, 
 │   ├── preprocessing_norl.jl
 │   ├── operators_norl.jl
 │   ├── lns_operators_norl.jl
-│   ├── avns_norl.jl                   # adaptive_vns for the no-RL variant
+│   ├── avns_norl.jl                # adaptive_vns for the no-RL variant
 │   └── validation_plot_norl.jl
 │
-├── Metaheuristic/                     # Older single metaheuristic (no LNS)
-│   └── ...
+├── Metaheuristic/                  # Older single metaheuristic (no LNS) — kept for reference
 │
-├── Metaheuristich_with_LNS_no_RL/     # Alternative modular re-org (no RL)
+├── Metaheuristich_with_LNS_no_RL/  # Alternative modular re-org (no RL)
 │   ├── main.jl
-│   ├── src/                           # Split into config.jl, types.jl, time_dependent.jl, ...
-│   ├── README.md
-│   └── DOCUMENTATION.md
+│   └── src/                        # Split into config.jl, types.jl, time_dependent.jl, ...
 │
-├── Exact solver/                      # Basic exact solver (no profiles)
-│   └── ...
+├── Exact solver/                   # Basic exact solver (no profiles) — kept for reference
 │
-├── Exact solver optimized/            # Source for main_exact_optimized.jl
+├── Exact solver optimized/          # Source for main_exact_optimized.jl
 │   ├── struct_exact.jl
 │   ├── parsing_exact.jl
 │   ├── timetravel_exact.jl
-│   ├── config_exact_optimized.jl      # Six Gurobi-style profiles
-│   ├── model_exact_optimized.jl       # solve_vrp_optimized, load_warm_start_from_json
-│   ├── model_exact_gurobi.jl          # Gurobi-specific model variant
-│   ├── main_exact_optimized.jl
-│   ├── README.md
+│   ├── config_exact_optimized.jl   # Six Gurobi-style profiles
+│   ├── model_exact_optimized.jl   # solve_vrp_optimized, load_warm_start_from_json
+│   ├── model_exact_gurobi.jl      # Gurobi-specific model variant
 │   └── gurobi.lic
 │
-├── Statistical_Analysis/              # Post-processing and plotting of experiment results
-│   ├── Data/
-│   ├── Plots/
-│   ├── Results/
-│   ├── Scripts/                       # statistical_experiment.jl, statistical_analysis.jl, plot_statistical_results.jl
-│   └── README.md
+├── Statistical_Analysis/
+│   ├── Scripts/                    # statistical_experiment.jl, statistical_analysis.jl,
+│   │                              # plot_statistical_results.jl, comprehensive_analysis.jl
+│   ├── Data/ / Plots/ / Results/
+│   └── ...
 │
-├── data/                              # All instance files
+├── data/                           # All instance files
 │   ├── actual_instance1.txt ... actual_instance26.txt
 │   ├── actual_instance_pick*.txt
-│   ├── Actual_instance_oneside.txt
-│   ├── Actual_instance_rightbank_only.txt
-│   ├── actual_instance*_osrm.txt       # OSRM-routed variants
-│   └── RIGHT_BANK_INSTANCE_SUMMARY.md
+│   ├── Actual_instance_oneside.txt / Actual_instance_rightbank_only.txt
+│   ├── actual_instance*_osrm.txt  # OSRM-routed variants
+│   ├── backups_before_osrm_fix/   # Pre-OSRM-fix backups
+│   ├── generate_instance_*.py     # Instance generator scripts
+│   ├── add_depot_costs.py
+│   └── visualize_rightbank_locations.py
 │
-├── experiment_results*/               # Output of the statistical experiments
+├── scripts/
+│   ├── python/                    # analyze_instances.py, visualize_instance16_folium.py,
+│   │                              # update_instance_with_osrm.py, quick_visualize.py, etc.
+│   └── shell/                    # batch_run_solvers.sh, check_progress*.sh, monitor_experiment.sh
 │
-├── grocery_solution_heuristic.png     # Output plot of the most recent metaheuristic run
-├── grocery_solution_with_vehicle_exploration.png
-├── solution_output.json               # Output of the most recent metaheuristic run (used as warm start)
+├── tests/                         # Test and utility scripts
+│   ├── pilot_test.jl             # Minimal end-to-end smoke test
+│   ├── test_quick.jl
+│   ├── test_depot_choice.jl
+│   ├── comprehensive_analysis.jl
+│   ├── plot_statistical_results.jl
+│   ├── run_instance1_test.jl
+│   ├── exact_optimized.jl
+│   ├── main_meta.jl
+│   ├── main_exact.jl
+│   ├── main_exact_gurobi.jl
+│   ├── main_meta_with_lnsandvehicle.jl
+│   └── ...
 │
-├── pilot_test.jl                      # Minimal end-to-end smoke test
-├── test_quick.jl
-├── test_depot_choice.jl
-├── test_metaoriginal_depot.jl
-├── run_instance1_test.jl
-├── check_instances.{jl,py}
+├── experiment_results/
+│   └── consolidated/              # All experiment output directories
+│       ├── experiment_results/   # Main ALNS comparison results
+│       ├── experiment_results_batched/
+│       ├── experiment_results_direct/
+│       └── experiment_results_rl_comparison/
 │
-├── batch_run_solvers.sh               # Batch wrapper
-├── check_progress*.sh                 # Progress monitors for long experiment runs
-├── monitor_experiment.sh
+├── artifacts/                     # Generated outputs
+│   ├── logs/                     # *.log files from solver runs
+│   ├── outputs/                  # Text output files
+│   ├── grocery_solution_heuristic.png
+│   ├── grocery_solution_with_vehicle_exploration.png
+│   ├── solution_output.json      # Metaheuristic output (warm start for exact)
+│   ├── osrm_route_cache.json
+│   ├── instance*_real_routes_map.html / instance*_realistic_routes_map.html
+│   ├── antwerp_map.html
+│   ├── inst16_html.png / inst16_realistic_html.png
+│   ├── vrp_map_actual_instance*.html
+│   ├── Collection of metaheuristic dataset for operator scores
+│   ├── Test statistics.txt
+│   └── VRPGrocerySolver*.class   # Legacy Java class files
 │
-├── analyze_instances.py
-├── analyze_results.py
-├── monitor_and_analyze.py
-├── update_instance_with_osrm.py       # Recompute travel times via OSRM
-├── update_depot_capacity.py
-├── fix_zero_distance_instances.py
-├── verify_fixed_instances.py
-├── visualize_instance16_folium.py
+├── docs/                         # Topic-specific documentation
+│   ├── README.md                 # This file
+│   ├── STATISTICAL_TESTING_README.md
+│   ├── QUICK_REFERENCE.md
+│   ├── IMPLEMENTATION_SUMMARY.md
+│   ├── RL_COMPARISON_GUIDE.md
+│   ├── RL_COMPARISON_FINAL_RESULTS.txt
+│   ├── AUTO_VISUALIZATION_GUIDE.md
+│   ├── OSRM_FIX_SUMMARY.md
+│   ├── DEPOT_CAPACITY_IMPLEMENTATION.md
+│   ├── DEPOT_COST_IMPLEMENTATION.md
+│   ├── CUTTING_PLANES_OPTIMIZATION.md
+│   ├── GUROBI_RESULTS_SUMMARY.md
+│   ├── WHY_EXACT_SOLVER_FAILS_LARGE_INSTANCES.md
+│   ├── ISSUES_FIXED.md
+│   ├── LNS_INTEGRATION_SUMMARY.md
+│   ├── RIGHT_BANK_INSTANCE_SUMMARY.md
+│   ├── exact_solver_README.md
+│   ├── metaheuristich_noRL_README.md
+│   ├── metaheuristich_noRL_DOCUMENTATION.md
+│   ├── statistical_analysis_README.md
+│   └── norl_visualization_README.md
 │
-└── *.md                               # Topic-specific notes (see §12)
+└── Graphics/
+    ├── FWO.png
+    └── VLAIO.png
 ```
 
 ---
@@ -264,23 +295,23 @@ After the run, the console prints final cost, number of routes, distance, time, 
 **How to run.**
 
 ```bash
-julia main_meta_with_LNS.jl
+julia --project=. main_meta_with_LNS.jl
 ```
 
 **Under the hood.** Includes (in this order) from `Metaheuristic_with_LNS+RL/`:
 
 ```julia
-include(.../config.jl)
-include(.../structures.jl)
-include(.../travel_time.jl)
-include(.../parsing.jl)
-include(.../preprocessing.jl)
-include(.../rl_bandit.jl)
-include(.../operators.jl)
-include(.../lns_operators.jl)
-include(.../local_search.jl)
-include(.../adaptive_vns.jl)
-include(.../validation_plot.jl)
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "config.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "structures.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "travel_time.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "parsing.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "preprocessing.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "rl_bandit.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "operators.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "lns_operators.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "local_search.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "adaptive_vns.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_with_LNS+RL", "validation_plot.jl"))
 ```
 
 **Key configuration** (in `Metaheuristic_with_LNS+RL/config.jl`):
@@ -306,7 +337,7 @@ include(.../validation_plot.jl)
 
 The time-dependent travel uses the Ichoua et al. (2003) piecewise approach: the matrix above is consulted at each arc traversal based on the current time and arc length.
 
-**Outputs.** Plot at `grocery_solution_heuristic.png`, plus `solution_output.json` containing the per-route sequences, costs, periods, vehicle ids, and total cost (consumed by the exact solver as a warm start). The file is written at the repo root by `validation_plot.jl`.
+**Outputs.** Plot at `artifacts/grocery_solution_heuristic.png`, plus `artifacts/solution_output.json` containing the per-route sequences, costs, periods, vehicle ids, and total cost (consumed by the exact solver as a warm start).
 
 ### 3.2 `main_meta_withoutRL.jl` — LNS metaheuristic, no RL
 
@@ -315,22 +346,22 @@ The time-dependent travel uses the Ichoua et al. (2003) piecewise approach: the 
 **How to run.**
 
 ```bash
-julia main_meta_withoutRL.jl
+julia --project=. main_meta_withoutRL.jl
 ```
 
 **Under the hood.** Includes from `Metaheursitc_withoutRL/` (note the folder name has a typo — "Metaheursitc", not "Metaheuristic"):
 
 ```julia
-include(.../config_norl.jl)
-include(.../time_dependent_config_norl.jl)
-include(.../tdcalc_norl.jl)
-include(.../structures_norl.jl)
-include(.../parcing_norl.jl)
-include(.../preprocessing_norl.jl)
-include(.../operators_norl.jl)
-include(.../lns_operators_norl.jl)
-include(.../avns_norl.jl)
-include(.../validation_plot_norl.jl)
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","config_norl.jl"))
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","time_dependent_config_norl.jl"))
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","tdcalc_norl.jl"))
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","structures_norl.jl"))
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","parcing_norl.jl"))
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","preprocessing_norl.jl"))
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","operators_norl.jl"))
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","lns_operators_norl.jl"))
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","avns_norl.jl"))
+include(joinpath(@__DIR__, "Metaheursitc_withoutRL","validation_plot_norl.jl"))
 ```
 
 **Key configuration** (in `Metaheursitc_withoutRL/config_norl.jl`):
@@ -361,9 +392,9 @@ include(.../validation_plot_norl.jl)
 - `"uniform"` — Pure random. The "no learning" baseline. Use this for the strictest fairness check.
 - `"round_robin"` — Sequential deterministic. The "structured but non-adaptive" baseline.
 
-The statistical framework (`STATISTICAL_TESTING_README.md`) automatically switches this constant between runs.
+The statistical framework (`docs/STATISTICAL_TESTING_README.md`) automatically switches this constant between runs.
 
-**Outputs.** Same as §3.1: plot at `grocery_solution_heuristic.png`, plus `solution_output.json` for warm starting the exact solver. The file is written at the repo root by `validation_plot_norl.jl`.
+**Outputs.** Same as §3.1: plot at `artifacts/grocery_solution_heuristic.png`, plus `artifacts/solution_output.json` for warm starting the exact solver.
 
 ### 3.3 `main_exact_optimized.jl` — Exact MIP solver
 
@@ -372,17 +403,17 @@ The statistical framework (`STATISTICAL_TESTING_README.md`) automatically switch
 **How to run.**
 
 ```bash
-julia main_exact_optimized.jl
+julia --project=. main_exact_optimized.jl
 ```
 
 **Under the hood.** Includes from `Exact solver optimized/`:
 
 ```julia
-include("Exact solver optimized/struct_exact.jl")
-include("Exact solver optimized/parsing_exact.jl")
-include("Exact solver optimized/timetravel_exact.jl")
-include("Exact solver optimized/config_exact_optimized.jl")
-include("Exact solver optimized/model_exact_optimized.jl")
+include(joinpath(@__DIR__, "Exact solver optimized", "struct_exact.jl"))
+include(joinpath(@__DIR__, "Exact solver optimized", "parsing_exact.jl"))
+include(joinpath(@__DIR__, "Exact solver optimized", "timetravel_exact.jl"))
+include(joinpath(@__DIR__, "Exact solver optimized", "config_exact_optimized.jl"))
+include(joinpath(@__DIR__, "Exact solver optimized", "model_exact_optimized.jl"))
 ```
 
 **Auto-selected profile and time limit.** The entry point inspects the instance and picks a profile + time budget based on the number of customers:
@@ -394,7 +425,7 @@ include("Exact solver optimized/model_exact_optimized.jl")
 | 31 – 50 | `:largescale` | 3600 |
 | > 50 | `:hybrid` | 7200 |
 
-**Warm start.** If `solution_output.json` exists at the repo root, the exact solver loads it via `load_warm_start_from_json(...)` and passes it as `warm_start_solution=...` to `solve_vrp_optimized(...)`. This typically accelerates the exact solver considerably. The file is produced automatically by either `main_meta_with_LNS.jl` or `main_meta_withoutRL.jl` via `save_solution_json(...)` in their respective `validation_plot*.jl` modules.
+**Warm start.** If `artifacts/solution_output.json` exists, the exact solver loads it via `load_warm_start_from_json(...)` and passes it as `warm_start_solution=...` to `solve_vrp_optimized(...)`. This typically accelerates the exact solver considerably. The file is produced automatically by either `main_meta_with_LNS.jl` or `main_meta_withoutRL.jl`.
 
 **Public function** (for programmatic use):
 
@@ -404,15 +435,15 @@ solution = solve_vrp_optimized(
     time_limit_sec   = 3600,
     profile          = :balanced,        # :balanced, :feasibility, :optimality, :largescale, :hybrid, :memory
     aggressive_cuts  = true,
-    branch_strategy  = :pseudo,          # :pseudo, :strong, :auto
-    enable_callbacks = false,            # lazy constraint callbacks
+    branch_strategy  = :pseudo,           # :pseudo, :strong, :auto
+    enable_callbacks = false,             # lazy constraint callbacks
     solution_pool_size = 10,
-    mip_gap          = 0.01,             # 1% gap
-    warm_start_solution = nothing        # or the dict returned by load_warm_start_from_json
+    mip_gap          = 0.01,            # 1% gap
+    warm_start_solution = nothing       # or the dict returned by load_warm_start_from_json
 )
 ```
 
-**Profiles** (in `config_exact_optimized.jl`):
+**Profiles** (in `Exact solver optimized/config_exact_optimized.jl`):
 
 | Profile | Symbol | When to use |
 |---|---|---|
@@ -445,7 +476,7 @@ Given a set of depots, a set of customers (each with multi-product demand, time 
 - **Adaptive VNS+LNS loop.** At each iteration, the algorithm picks a neighborhood from a pool of *destroy* operators (random, worst, related, shaw), a *repair* operator (greedy, regret-2, regret-3), and possibly a VNS move (relocate, swap, 2-opt). The combined cost after a local search is compared to the current best; the operator is rewarded/penalized based on the improvement.
 - **Operator selection.**
   - In `main_meta_with_LNS.jl`: an **ε-greedy multi-armed bandit** (each operator is an arm) with learning rate `BANDIT_ALPHA` and exploration rate `BANDIT_EPSILON`.
-  - In `main_meta_withoutRL.jl`: a configurable mode (`"adaptive"`, `"uniform"`, or `"round_robin"`) implemented in `avns_norl.jl`.
+  - In `main_meta_withoutRL.jl`: a configurable mode (`"adaptive"`, `"uniform"`, or `"round_robin"`) implemented in `Metaheursitc_withoutRL/avns_norl.jl`.
 - **Vehicle exploration.** With probability `VEHICLE_SWAP_PROBABILITY`, the shake phase swaps customers between routes of *different* vehicles. Every `VEHICLE_REASSIGNMENT_FREQ` iterations, the algorithm considers reassigning customers to a different vehicle type.
 - **Time-dependent travel.** Travel time on arc `(i,j)` is computed from `TRAVEL_SPEED_MATRIX[arc_category, time_period]`, where the arc category is determined by `ARC_CATEGORIES_THRESHOLDS` and the time period is determined by the arrival time at `i`.
 - **Stopping.** First of `TIME_LIMIT` or `MAX_ITERATIONS` to be hit. Both default to "never" (Inf / 5000 iters for the RL script, 2000 for the no-RL script).
@@ -460,7 +491,7 @@ Given a set of depots, a set of customers (each with multi-product demand, time 
 
 ### Variants
 
-- `Metaheuristich_with_LNS_no_RL/` — a parallel modular re-organization of the no-RL stack, with its own `README.md` and `DOCUMENTATION.md`. Functionally similar to `Metaheursitc_withoutRL/`.
+- `Metaheuristich_with_LNS_no_RL/` — a parallel modular re-organization of the no-RL stack, with its own README and documentation in `docs/metaheuristich_noRL_README.md` and `docs/metaheuristich_noRL_DOCUMENTATION.md`. Functionally similar to `Metaheursitc_withoutRL/`.
 - `Metaheuristic/` — older single-stack metaheuristic (no LNS). Kept for reference.
 - `Exact solver/` — the basic exact solver without the six-profile machinery.
 
@@ -511,7 +542,7 @@ This section lists the public functions each module contributes. Names are taken
 | `config_exact_optimized.jl` | `TIME_PERIODS`, `FINAL_PERIOD_END`, `ARC_CATEGORIES_THRESHOLDS`, `TRAVEL_SPEED_MATRIX`, `GurobiProfile`, `BALANCED_PROFILE`, `FEASIBILITY_PROFILE`, `OPTIMALITY_PROFILE`, `LARGESCALE_PROFILE`, `HYBRID_PROFILE`, `MEMORY_EFFICIENT_PROFILE`, `OPTIMIZATION_PROFILES`, `get_profile`, `apply_profile!`, `configure_cuts!`, `configure_branching!` |
 | `model_exact_optimized.jl` | `solve_vrp_optimized`, `load_warm_start_from_json` |
 
-For module-level details in the parallel `Metaheuristich_with_LNS_no_RL/` re-organization, see `Metaheuristich_with_LNS_no_RL/DOCUMENTATION.md`.
+For module-level details in the parallel `Metaheuristich_with_LNS_no_RL/` re-organization, see `docs/metaheuristich_noRL_DOCUMENTATION.md`.
 
 ---
 
@@ -537,19 +568,22 @@ To use the **Gurobi** solver instead of HiGHS, swap the `using JuMP, HiGHS, ...`
 
 ## 7. Input data format
 
-Instances are plain-text files in `data/`. They describe depots, customers, vehicle types, and vehicles. The exact parser is `parse_grocery_file` in `Metaheuristic_with_LNS+RL/parsing.jl` (and the parallel `parcing_norl.jl` for the no-RL variant) and `parse_instance` in `Exact solver optimized/parsing_exact.jl` for the exact solver.
+Instances are plain-text files in `data/`. They describe depots, customers, vehicle types, and vehicles. The parser is `parse_grocery_file` in `Metaheuristic_with_LNS+RL/parsing.jl` (and `Metaheursitc_withoutRL/parcing_norl.jl` for the no-RL variant) and `parse_instance` in `Exact solver optimized/parsing_exact.jl`.
 
 The `data/` directory contains:
 
 - `actual_instance1.txt` through `actual_instance26.txt` — 26 main instances.
 - `actual_instance16_centerpick.txt`, `actual_instance16_centerpick_osrm.txt` — depot-relocation variants of instance 16.
-- `actual_instance17_with_osrm_distances.txt`, `actual_instance17_without OSRM.txt`, `actual_instance*_osrm.txt` — instances whose arc distances have been recomputed via OSRM (see `OSRM_FIX_SUMMARY.md`).
+- `actual_instance17_with_osrm_distances.txt`, `actual_instance17_without OSRM.txt`, `actual_instance*_osrm.txt` — instances whose arc distances have been recomputed via OSRM (see `docs/OSRM_FIX_SUMMARY.md`).
 - `actual_instance1_depochoice.txt`, `actual_instance1_depochoice2.txt`, `actual_instance1_limittw.txt` — instance 1 with multi-depot choice and tighter time windows.
 - `actual_instance_pick.txt`, `actual_instance_pick_m.txt`, `actual_instance_pick_nm.txt` — "pickup-only" variants.
 - `Actual_instance_oneside.txt`, `Actual_instance_rightbank_only.txt` — geographic-restricted instances (right bank of the Scheldt only).
 - `Actual_instance_oneside_BACKUP.txt` — backup of the one-side instance.
+- Instance generator scripts: `generate_instance_*.py`, `convert_instance_format.py`, `add_depot_costs.py`, `visualize_rightbank_locations.py`, etc.
+- `backups_before_osrm_fix/` — pre-OSRM-fix backups of selected instances.
+- `rightbank_locations_map.html` — visualization of right-bank locations.
 
-For an overview of the right-bank restriction, see `data/RIGHT_BANK_INSTANCE_SUMMARY.md`.
+For an overview of the right-bank restriction, see `docs/RIGHT_BANK_INSTANCE_SUMMARY.md`.
 
 To add a new instance, drop a new file in `data/` and change the `PATH` constant in the entry point you want to use.
 
@@ -561,7 +595,7 @@ Interactive Folium maps are generated to visualize VRP solutions on real road ne
 
 ### `instance16_real_routes_map.html`
 
-[![Instance 16 Real Routes Map](inst16_html.png)](instance16_real_routes_map.html)
+[![Instance 16 Real Routes Map](artifacts/inst16_html.png)](artifacts/instance16_real_routes_map.html)
 
 Interactive map showing Instance 16 solution with:
 - **2 depots** (green warehouse icons)
@@ -573,21 +607,22 @@ Interactive map showing Instance 16 solution with:
 - Layer controls for CartoDB Positron, OpenStreetMap, and Dark Mode tiles
 - Animated ant-path routes showing actual road network paths
 
-
 **To generate your own maps:** See [§12 Map visualization with OSRM](#12-map-visualization-with-osrm).
 
 ---
 
 ## 9. Outputs and artifacts
 
-After a metaheuristic run, the root directory contains:
+After a metaheuristic run, outputs are written to `artifacts/`:
 
 | File | Source | Contents |
 |---|---|---|
-| `grocery_solution_heuristic.png` | `plot_solution(...)` | Visualization of the best routes found. |
-| `solution_output.json` | `save_solution_json(...)` in `Metaheuristic_with_LNS+RL/validation_plot.jl` (§3.1) and in `Metaheursitc_withoutRL/validation_plot_norl.jl` (§3.2) | Per-route cost, period, sequence, vehicle id; plus `total_cost`. Consumed by the exact solver as a warm start. |
+| `artifacts/grocery_solution_heuristic.png` | `plot_solution(...)` | Visualization of the best routes found. |
+| `artifacts/solution_output.json` | `save_solution_json(...)` in `Metaheuristic_with_LNS+RL/validation_plot.jl` (§3.1) and `Metaheursitc_withoutRL/validation_plot_norl.jl` (§3.2) | Per-route cost, period, sequence, vehicle id; plus `total_cost`. Consumed by the exact solver as a warm start. |
+| `artifacts/logs/` | Solver log files | Per-instance solver logs. |
+| `artifacts/outputs/` | Text outputs | Output text files from solver runs. |
 
-JSON schema (matches `solution_output.json` in the repo):
+JSON schema (matches `artifacts/solution_output.json`):
 
 ```json
 {
@@ -609,10 +644,9 @@ After an exact-solver run there is no on-disk artifact by default — the result
 
 Other artifacts that may appear:
 
-- `grocery_solution_with_vehicle_exploration.png` — alternative plot emphasizing vehicle swaps.
-- `*_real_routes_map.html`, `*_realistic_routes_map.html` — Folium maps produced by `visualize_instance16_folium.py` and related scripts. **See [§12](#12-map-visualization-with-osrm) for how to generate them.**
-- `instance*_meta.log`, `instance*_exact.log` in `results/` — per-instance solver logs.
-- `experiment_results/`, `experiment_results_batched/`, `experiment_results_direct/`, `experiment_results_rl_comparison/` — outputs of the statistical framework (JSON results, summary text, plots, logs).
+- `artifacts/grocery_solution_with_vehicle_exploration.png` — alternative plot emphasizing vehicle swaps.
+- `artifacts/*_real_routes_map.html`, `artifacts/*_realistic_routes_map.html` — Folium maps produced by the Python visualization scripts. **See [§12](#12-map-visualization-with-osrm) for how to generate them.**
+- `experiment_results/consolidated/` — outputs of the statistical framework (JSON results, summary text, plots, logs).
 
 ---
 
@@ -642,7 +676,7 @@ julia --project=. -e 'include("Statistical_Analysis/Scripts/plot_statistical_res
 **Quick validation** (5–10 minutes):
 
 ```bash
-julia pilot_test.jl
+julia --project=. tests/pilot_test.jl
 ```
 
 **Decision rule** (adaptive is significantly better only if **all** hold):
@@ -652,9 +686,9 @@ julia pilot_test.jl
 3. Power ≥ 0.80
 4. Survives Bonferroni correction
 
-**Full user guide:** `STATISTICAL_TESTING_README.md` (in the repo root).
-**One-page cheat sheet:** `QUICK_REFERENCE.md`.
-**What was built and how:** `IMPLEMENTATION_SUMMARY.md`.
+**Full user guide:** `docs/STATISTICAL_TESTING_README.md`
+**One-page cheat sheet:** `docs/QUICK_REFERENCE.md`
+**What was built and how:** `docs/IMPLEMENTATION_SUMMARY.md`
 
 ---
 
@@ -662,7 +696,7 @@ julia pilot_test.jl
 
 The `Metaheuristic_with_LNS+RL/` stack replaces the static operator-selection logic of the no-RL variant with a **multi-armed bandit** (ε-greedy Q-learning) that adapts to which destroy/repair operators perform best during the run.
 
-For the experimental setup that compares the RL variant against adaptive / uniform / round-robin baselines, see `RL_COMPARISON_GUIDE.md`. The high-level outcome is summarized in `RL_COMPARISON_FINAL_RESULTS.txt`.
+For the experimental setup that compares the RL variant against adaptive / uniform / round-robin baselines, see `docs/RL_COMPARISON_GUIDE.md`. The high-level outcome is summarized in `docs/RL_COMPARISON_FINAL_RESULTS.txt`.
 
 To run the RL variant standalone, use the §3.1 entry point. To reproduce the statistical comparison, use the pipeline in §10 with the variant list `["ALNS_adaptive", "ALNS_uniform", "ALNS_round_robin", "RL_Bandit"]`.
 
@@ -670,7 +704,7 @@ To run the RL variant standalone, use the §3.1 entry point. To reproduce the st
 
 ## 12. Map visualization with OSRM
 
-The Julia solvers produce a static PNG (`grocery_solution_heuristic.png`) and a JSON file (`solution_output.json`). To turn those into an **interactive map with real road-network routes** (rather than straight-line segments), the repo ships a Python + Folium toolchain that talks to the public **OSRM** (Open Source Routing Machine) demo server.
+The Julia solvers produce a static PNG (`artifacts/grocery_solution_heuristic.png`) and a JSON file (`artifacts/solution_output.json`). To turn those into an **interactive map with real road-network routes** (rather than straight-line segments), the repo ships a Python + Folium toolchain that talks to the public **OSRM** (Open Source Routing Machine) demo server.
 
 There are two stages: (a) optionally **regenerate the instance with OSRM-based distances** so the solver itself sees real travel times, and (b) **render a Folium HTML map** of the resulting routes.
 
@@ -687,21 +721,21 @@ You also need network access to the public OSRM endpoint:
 - Endpoint: `http://router.project-osrm.org`
 - Profile used by default: `driving` (cars)
 - Public rate limit: ~1 request/second, ≤100 coordinates per request
-- For large instances or heavy use, **run a local OSRM server** at `http://localhost:5000` (a faster, unlimited alternative). See the `osrm` Docker images and `OSRM_FIX_SUMMARY.md` for the local setup that was used in this project.
+- For large instances or heavy use, **run a local OSRM server** at `http://localhost:5000` (a faster, unlimited alternative). See the `osrm` Docker images and `docs/OSRM_FIX_SUMMARY.md` for the local setup that was used in this project.
 
 ### 12.2 End-to-end workflow (recommended)
 
 ```bash
 # 1. (Optional) Replace the instance's distance matrix with real road distances
-python update_instance_with_osrm.py
+python scripts/python/update_instance_with_osrm.py
 # → reads data/actual_instance*.txt, calls OSRM /table, writes *_osrm.txt
 
-# 2. Run the metaheuristic. It writes grocery_solution_heuristic.png AND solution_output.json
-julia main_meta_withoutRL.jl    # or main_meta_with_LNS.jl
+# 2. Run the metaheuristic. It writes artifacts/grocery_solution_heuristic.png AND artifacts/solution_output.json
+julia --project=. main_meta_withoutRL.jl    # or main_meta_with_LNS.jl
 
 # 3. Render the interactive map
-python visualize_instance16_folium.py
-# → writes instance16_realistic_routes_map.html at the repo root
+python scripts/python/visualize_instance16_folium.py
+# → writes artifacts/instance16_realistic_routes_map.html
 ```
 
 Open the resulting `.html` in a browser. You get:
@@ -714,17 +748,17 @@ Open the resulting `.html` in a browser. You get:
 
 ### 12.3 Scripts you can use directly
 
-All Python scripts live either at the repo root or under `Metaheursitc_withoutRL/`. They are independent — pick the one that matches your use case.
+All Python scripts live under `scripts/python/`. They are independent — pick the one that matches your use case.
 
 | Script | When to use |
 |---|---|
-| `update_instance_with_osrm.py` | Re-generate an instance's `DISTANCE_MATRIX` section using real OSRM distances and times. Supports batching for n>100 nodes. Edit the `main()` call at the bottom to choose the input/output file. |
-| `visualize_instance16_folium.py` | The richest visualizer. Reads `actual_instance16_centerpick_osrm.txt`, `solution_output.json`, queries OSRM `/route` for each leg, caches results in `osrm_route_cache.json`, and writes `instance16_realistic_routes_map.html`. **Paths are hard-coded** to instance 16; edit the three `r"..."` strings at the top of `create_visualization()` to use a different instance. |
-| `Metaheursitc_withoutRL/quick_visualize.py` | The simplest end-to-end entry point. Default: instance = `data/Actual_instance_oneside.txt`, solution = `solution_output.json`. Outputs `vrp_map_<instance_stem>.html` next to the script. Accepts optional CLI args: `python quick_visualize.py [instance_file] [solution_json]`. |
-| `Metaheursitc_withoutRL/visualize_vrp_solution.py` | The full Python API. `VRPVisualizer(instance_file).parse_instance_file() → .parse_solution_from_json(...) → .create_map(out)`. Use this for programmatic / batch use. |
-| `Metaheursitc_withoutRL/folium_OSRM_online.py` | Minimal online demo: hard-coded 12-node Antwerp example, two routes (one `driving`, one `cycling`). Writes `antwerp_osrm_map.html`. Good first sanity check that OSRM is reachable. |
-| `Metaheursitc_withoutRL/folium_OSRM_offline.py` | Same demo, but routing is taken from a pre-cached local file. Useful when offline. |
-| `Metaheursitc_withoutRL/antwerp_map.py`, `Metaheuristic_with_LNS+RL/antwerp_map.py` | Bare Folium maps without OSRM (just markers + straight lines). |
+| `scripts/python/update_instance_with_osrm.py` | Re-generate an instance's `DISTANCE_MATRIX` section using real OSRM distances and times. Supports batching for n>100 nodes. Edit the `main()` call at the bottom to choose the input/output file. |
+| `scripts/python/visualize_instance16_folium.py` | The richest visualizer. Reads `actual_instance16_centerpick_osrm.txt`, `artifacts/solution_output.json`, queries OSRM `/route` for each leg, caches results in `artifacts/osrm_route_cache.json`, and writes `artifacts/instance16_realistic_routes_map.html`. **Paths are hard-coded** to instance 16; edit the three `r"..."` strings at the top of `create_visualization()` to use a different instance. |
+| `scripts/python/quick_visualize.py` | The simplest end-to-end entry point. Default: instance = `data/Actual_instance_oneside.txt`, solution = `artifacts/solution_output.json`. Outputs `vrp_map_<instance_stem>.html` next to the script. Accepts optional CLI args: `python quick_visualize.py [instance_file] [solution_json]`. |
+| `scripts/python/visualize_vrp_solution.py` | The full Python API. `VRPVisualizer(instance_file).parse_instance_file() → .parse_solution_from_json(...) → .create_map(out)`. Use this for programmatic / batch use. |
+| `scripts/python/folium_OSRM_online.py` | Minimal online demo: hard-coded 12-node Antwerp example, two routes (one `driving`, one `cycling`). Writes `antwerp_osrm_map.html`. Good first sanity check that OSRM is reachable. |
+| `scripts/python/folium_OSRM_offline.py` | Same demo, but routing is taken from a pre-cached local file. Useful when offline. |
+| `scripts/python/antwerp_map.py` / `scripts/python/antwerp_map_lns+rl.py` | Bare Folium maps without OSRM (just markers + straight lines). Two variants with different coordinate sets. |
 
 ### 12.4 Coordinate convention
 
@@ -732,21 +766,21 @@ The instance files store coordinates as `(lon, lat)`. **Folium needs `(lat, lon)
 
 ### 12.5 OSRM cache
 
-`visualize_instance16_folium.py` keeps a JSON cache of routing responses at `osrm_route_cache.json` (repo root). On the first run, every leg between two coordinates is fetched from OSRM with a 0.15 s delay to respect the public rate limit. Subsequent runs read from the cache. To force a refresh, delete `osrm_route_cache.json`.
+`visualize_instance16_folium.py` keeps a JSON cache of routing responses at `artifacts/osrm_route_cache.json`. On the first run, every leg between two coordinates is fetched from OSRM with a 0.15 s delay to respect the public rate limit. Subsequent runs read from the cache. To force a refresh, delete `artifacts/osrm_route_cache.json`.
 
 ### 12.6 Offline / local-OSRM setup
 
-If you run your own OSRM server (recommended for instances > ~50 nodes or for repeated runs), point the scripts at it by editing the base URL in the relevant script:
+If you run your own OSRM server (recommended for instances > ~50 nodes or for repeated runs), point the scripts at it by editing the base URL:
 
 ```python
-# update_instance_with_osrm.py
+# scripts/python/update_instance_with_osrm.py
 self.osrm_base_url = "http://localhost:5000"
 
-# visualize_instance16_folium.py
+# scripts/python/visualize_instance16_folium.py
 url = f"http://localhost:5000/route/v1/{profile}/{coord_str}?overview=full&geometries=geojson"
 ```
 
-See `OSRM_FIX_SUMMARY.md` for the docker / data-extract steps that were used in this project.
+See `docs/OSRM_FIX_SUMMARY.md` for the docker / data-extract steps that were used in this project.
 
 ### 12.7 Troubleshooting (OSRM-specific)
 
@@ -754,48 +788,48 @@ See `OSRM_FIX_SUMMARY.md` for the docker / data-extract steps that were used in 
 
 **`OSRM request failed: 400 — Number of coordinates exceeds the limit`** — the script is asking OSRM for a route with >100 waypoints. Split the route into ≤100-waypoint legs; the bundled scripts already do this via `get_route_for_sequence` (one leg per arc).
 
-**`Map shows straight lines instead of real roads`** — OSRM is unreachable. Check `osrm_route_cache.json` was populated; if the cache has no entries, the script silently falls back to straight-line `PolyLine`s. Also check your network connection and the OSRM endpoint.
+**`Map shows straight lines instead of real roads`** — OSRM is unreachable. Check `artifacts/osrm_route_cache.json` was populated; if the cache has no entries, the script silently falls back to straight-line `PolyLine`s. Also check your network connection and the OSRM endpoint.
 
-**`UnicodeDecodeError` on `osrm_route_cache.json`** — the cache was saved with non-UTF-8 characters. Delete it; it will be rebuilt.
+**`UnicodeDecodeError` on `artifacts/osrm_route_cache.json`** — the cache was saved with non-UTF-8 characters. Delete it; it will be rebuilt.
 
-**Routes look correct but the map is empty / grey** — the coordinates in the instance file are likely `(0, 0)` placeholders. Re-run `update_instance_with_osrm.py` against an instance with real coordinates.
+**Routes look correct but the map is empty / grey** — the coordinates in the instance file are likely `(0, 0)` placeholders. Re-run `scripts/python/update_instance_with_osrm.py` against an instance with real coordinates.
 
-**Legend shows wrong vehicle id / cost** — `solution_output.json` was overwritten by a different run. Re-run the Julia solver to regenerate it.
+**Legend shows wrong vehicle id / cost** — `artifacts/solution_output.json` was overwritten by a different run. Re-run the Julia solver to regenerate it.
 
 ### 12.8 See also
 
-- `AUTO_VISUALIZATION_GUIDE.md` — older but more verbose walkthrough of the same workflow (focuses on `Metaheursitc_withoutRL/quick_visualize.py`).
-- `OSRM_FIX_SUMMARY.md` — history of the local-OSRM fix that resolved the zero-distance bug in 4 large instances.
-- `Metaheursitc_withoutRL/VISUALIZATION_README.md` — additional notes specific to the no-RL visualizer.
+- `docs/AUTO_VISUALIZATION_GUIDE.md` — older but more verbose walkthrough of the same workflow (focuses on `scripts/python/quick_visualize.py`).
+- `docs/OSRM_FIX_SUMMARY.md` — history of the local-OSRM fix that resolved the zero-distance bug in 4 large instances.
+- `docs/norl_visualization_README.md` — additional notes specific to the no-RL visualizer.
 
 ---
 
 ## 13. Other documentation in this repo
 
-The following markdown files document specific subsystems or one-off topics. They are kept in place and linked here for discoverability.
+All documentation files are consolidated in `docs/`. The table below maps each file to its topic.
 
 | File | Topic |
 |---|---|
-| `Metaheuristich_with_LNS_no_RL/README.md` | Entry point for the parallel modular LNS-no-RL re-organization. |
-| `Metaheuristich_with_LNS_no_RL/DOCUMENTATION.md` | Per-module function reference for that re-organization. |
-| `Exact solver optimized/README.md` | Manual for the exact solver (Gurobi-style profiles). |
-| `STATISTICAL_TESTING_README.md` | Full user guide for the statistical framework. |
-| `IMPLEMENTATION_SUMMARY.md` | What was built and how (statistical framework). |
-| `QUICK_REFERENCE.md` | One-page cheat sheet for the statistical framework. |
-| `RL_COMPARISON_GUIDE.md` | How the RL bandit variant was compared to baselines. |
-| `RL_COMPARISON_FINAL_RESULTS.txt` | Result summary of the RL comparison. |
-| `AUTO_VISUALIZATION_GUIDE.md` | Folium / OSRM map generation. |
-| `OSRM_FIX_SUMMARY.md` | Bugfix history for zero-distance instances after OSRM routing. |
-| `DEPOT_CAPACITY_IMPLEMENTATION.md` | Multi-depot capacity handling. |
-| `DEPOT_COST_IMPLEMENTATION.md` | Per-depot fixed cost. |
-| `CUTTING_PLANES_OPTIMIZATION.md` | Cutting-plane strategies in the exact solver. |
-| `GUROBI_RESULTS_SUMMARY.md` | Exact-solver benchmark summary. |
-| `WHY_EXACT_SOLVER_FAILS_LARGE_INSTANCES.md` | Limits of the MIP approach. |
-| `ISSUES_FIXED.md` | Changelog of bug fixes. |
-| `LNS_INTEGRATION_SUMMARY.md` | LNS integration notes. |
-| `data/RIGHT_BANK_INSTANCE_SUMMARY.md` | Right-bank-only instance generation. |
-| `Statistical_Analysis/README.md` | Post-processing and plotting of experiment results. |
-| `Metaheursitc_withoutRL/VISUALIZATION_README.md` | Visualization for the non-RL variant. |
+| `docs/STATISTICAL_TESTING_README.md` | Full user guide for the statistical framework. |
+| `docs/QUICK_REFERENCE.md` | One-page cheat sheet for the statistical framework. |
+| `docs/IMPLEMENTATION_SUMMARY.md` | What was built and how (statistical framework). |
+| `docs/RL_COMPARISON_GUIDE.md` | How the RL bandit variant was compared to baselines. |
+| `docs/RL_COMPARISON_FINAL_RESULTS.txt` | Result summary of the RL comparison. |
+| `docs/AUTO_VISUALIZATION_GUIDE.md` | Folium / OSRM map generation. |
+| `docs/OSRM_FIX_SUMMARY.md` | Bugfix history for zero-distance instances after OSRM routing. |
+| `docs/RIGHT_BANK_INSTANCE_SUMMARY.md` | Right-bank-only instance generation. |
+| `docs/DEPOT_CAPACITY_IMPLEMENTATION.md` | Multi-depot capacity handling. |
+| `docs/DEPOT_COST_IMPLEMENTATION.md` | Per-depot fixed cost. |
+| `docs/CUTTING_PLANES_OPTIMIZATION.md` | Cutting-plane strategies in the exact solver. |
+| `docs/GUROBI_RESULTS_SUMMARY.md` | Exact-solver benchmark summary. |
+| `docs/WHY_EXACT_SOLVER_FAILS_LARGE_INSTANCES.md` | Limits of the MIP approach. |
+| `docs/ISSUES_FIXED.md` | Changelog of bug fixes. |
+| `docs/LNS_INTEGRATION_SUMMARY.md` | LNS integration notes. |
+| `docs/exact_solver_README.md` | Manual for the exact solver (Gurobi-style profiles). |
+| `docs/metaheuristich_noRL_README.md` | Entry point for the parallel modular LNS-no-RL re-organization. |
+| `docs/metaheuristich_noRL_DOCUMENTATION.md` | Per-module function reference for that re-organization. |
+| `docs/statistical_analysis_README.md` | Post-processing and plotting of experiment results. |
+| `docs/norl_visualization_README.md` | Visualization for the non-RL variant. |
 
 ---
 
@@ -803,11 +837,11 @@ The following markdown files document specific subsystems or one-off topics. The
 
 **`UndefVarError: PATH not defined` / similar.** An entry point's `PATH` constant points to a file that doesn't exist in `data/`. Either run from the repo root, or edit the `PATH` line at the top of the entry point to point to a real instance.
 
-**`ERROR: LoadError: ArgumentError: ... during warm start`.** The exact solver tried to load `solution_output.json` but the file is empty or malformed. Run a metaheuristic entry point first to (re)generate it, or pass `warm_start_solution=nothing` to `solve_vrp_optimized`.
+**`ERROR: LoadError: ArgumentError: ... during warm start`.** The exact solver tried to load `artifacts/solution_output.json` but the file is empty or malformed. Run a metaheuristic entry point first to (re)generate it, or pass `warm_start_solution=nothing` to `solve_vrp_optimized`.
 
-**Exact solver runs for hours without a feasible solution.** Switch to a more aggressive profile (`:feasibility`) and/or lower `mip_gap` (e.g. `0.05`). See `WHY_EXACT_SOLVER_FAILS_LARGE_INSTANCES.md`.
+**Exact solver runs for hours without a feasible solution.** Switch to a more aggressive profile (`:feasibility`) and/or lower `mip_gap` (e.g. `0.05`). See `docs/WHY_EXACT_SOLVER_FAILS_LARGE_INSTANCES.md`.
 
-**All routes look like straight lines to the depot, with unrealistically short travel times.** The instance is using Euclidean distances, not road-network distances. Run `update_instance_with_osrm.py` to produce an OSRM-corrected variant, then point the entry point to that file. See `OSRM_FIX_SUMMARY.md`.
+**All routes look like straight lines to the depot, with unrealistically short travel times.** The instance is using Euclidean distances, not road-network distances. Run `scripts/python/update_instance_with_osrm.py` to produce an OSRM-corrected variant, then point the entry point to that file. See `docs/OSRM_FIX_SUMMARY.md`.
 
 **`Gurobi.Error: No Gurobi license found`.** You're running the Gurobi-flavored model. Either install a license at the location expected by the Gurobi.jl package, or switch the entry point to use HiGHS as shown in §3.3.
 
@@ -819,15 +853,19 @@ The following markdown files document specific subsystems or one-off topics. The
 
 **Two metaheuristic variants give exactly the same cost across all instances.** Confirm the random seed is varied across replications and that the variants genuinely differ. With `ADAPTIVE_MODE="uniform"` and `OPERATOR_MODE="VNS"`, the no-RL script can be deterministic beyond the seed.
 
+**Python scripts fail with `ModuleNotFoundError: No module named 'folium'`.** Run `pip install folium requests` first. See §12.1.
+
+**Julia scripts fail with `LoadError: could not load library "libgurobi..."`.** Gurobi is not installed or the license is missing. Either install Gurobi and its Julia package, or use HiGHS (the default) instead.
+
 ---
 
 ## 15. Reproducibility
 
-- **Seeds.** Each entry point sets `Random.seed!(RANDOM_SEED)` from its config at load time. Re-running with the same config, same instance, and same `RANDOM_SEED` is fully deterministic up to floating-point order.
+- **Seeds.** Each entry point sets `Random.seed!(RANDOM_SEED)` from its config at load time. Re-running the same entry point with the same config, same instance, and same `RANDOM_SEED` is fully deterministic up to floating-point order.
 - **Config files.** Every parameter documented in §6 lives in a single file per entry point. To freeze a configuration, copy the config to a timestamped location.
-- **Warm-start chain.** Running `main_meta_with_LNS.jl` (or `main_meta_withoutRL.jl`) then `main_exact_optimized.jl` gives a deterministic warm start for the exact solver. The metaheuristic solution is fully determined by its config and seed, and is written to `solution_output.json` by `save_solution_json(...)` in the corresponding `validation_plot*.jl` module.
-- **Instance provenance.** Each instance file is plain text. To regenerate any OSRM-routed instance, run `update_instance_with_osrm.py` with the original file.
-- **Experiments.** The statistical framework writes JSON results incrementally. Use the existing files in `experiment_results*` as canonical references for previously published numbers.
+- **Warm-start chain.** Running `main_meta_with_LNS.jl` (or `main_meta_withoutRL.jl`) then `main_exact_optimized.jl` gives a deterministic warm start for the exact solver. The metaheuristic solution is fully determined by its config and seed, and is written to `artifacts/solution_output.json` by `save_solution_json(...)` in the corresponding `validation_plot*.jl` module.
+- **Instance provenance.** Each instance file is plain text. To regenerate any OSRM-routed instance, run `scripts/python/update_instance_with_osrm.py` with the original file.
+- **Experiments.** The statistical framework writes JSON results incrementally. Use the existing files in `experiment_results/consolidated/` as canonical references for previously published numbers.
 
 ---
 
@@ -841,7 +879,7 @@ Machine-readable citation metadata lives in [`CITATION.cff`](CITATION.cff) — G
 
 ---
 
-## 17. 🤝 Contributing
+## 17. Contributing
 
 Contributions are welcome! Feel free to:
 
@@ -851,17 +889,16 @@ Contributions are welcome! Feel free to:
 
 Please follow standard GitHub contribution guidelines and be respectful in all interactions.
 
-## 18. 💰 Funding Acknowledgment  
+## 18. Funding Acknowledgment
 
-This research is **funded by**:  
+This research is **funded by**:
 <img src="./Graphics/FWO.png" width="400" />
- 
-**Research Foundation – Flanders (FWO)**  
-(*Fonds voor Wetenschappelijk Onderzoek – Vlaanderen*)  
-<img src="./Graphics/VLAIO.png" width="400" />
- 
-**Flanders Innovation & Entrepreneurship (VLAIO)**  
-(*Agentschap Innoveren & Ondernemen*) 
 
+**Research Foundation – Flanders (FWO)**
+(*Fonds voor Wetenschappelijk Onderzoek – Vlaanderen*)
+<img src="./Graphics/VLAIO.png" width="400" />
+
+**Flanders Innovation & Entrepreneurship (VLAIO)**
+(*Agentschap Innoveren & Ondernemen*)
 
 *Last updated: 2026.*

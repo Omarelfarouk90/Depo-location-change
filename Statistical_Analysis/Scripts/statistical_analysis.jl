@@ -682,7 +682,7 @@ end
 Example usage
 """
 function analyze_experiment_results()
-    results_file = joinpath(@__DIR__, "experiment_results", "experiment_results_final.json")
+    results_file = joinpath(@__DIR__, "..", "consolidated", "experiment_results", "experiment_results_final.json")
     
     if !isfile(results_file)
         println("ERROR: Results file not found: $results_file")

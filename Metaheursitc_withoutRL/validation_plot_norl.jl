@@ -145,10 +145,11 @@ function display_solution_results(instance, best_sol, final_scores, elapsed)
     is_valid = validate_solution(instance, best_sol, build_distance_matrix(instance)[1])
     println("Solution Validity: $(is_valid ? "✅ VALID" : "❌ INVALID")")
 
-    # Save solution as JSON for Python visualization
-    save_solution_json(instance, best_sol, "solution_output.json")
+    # Save solution as JSON for Python visualization and exact-solver warm start
+    out_dir = joinpath(@__DIR__, "..", "artifacts")
+    save_solution_json(instance, best_sol, joinpath(out_dir, "solution_output.json"))
 
     # Optional: plot (still saves PNG)
-    plot_solution(instance, best_sol, out_path="grocery_solution_heuristic.png")
-    println("Plot saved as 'grocery_solution_heuristic.png'")
+    plot_solution(instance, best_sol, out_path=joinpath(out_dir, "grocery_solution_heuristic.png"))
+    println("Plot saved as 'artifacts/grocery_solution_heuristic.png'")
 end

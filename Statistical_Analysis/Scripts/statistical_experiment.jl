@@ -379,7 +379,7 @@ function run_default_experiment()
         10,  # 10 replications per instance-variant (sufficient for non-parametric tests)
         ["ALNS_adaptive", "ALNS_uniform", "ALNS_round_robin"],
         1000,  # Base seed
-        joinpath(@__DIR__, "experiment_results"),
+        joinpath(@__DIR__, "..", "consolidated", "experiment_results"),
         true,  # Track convergence
         1.0    # Record convergence every 1 second
     )
@@ -414,7 +414,7 @@ function run_rl_comparison_experiment()
         10,  # 10 replications per instance-variant
         ["ALNS_adaptive", "ALNS_uniform", "ALNS_round_robin", "RL_Bandit"],  # Include RL
         1000,  # Base seed
-        joinpath(@__DIR__, "experiment_results_rl_comparison"),
+        joinpath(@__DIR__, "..", "consolidated", "experiment_results_rl_comparison_backup"),
         true,  # Track convergence
         1.0    # Record convergence every 1 second
     )
@@ -424,7 +424,7 @@ function run_rl_comparison_experiment()
     println("\n✓ RL Comparison Experiment complete!")
     println("  Compared: RL Bandit vs Classic ALNS (adaptive, uniform, round-robin)")
     println("  Next steps:")
-    println("    1. Run statistical analysis on experiment_results_rl_comparison/")
+    println("    1. Run statistical analysis on experiment_results/consolidated/experiment_results_rl_comparison_backup/")
     println("    2. Generate visualizations")
     
     return results
