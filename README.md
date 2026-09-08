@@ -1,5 +1,8 @@
 # VRP Grocery Solver — Antwerp
 
+[![Julia ≥ 1.8](https://img.shields.io/badge/Julia-%E2%89%A51.8-9558B2?logo=julia)](https://julialang.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A research codebase for the **grocery delivery Vehicle Routing Problem (VRP)** in Antwerp, with time-dependent travel times, time windows, multiple depots and multiple vehicle types. The repo provides:
 
 1. A **metaheuristic** based on Adaptive Large Neighborhood Search (ALNS) with a multi-armed-bandit operator selector (VNS + LNS).
@@ -27,6 +30,9 @@ A research codebase for the **grocery delivery Vehicle Routing Problem (VRP)** i
 13. [Other documentation in this repo](#13-other-documentation-in-this-repo)
 14. [Troubleshooting and FAQ](#14-troubleshooting-and-faq)
 15. [Reproducibility](#15-reproducibility)
+16. [Citing this work](#16-citing-this-work)
+17. [Contributing](#17-contributing)
+18. [Funding acknowledgment](#18-funding-acknowledgment)
 
 ---
 
@@ -39,18 +45,24 @@ A research codebase for the **grocery delivery Vehicle Routing Problem (VRP)** i
 - For OSRM / Folium visualization scripts (optional): Python 3 with `requests` and `folium`.
 - A C++ build toolchain is **not** required — all solvers run on pure Julia or pure HiGHS.
 
-Install Julia packages used by the metaheuristic entry points (only needed once):
+### Install
+
+```bash
+git clone <your-repo-url>
+cd Depo-location-change
+julia --project=. -e 'using Pkg; Pkg.instantiate()'
+```
+
+`Pkg.instantiate()` installs the exact package versions pinned in `Manifest.toml` (Julia, HiGHS, JuMP, Plots, …). That's the whole setup — no C++ toolchain, no solver license needed.
+
+<details>
+<summary>Alternative: install packages manually into your global environment</summary>
 
 ```julia
 using Pkg
-Pkg.add(["DelimitedFiles","Random","Plots","StatsBase","DataStructures","Printf","JSON"])
+Pkg.add(["DelimitedFiles","Random","Plots","StatsBase","DataStructures","Printf","JSON","JuMP","HiGHS","Dates","Statistics"])
 ```
-
-For the exact entry point:
-
-```julia
-Pkg.add(["JuMP","HiGHS","Printf","JSON"])
-```
+</details>
 
 ### 30-second run
 
@@ -58,16 +70,18 @@ The repository ships with three self-contained entry points at the root. Each on
 
 ```bash
 # 1) Metaheuristic with RL-guided operator selection
-julia main_meta_with_LNS.jl
+julia --project=. main_meta_with_LNS.jl
 
 # 2) Metaheuristic without RL (ALNS with uniform-random operator selection)
-julia main_meta_withoutRL.jl
+julia --project=. main_meta_withoutRL.jl
 
 # 3) Exact MIP solver (HiGHS, auto profile selection, warm start if available)
-julia main_exact_optimized.jl
+julia --project=. main_exact_optimized.jl
 ```
 
-Each command writes a plot named `grocery_solution_heuristic.png` (metaheuristics) and the metaheuristics additionally write `solution_output.json` (read by the exact solver for warm starting). To turn `solution_output.json` into an interactive map with **real road-network routes**, see [§11 Map visualization with OSRM](#11-map-visualization-with-osrm).
+(`--project=.` activates the bundled environment. If you installed the packages globally instead, plain `julia main_meta_with_LNS.jl` works too.)
+
+Each command writes a plot named `grocery_solution_heuristic.png` (metaheuristics) and the metaheuristics additionally write `solution_output.json` (read by the exact solver for warm starting). To turn `solution_output.json` into an interactive map with **real road-network routes**, see [§12 Map visualization with OSRM](#12-map-visualization-with-osrm).
 
 ### Switching the input instance
 
@@ -144,6 +158,9 @@ After the run, the console prints final cost, number of routes, distance, time, 
 ├── main_exact.jl                      # Older basic exact solver entry
 ├── main_exact_gurobi.jl               # Gurobi variant of the exact solver
 │
+├── Project.toml / Manifest.toml       # Pinned Julia environment (Pkg.instantiate)
+├── CITATION.cff                       # Citation metadata ("Cite this repository" on GitHub)
+│
 ├── Metaheuristic_with_LNS+RL/         # Source for main_meta_with_LNS.jl
 │   ├── config.jl                      # Constants (TIME_LIMIT, MAX_ITERATIONS, ...)
 │   ├── structures.jl                  # Data structures
@@ -196,7 +213,7 @@ After the run, the console prints final cost, number of routes, distance, time, 
 │   ├── Data/
 │   ├── Plots/
 │   ├── Results/
-│   ├── Scripts/
+│   ├── Scripts/                       # statistical_experiment.jl, statistical_analysis.jl, plot_statistical_results.jl
 │   └── README.md
 │
 ├── data/                              # All instance files
@@ -221,8 +238,7 @@ After the run, the console prints final cost, number of routes, distance, time, 
 ├── check_instances.{jl,py}
 │
 ├── batch_run_solvers.sh               # Batch wrapper
-├── run_statistical_experiments.sh     # Full statistical pipeline
-├── check_progress*.sh
+├── check_progress*.sh                 # Progress monitors for long experiment runs
 ├── monitor_experiment.sh
 │
 ├── analyze_instances.py
@@ -557,16 +573,6 @@ Interactive map showing Instance 16 solution with:
 - Layer controls for CartoDB Positron, OpenStreetMap, and Dark Mode tiles
 - Animated ant-path routes showing actual road network paths
 
-### `instance16_realistic_routes_map.html`
-
-[![Instance 16 Realistic Routes Map](inst16_realistic_html.png)](instance16_realistic_routes_map.html)
-
-Alternative visualization of Instance 16 with:
-- Same 2 depots and 30 customers
-- Same 3 vehicle routes following real road networks
-- Animated routes with vehicle truck icons at route midpoints
-- Interactive popups showing route details, vehicle IDs, periods, and costs
-- Hover tooltips on all markers and routes
 
 **To generate your own maps:** See [§12 Map visualization with OSRM](#12-map-visualization-with-osrm).
 
@@ -620,13 +626,17 @@ The framework compares operator-selection variants rigorously. It runs each (ins
 - Statistical power
 - Bonferroni correction (for multiple comparisons)
 
-**Entry point:**
+**Entry points** (in `Statistical_Analysis/Scripts/` — each is a library file; include it and call the entry function):
 
 ```bash
-./run_statistical_experiments.sh all           # full pipeline (experiment + analysis + plots)
-./run_statistical_experiments.sh experiment     # run experiments only
-./run_statistical_experiments.sh analysis       # analyze existing results
-./run_statistical_experiments.sh plots          # generate plots only
+# 1) Run experiments (edit run_default_experiment() in the script to choose instances/variants)
+julia --project=. -e 'include("Statistical_Analysis/Scripts/statistical_experiment.jl"); run_default_experiment()'
+
+# 2) Analyze an existing results file (t-tests, Wilcoxon, Cohen's d, power, Bonferroni)
+julia --project=. -e 'include("Statistical_Analysis/Scripts/statistical_analysis.jl"); analyze_experiment_results()'
+
+# 3) Generate plots (boxplots, convergence curves, significance matrices)
+julia --project=. -e 'include("Statistical_Analysis/Scripts/plot_statistical_results.jl"); visualize_experiment_results()'
 ```
 
 **Quick validation** (5–10 minutes):
@@ -654,7 +664,7 @@ The `Metaheuristic_with_LNS+RL/` stack replaces the static operator-selection lo
 
 For the experimental setup that compares the RL variant against adaptive / uniform / round-robin baselines, see `RL_COMPARISON_GUIDE.md`. The high-level outcome is summarized in `RL_COMPARISON_FINAL_RESULTS.txt`.
 
-To run the RL variant standalone, use the §3.1 entry point. To reproduce the statistical comparison, use the pipeline in §9 with the variant list `["ALNS_adaptive", "ALNS_uniform", "ALNS_round_robin", "RL_Bandit"]`.
+To run the RL variant standalone, use the §3.1 entry point. To reproduce the statistical comparison, use the pipeline in §10 with the variant list `["ALNS_adaptive", "ALNS_uniform", "ALNS_round_robin", "RL_Bandit"]`.
 
 ---
 
@@ -664,7 +674,7 @@ The Julia solvers produce a static PNG (`grocery_solution_heuristic.png`) and a 
 
 There are two stages: (a) optionally **regenerate the instance with OSRM-based distances** so the solver itself sees real travel times, and (b) **render a Folium HTML map** of the resulting routes.
 
-### 11.1 Prerequisites
+### 12.1 Prerequisites
 
 ```bash
 pip install folium requests
@@ -679,7 +689,7 @@ You also need network access to the public OSRM endpoint:
 - Public rate limit: ~1 request/second, ≤100 coordinates per request
 - For large instances or heavy use, **run a local OSRM server** at `http://localhost:5000` (a faster, unlimited alternative). See the `osrm` Docker images and `OSRM_FIX_SUMMARY.md` for the local setup that was used in this project.
 
-### 11.2 End-to-end workflow (recommended)
+### 12.2 End-to-end workflow (recommended)
 
 ```bash
 # 1. (Optional) Replace the instance's distance matrix with real road distances
@@ -702,7 +712,7 @@ Open the resulting `.html` in a browser. You get:
 - A **legend** in the bottom-left showing per-route color, vehicle id, period, and cost.
 - A **layer control** in the top-right to toggle between OpenStreetMap, Carto Positron, and Carto Dark Matter tiles.
 
-### 11.3 Scripts you can use directly
+### 12.3 Scripts you can use directly
 
 All Python scripts live either at the repo root or under `Metaheursitc_withoutRL/`. They are independent — pick the one that matches your use case.
 
@@ -716,15 +726,15 @@ All Python scripts live either at the repo root or under `Metaheursitc_withoutRL
 | `Metaheursitc_withoutRL/folium_OSRM_offline.py` | Same demo, but routing is taken from a pre-cached local file. Useful when offline. |
 | `Metaheursitc_withoutRL/antwerp_map.py`, `Metaheuristic_with_LNS+RL/antwerp_map.py` | Bare Folium maps without OSRM (just markers + straight lines). |
 
-### 11.4 Coordinate convention
+### 12.4 Coordinate convention
 
 The instance files store coordinates as `(lon, lat)`. **Folium needs `(lat, lon)`.** All shipped scripts flip the pair before plotting. If you write your own visualizer, watch this: passing `(lon, lat)` to `folium.Map` will place the map at the wrong location (a degree is ~111 km at the equator, ~70 km in Belgium).
 
-### 11.5 OSRM cache
+### 12.5 OSRM cache
 
 `visualize_instance16_folium.py` keeps a JSON cache of routing responses at `osrm_route_cache.json` (repo root). On the first run, every leg between two coordinates is fetched from OSRM with a 0.15 s delay to respect the public rate limit. Subsequent runs read from the cache. To force a refresh, delete `osrm_route_cache.json`.
 
-### 11.6 Offline / local-OSRM setup
+### 12.6 Offline / local-OSRM setup
 
 If you run your own OSRM server (recommended for instances > ~50 nodes or for repeated runs), point the scripts at it by editing the base URL in the relevant script:
 
@@ -738,7 +748,7 @@ url = f"http://localhost:5000/route/v1/{profile}/{coord_str}?overview=full&geome
 
 See `OSRM_FIX_SUMMARY.md` for the docker / data-extract steps that were used in this project.
 
-### 11.7 Troubleshooting (OSRM-specific)
+### 12.7 Troubleshooting (OSRM-specific)
 
 **`OSRM error: HTTPSConnectionPool(... Max retries exceeded ...)`** — the public OSRM demo server is down or rate-limiting you. Wait a few minutes, or start a local OSRM server.
 
@@ -752,7 +762,7 @@ See `OSRM_FIX_SUMMARY.md` for the docker / data-extract steps that were used in 
 
 **Legend shows wrong vehicle id / cost** — `solution_output.json` was overwritten by a different run. Re-run the Julia solver to regenerate it.
 
-### 11.8 See also
+### 12.8 See also
 
 - `AUTO_VISUALIZATION_GUIDE.md` — older but more verbose walkthrough of the same workflow (focuses on `Metaheursitc_withoutRL/quick_visualize.py`).
 - `OSRM_FIX_SUMMARY.md` — history of the local-OSRM fix that resolved the zero-distance bug in 4 large instances.
@@ -820,7 +830,18 @@ The following markdown files document specific subsystems or one-off topics. The
 - **Experiments.** The statistical framework writes JSON results incrementally. Use the existing files in `experiment_results*` as canonical references for previously published numbers.
 
 ---
-## 16.🤝 Contributing
+
+## 16. Citing this work
+
+If you use this software in your research, please cite:
+
+> Elsherif, O., Sörensen, K., Galarza Montenegro, B., & Caris, A. (2025). *Three-Tiered Multi-Armed Bandit Framework for Hybrid VNS-LNS: A Reinforcement Learning Approach to Grocery Delivery Vehicle Routing*. ORBEL 2026.
+
+Machine-readable citation metadata lives in [`CITATION.cff`](CITATION.cff) — GitHub renders it as a "Cite this repository" button on the repo page.
+
+---
+
+## 17. 🤝 Contributing
 
 Contributions are welcome! Feel free to:
 
@@ -830,7 +851,7 @@ Contributions are welcome! Feel free to:
 
 Please follow standard GitHub contribution guidelines and be respectful in all interactions.
 
-### 17.💰 Funding Acknowledgment  
+## 18. 💰 Funding Acknowledgment  
 
 This research is **funded by**:  
 <img src="./Graphics/FWO.png" width="400" />

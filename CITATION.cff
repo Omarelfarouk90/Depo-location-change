@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Three-Tiered Multi-Armed Bandit Framework for Hybrid VNS-LNS: A Reinforcement Learning Approach to Grocery Delivery Vehicle Routing"
+authors:
+  - family-names: "Elsherif"
+    given-names: "O."
+  - family-names: "Sörensen"
+    given-names: "K."
+  - family-names: "Galarza Montenegro"
+    given-names: "B."
+  - family-names: "Caris"
+    given-names: "A."
+year: 2025
+type: software
+keywords:
+  - vehicle routing problem
+  - grocery delivery
+  - multi-armed bandit
+  - reinforcement learning
+  - variable neighborhood search
+  - large neighborhood search
+  - time-dependent travel times
+license: MIT

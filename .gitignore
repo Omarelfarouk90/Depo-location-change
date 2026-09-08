@@ -1,0 +1,33 @@
+# --- Julia ---
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+/deps/build.log
+# NOTE: Manifest.toml IS committed on purpose — it pins exact dependency
+# versions so `Pkg.instantiate()` reproduces this environment.
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Solver licenses (NEVER commit) ---
+*.lic
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Regenerated artifacts ---
+# The files below are currently tracked for provenance. If you prefer a lean
+# repo, untrack them (git rm --cached <file>) and uncomment the rules here.
+# solution_output.json
+# grocery_solution_heuristic.png
+# grocery_solution_with_vehicle_exploration.png
+# osrm_route_cache.json
+# *_real_routes_map.html
+# *_realistic_routes_map.html
