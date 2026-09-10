@@ -23,7 +23,7 @@ Grocery_vrp_structured/
 ├── run_statistical_experiments.sh    # Batch execution script
 ├── STATISTICAL_TESTING_README.md     # This file
 │
-├── Metaheursitc_withoutRL/
+├── Metaheuristic_withoutRL/
 │   ├── config_norl.jl                # Modified with ADAPTIVE_MODE parameter
 │   ├── avns_norl.jl                  # Modified to support multiple modes
 │   └── ...                            # Other solver files
@@ -117,7 +117,7 @@ config = ExperimentConfig(
 
 ### Solver Time Limit
 
-Edit `Metaheursitc_withoutRL/config_norl.jl`:
+Edit `Metaheuristic_withoutRL/config_norl.jl`:
 
 ```julia
 const TIME_LIMIT = 50.0  # Seconds per run

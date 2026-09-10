@@ -31,3 +31,7 @@ Thumbs.db
 # osrm_route_cache.json
 # *_real_routes_map.html
 # *_realistic_routes_map.html
+
+# --- Ignored legacy / generated ---
+artifacts/
+*.class

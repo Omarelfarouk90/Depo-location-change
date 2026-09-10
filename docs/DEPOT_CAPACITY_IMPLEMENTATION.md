@@ -25,7 +25,7 @@ Updated `Depot` struct in all variants to include capacity field:
 - `Exact solver optimized/struct_exact.jl`
 - `Metaheuristic/structures.jl`
 - `Metaheuristic_with_LNS+RL/structures.jl`
-- `Metaheursitc_withoutRL/structures_norl.jl`
+- `Metaheuristic_withoutRL/structures_norl.jl`
 - `Metaheuristich_with_LNS_no_RL/VRP_grocery_full_without_RL.jl`
 
 **New Field:**
@@ -45,7 +45,7 @@ capacity = length(parts) >= 9 ? [parse(Float64, parts[8]), parse(Float64, parts[
 - `Exact solver optimized/parsing_exact.jl`
 - `Metaheuristic/parsing.jl`
 - `Metaheuristic_with_LNS+RL/parsing.jl`
-- `Metaheursitc_withoutRL/parcing_norl.jl`
+- `Metaheuristic_withoutRL/parcing_norl.jl`
 - `Metaheuristich_with_LNS_no_RL/VRP_grocery_full_without_RL.jl`
 
 ### 4. Exact Solver Constraints ✅
@@ -106,7 +106,7 @@ end
 **Files Updated:**
 - `Metaheuristic/operators.jl`
 - `Metaheuristic_with_LNS+RL/operators.jl`
-- `Metaheursitc_withoutRL/operators_norl.jl`
+- `Metaheuristic_withoutRL/operators_norl.jl`
 - `Metaheuristich_with_LNS_no_RL/VRP_grocery_full_without_RL.jl`
 
 ### 6. Solution Acceptance Logic ✅

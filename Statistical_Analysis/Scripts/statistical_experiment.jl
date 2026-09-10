@@ -4,9 +4,9 @@ Author: Automated Statistical Testing Framework
 Date: February 2026
 
 This script runs controlled experiments comparing:
-- ALNS with adaptive scoring (Metaheursitc_withoutRL with ADAPTIVE_MODE="adaptive")
-- ALNS with uniform random selection (Metaheursitc_withoutRL with ADAPTIVE_MODE="uniform")
-- ALNS with round-robin selection (Metaheursitc_withoutRL with ADAPTIVE_MODE="round_robin")
+- ALNS with adaptive scoring (Metaheuristic_withoutRL with ADAPTIVE_MODE="adaptive")
+- ALNS with uniform random selection (Metaheuristic_withoutRL with ADAPTIVE_MODE="uniform")
+- ALNS with round-robin selection (Metaheuristic_withoutRL with ADAPTIVE_MODE="round_robin")
 - RL Bandit approach (Metaheuristic_with_LNS+RL)
 
 Results are saved in JSON format for statistical analysis.
@@ -91,7 +91,7 @@ function run_single_experiment(instance_path::String, variant::String, seed::Int
 end
 
 """
-Run ALNS variant (from Metaheursitc_withoutRL) using subprocess
+Run ALNS variant (from Metaheuristic_withoutRL) using subprocess
 """
 function run_alns_variant(instance_path::String, mode::String, seed::Int, 
                          replication::Int, convergence_history::Vector, convergence_interval::Float64)

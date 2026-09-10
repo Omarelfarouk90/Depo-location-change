@@ -24,7 +24,7 @@ julia main_meta_withoutRL.jl
 ### Step 2: Visualize
 
 ```powershell
-python Metaheursitc_withoutRL/quick_visualize.py
+python Metaheuristic_withoutRL/quick_visualize.py
 ```
 
 ### Or Use the All-in-One Script
@@ -321,7 +321,7 @@ To use with different solvers:
 julia main_meta_withoutRL.jl
 
 # Terminal 2: Visualize (while solver runs if needed)
-cd Metaheursitc_withoutRL
+cd Metaheuristic_withoutRL
 python quick_visualize.py
 
 # Open in browser

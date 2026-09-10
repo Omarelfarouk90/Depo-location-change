@@ -8,8 +8,8 @@ A complete, publication-quality statistical framework to rigorously test whether
 
 ### 1. Non-Adaptive Baseline (✓ Complete)
 **Modified files:**
-- `Metaheursitc_withoutRL/config_norl.jl` - Added `ADAPTIVE_MODE` parameter
-- `Metaheursitc_withoutRL/avns_norl.jl` - Modified to support 3 selection modes:
+- `Metaheuristic_withoutRL/config_norl.jl` - Added `ADAPTIVE_MODE` parameter
+- `Metaheuristic_withoutRL/avns_norl.jl` - Modified to support 3 selection modes:
   - `"adaptive"` - Original ALNS with roulette wheel selection
   - `"uniform"` - Pure random selection (fair baseline)
   - `"round_robin"` - Deterministic sequential selection
@@ -89,7 +89,7 @@ ExperimentConfig(
 All plots publication-ready with clear labels and legends.
 
 ### 5. Convergence Tracking (✓ Complete)
-**Modified:** `Metaheursitc_withoutRL/avns_norl.jl`
+**Modified:** `Metaheuristic_withoutRL/avns_norl.jl`
 
 **Added function:**
 ```julia
@@ -308,11 +308,11 @@ Before submitting results:
 
 ### Modified Existing Files
 
-1. **Metaheursitc_withoutRL/config_norl.jl**
+1. **Metaheuristic_withoutRL/config_norl.jl**
    - Added: `const ADAPTIVE_MODE = "adaptive"`
    - Lines: +4
 
-2. **Metaheursitc_withoutRL/avns_norl.jl**
+2. **Metaheuristic_withoutRL/avns_norl.jl**
    - Modified operator selection logic (6 locations)
    - Added: `adaptive_vns_with_tracking()` function
    - Lines: +70

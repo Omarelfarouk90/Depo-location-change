@@ -28,8 +28,8 @@ required_files = [
     joinpath("..", "Statistical_Analysis", "Scripts", "statistical_experiment.jl"),
     joinpath("..", "Statistical_Analysis", "Scripts", "statistical_analysis.jl"),
     joinpath("..", "Statistical_Analysis", "Scripts", "plot_statistical_results.jl"),
-    joinpath("..", "Metaheursitc_withoutRL", "config_norl.jl"),
-    joinpath("..", "Metaheursitc_withoutRL", "avns_norl.jl")
+    joinpath("..", "Metaheuristic_withoutRL", "config_norl.jl"),
+    joinpath("..", "Metaheuristic_withoutRL", "avns_norl.jl")
 ]
 
 all_present = true
@@ -66,7 +66,7 @@ println("    Using first 2 for pilot test")
 println("\nStep 3: Testing ADAPTIVE_MODE switching...")
 
 # Test that we can read and modify config
-config_path = joinpath(@__DIR__, "..", "Metaheursitc_withoutRL", "config_norl.jl")
+config_path = joinpath(@__DIR__, "..", "Metaheuristic_withoutRL", "config_norl.jl")
 original_config = read(config_path, String)
 
 # Verify ADAPTIVE_MODE is present

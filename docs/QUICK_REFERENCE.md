@@ -156,7 +156,7 @@ instances[1:3],  # Fewer instances
 ```
 
 ```julia
-# In Metaheursitc_withoutRL/config_norl.jl
+# In Metaheuristic_withoutRL/config_norl.jl
 const TIME_LIMIT = 25.0  # Shorter runs
 ```
 
@@ -168,7 +168,7 @@ instances[1:20],  # More instances
 ```
 
 ```julia
-# In Metaheursitc_withoutRL/config_norl.jl
+# In Metaheuristic_withoutRL/config_norl.jl
 const TIME_LIMIT = 100.0  # Longer runs
 ```
 

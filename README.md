@@ -170,7 +170,7 @@ After the run, the console prints final cost, number of routes, distance, time, 
 │   ├── adaptive_vns.jl             # Main adaptive VNS+LNS loop
 │   └── validation_plot.jl          # Solution validation and plotting
 │
-├── Metaheursitc_withoutRL/         # Source for main_meta_withoutRL.jl
+├── Metaheuristic_withoutRL/         # Source for main_meta_withoutRL.jl
 │   ├── config_norl.jl              # Constants (ADAPTIVE_MODE, OPERATOR_MODE, ...)
 │   ├── time_dependent_config_norl.jl
 │   ├── tdcalc_norl.jl
@@ -206,7 +206,7 @@ After the run, the console prints final cost, number of routes, distance, time, 
 │   └── ...
 │
 ├── data/                           # All instance files
-│   ├── actual_instance1.txt ... actual_instance26.txt
+│   ├── actual_instance1.txt ... actual_instance26.txt (26 main instances; variants in data/)
 │   ├── actual_instance_pick*.txt
 │   ├── Actual_instance_oneside.txt / Actual_instance_rightbank_only.txt
 │   ├── actual_instance*_osrm.txt  # OSRM-routed variants
@@ -349,22 +349,22 @@ The time-dependent travel uses the Ichoua et al. (2003) piecewise approach: the 
 julia --project=. main_meta_withoutRL.jl
 ```
 
-**Under the hood.** Includes from `Metaheursitc_withoutRL/` (note the folder name has a typo — "Metaheursitc", not "Metaheuristic"):
+**Under the hood.** Includes from `Metaheuristic_withoutRL/` (note the folder name has a typo — "Metaheursitc", not "Metaheuristic"):
 
 ```julia
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","config_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","time_dependent_config_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","tdcalc_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","structures_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","parcing_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","preprocessing_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","operators_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","lns_operators_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","avns_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","validation_plot_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","config_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","time_dependent_config_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","tdcalc_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","structures_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","parcing_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","preprocessing_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","operators_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","lns_operators_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","avns_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","validation_plot_norl.jl"))
 ```
 
-**Key configuration** (in `Metaheursitc_withoutRL/config_norl.jl`):
+**Key configuration** (in `Metaheuristic_withoutRL/config_norl.jl`):
 
 | Constant | Default | Meaning |
 |---|---|---|
@@ -476,7 +476,7 @@ Given a set of depots, a set of customers (each with multi-product demand, time 
 - **Adaptive VNS+LNS loop.** At each iteration, the algorithm picks a neighborhood from a pool of *destroy* operators (random, worst, related, shaw), a *repair* operator (greedy, regret-2, regret-3), and possibly a VNS move (relocate, swap, 2-opt). The combined cost after a local search is compared to the current best; the operator is rewarded/penalized based on the improvement.
 - **Operator selection.**
   - In `main_meta_with_LNS.jl`: an **ε-greedy multi-armed bandit** (each operator is an arm) with learning rate `BANDIT_ALPHA` and exploration rate `BANDIT_EPSILON`.
-  - In `main_meta_withoutRL.jl`: a configurable mode (`"adaptive"`, `"uniform"`, or `"round_robin"`) implemented in `Metaheursitc_withoutRL/avns_norl.jl`.
+  - In `main_meta_withoutRL.jl`: a configurable mode (`"adaptive"`, `"uniform"`, or `"round_robin"`) implemented in `Metaheuristic_withoutRL/avns_norl.jl`.
 - **Vehicle exploration.** With probability `VEHICLE_SWAP_PROBABILITY`, the shake phase swaps customers between routes of *different* vehicles. Every `VEHICLE_REASSIGNMENT_FREQ` iterations, the algorithm considers reassigning customers to a different vehicle type.
 - **Time-dependent travel.** Travel time on arc `(i,j)` is computed from `TRAVEL_SPEED_MATRIX[arc_category, time_period]`, where the arc category is determined by `ARC_CATEGORIES_THRESHOLDS` and the time period is determined by the arrival time at `i`.
 - **Stopping.** First of `TIME_LIMIT` or `MAX_ITERATIONS` to be hit. Both default to "never" (Inf / 5000 iters for the RL script, 2000 for the no-RL script).
@@ -491,7 +491,7 @@ Given a set of depots, a set of customers (each with multi-product demand, time 
 
 ### Variants
 
-- `Metaheuristich_with_LNS_no_RL/` — a parallel modular re-organization of the no-RL stack, with its own README and documentation in `docs/metaheuristich_noRL_README.md` and `docs/metaheuristich_noRL_DOCUMENTATION.md`. Functionally similar to `Metaheursitc_withoutRL/`.
+- `Metaheuristich_with_LNS_no_RL/` — a parallel modular re-organization of the no-RL stack, with its own README and documentation in `docs/metaheuristich_noRL_README.md` and `docs/metaheuristich_noRL_DOCUMENTATION.md`. Functionally similar to `Metaheuristic_withoutRL/`.
 - `Metaheuristic/` — older single-stack metaheuristic (no LNS). Kept for reference.
 - `Exact solver/` — the basic exact solver without the six-profile machinery.
 
@@ -517,7 +517,7 @@ This section lists the public functions each module contributes. Names are taken
 | `adaptive_vns.jl` | `adaptive_vns` (main loop). |
 | `validation_plot.jl` | `validate_solution`, `plot_solution`, `display_solution_results`. |
 
-### 5.2 `Metaheursitc_withoutRL/` (used by §3.2)
+### 5.2 `Metaheuristic_withoutRL/` (used by §3.2)
 
 | Module | Public names |
 |---|---|
@@ -551,7 +551,7 @@ For module-level details in the parallel `Metaheuristich_with_LNS_no_RL/` re-org
 All run-time parameters live in one of the three config files:
 
 - `Metaheuristic_with_LNS+RL/config.jl` — for `main_meta_with_LNS.jl`.
-- `Metaheursitc_withoutRL/config_norl.jl` — for `main_meta_withoutRL.jl`.
+- `Metaheuristic_withoutRL/config_norl.jl` — for `main_meta_withoutRL.jl`.
 - `Exact solver optimized/config_exact_optimized.jl` — for `main_exact_optimized.jl`.
 
 The three files share a few common concepts:
@@ -568,7 +568,7 @@ To use the **Gurobi** solver instead of HiGHS, swap the `using JuMP, HiGHS, ...`
 
 ## 7. Input data format
 
-Instances are plain-text files in `data/`. They describe depots, customers, vehicle types, and vehicles. The parser is `parse_grocery_file` in `Metaheuristic_with_LNS+RL/parsing.jl` (and `Metaheursitc_withoutRL/parcing_norl.jl` for the no-RL variant) and `parse_instance` in `Exact solver optimized/parsing_exact.jl`.
+Instances are plain-text files in `data/`. They describe depots, customers, vehicle types, and vehicles. The parser is `parse_grocery_file` in `Metaheuristic_with_LNS+RL/parsing.jl` (and `Metaheuristic_withoutRL/parcing_norl.jl` for the no-RL variant) and `parse_instance` in `Exact solver optimized/parsing_exact.jl`.
 
 The `data/` directory contains:
 
@@ -618,7 +618,7 @@ After a metaheuristic run, outputs are written to `artifacts/`:
 | File | Source | Contents |
 |---|---|---|
 | `artifacts/grocery_solution_heuristic.png` | `plot_solution(...)` | Visualization of the best routes found. |
-| `artifacts/solution_output.json` | `save_solution_json(...)` in `Metaheuristic_with_LNS+RL/validation_plot.jl` (§3.1) and `Metaheursitc_withoutRL/validation_plot_norl.jl` (§3.2) | Per-route cost, period, sequence, vehicle id; plus `total_cost`. Consumed by the exact solver as a warm start. |
+| `artifacts/solution_output.json` | `save_solution_json(...)` in `Metaheuristic_with_LNS+RL/validation_plot.jl` (§3.1) and `Metaheuristic_withoutRL/validation_plot_norl.jl` (§3.2) | Per-route cost, period, sequence, vehicle id; plus `total_cost`. Consumed by the exact solver as a warm start. |
 | `artifacts/logs/` | Solver log files | Per-instance solver logs. |
 | `artifacts/outputs/` | Text outputs | Output text files from solver runs. |
 
@@ -754,7 +754,7 @@ All Python scripts live under `scripts/python/`. They are independent — pick t
 |---|---|
 | `scripts/python/update_instance_with_osrm.py` | Re-generate an instance's `DISTANCE_MATRIX` section using real OSRM distances and times. Supports batching for n>100 nodes. Edit the `main()` call at the bottom to choose the input/output file. |
 | `scripts/python/visualize_instance16_folium.py` | The richest visualizer. Reads `actual_instance16_centerpick_osrm.txt`, `artifacts/solution_output.json`, queries OSRM `/route` for each leg, caches results in `artifacts/osrm_route_cache.json`, and writes `artifacts/instance16_realistic_routes_map.html`. **Paths are hard-coded** to instance 16; edit the three `r"..."` strings at the top of `create_visualization()` to use a different instance. |
-| `scripts/python/quick_visualize.py` | The simplest end-to-end entry point. Default: instance = `data/Actual_instance_oneside.txt`, solution = `artifacts/solution_output.json`. Outputs `vrp_map_<instance_stem>.html` next to the script. Accepts optional CLI args: `python quick_visualize.py [instance_file] [solution_json]`. |
+| `scripts/python/quick_visualize.py` | The simplest end-to-end entry point. Default: instance = `data/actual_instance_oneside.txt`, solution = `artifacts/solution_output.json`. Outputs `vrp_map_<instance_stem>.html` next to the script. Accepts optional CLI args: `python quick_visualize.py [instance_file] [solution_json]`. |
 | `scripts/python/visualize_vrp_solution.py` | The full Python API. `VRPVisualizer(instance_file).parse_instance_file() → .parse_solution_from_json(...) → .create_map(out)`. Use this for programmatic / batch use. |
 | `scripts/python/folium_OSRM_online.py` | Minimal online demo: hard-coded 12-node Antwerp example, two routes (one `driving`, one `cycling`). Writes `antwerp_osrm_map.html`. Good first sanity check that OSRM is reachable. |
 | `scripts/python/folium_OSRM_offline.py` | Same demo, but routing is taken from a pre-cached local file. Useful when offline. |
@@ -825,13 +825,7 @@ All documentation files are consolidated in `docs/`. The table below maps each f
 | `docs/WHY_EXACT_SOLVER_FAILS_LARGE_INSTANCES.md` | Limits of the MIP approach. |
 | `docs/ISSUES_FIXED.md` | Changelog of bug fixes. |
 | `docs/LNS_INTEGRATION_SUMMARY.md` | LNS integration notes. |
-| `docs/exact_solver_README.md` | Manual for the exact solver (Gurobi-style profiles). |
-| `docs/metaheuristich_noRL_README.md` | Entry point for the parallel modular LNS-no-RL re-organization. |
-| `docs/metaheuristich_noRL_DOCUMENTATION.md` | Per-module function reference for that re-organization. |
-| `docs/statistical_analysis_README.md` | Post-processing and plotting of experiment results. |
-| `docs/norl_visualization_README.md` | Visualization for the non-RL variant. |
-
----
+|
 
 ## 14. Troubleshooting and FAQ
 

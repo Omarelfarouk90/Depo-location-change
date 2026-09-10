@@ -12,16 +12,16 @@ using JSON
 # println("Exists? ", isfile(joinpath(@__DIR__, "Metaheuristic", "config.jl")))
 #time_dependent_norl.jl
 
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","config_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","time_dependent_config_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","tdcalc_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","structures_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","parcing_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","preprocessing_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","operators_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","lns_operators_norl.jl"))  # NEW: LNS destroy and repair operators
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","avns_norl.jl"))
-include(joinpath(@__DIR__, "Metaheursitc_withoutRL","validation_plot_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","config_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","time_dependent_config_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","tdcalc_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","structures_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","parcing_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","preprocessing_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","operators_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","lns_operators_norl.jl"))  # NEW: LNS destroy and repair operators
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","avns_norl.jl"))
+include(joinpath(@__DIR__, "Metaheuristic_withoutRL","validation_plot_norl.jl"))
 
 function main()
     PATH = joinpath(@__DIR__, "data", "actual_instance16_centerpick.txt")

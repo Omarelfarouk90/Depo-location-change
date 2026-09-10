@@ -30,7 +30,7 @@ ID XCOORD YCOORD START_PERIOD END_PERIOD VEHICLE_TYPE FIXED_COST
 **Metaheuristic Algorithms (4 folders):**
 - `Metaheuristic/structures.jl`
 - `Metaheuristic_with_LNS+RL/structures.jl`
-- `Metaheursitc_withoutRL/structures_norl.jl`
+- `Metaheuristic_withoutRL/structures_norl.jl`
 - `Metaheuristich_with_LNS_no_RL/VRP_grocery_full_without_RL.jl`
 
 Added field: `activation_cost::Float64` to `Depot` struct
@@ -46,7 +46,7 @@ Added field: `fixed_cost::Float64` to `Depot` struct
 **Metaheuristic Parsers:**
 - `Metaheuristic/parsing.jl`
 - `Metaheuristic_with_LNS+RL/parsing.jl`
-- `Metaheursitc_withoutRL/parcing_norl.jl`
+- `Metaheuristic_withoutRL/parcing_norl.jl`
 - `Metaheuristich_with_LNS_no_RL/VRP_grocery_full_without_RL.jl`
 
 **Exact Solver Parsers:**
@@ -86,7 +86,7 @@ All parsers now read `activation_cost`/`fixed_cost` from column 7 of DEPOTS sect
 **Files Modified:**
 - `Metaheuristic/operators.jl`
 - `Metaheuristic_with_LNS+RL/operators.jl`
-- `Metaheursitc_withoutRL/operators_norl.jl`
+- `Metaheuristic_withoutRL/operators_norl.jl`
 - `Metaheuristich_with_LNS_no_RL/VRP_grocery_full_without_RL.jl`
 
 **New Function Added:**
@@ -124,7 +124,7 @@ total_cost = routing_cost + depot_cost
 **Files Modified:**
 - `Metaheuristic/validation_plot.jl`
 - `Metaheuristic_with_LNS+RL/validation_plot.jl`
-- `Metaheursitc_withoutRL/validation_plot_norl.jl`
+- `Metaheuristic_withoutRL/validation_plot_norl.jl`
 - `Metaheuristich_with_LNS_no_RL/VRP_grocery_full_without_RL.jl`
 
 **New Output Format:**
