@@ -886,13 +886,18 @@ Please follow standard GitHub contribution guidelines and be respectful in all i
 ## 18. Funding Acknowledgment
 
 This research is **funded by**:
-<img src="./Graphics/FWO.png" width="400" />
+
 
 **Research Foundation – Flanders (FWO)**
 (*Fonds voor Wetenschappelijk Onderzoek – Vlaanderen*)
-<img src="./Graphics/VLAIO.png" width="400" />
+
+<img src="./Graphics/FWO.png" width="400" />
 
 **Flanders Innovation & Entrepreneurship (VLAIO)**
 (*Agentschap Innoveren & Ondernemen*)
+
+<img src="./Graphics/VLAIO.png" width="400" />
+
+
 
 *Last updated: 2026.*
